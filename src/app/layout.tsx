@@ -9,9 +9,9 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const TITLE = "株式会社Human Beings | AIコンサルティング・エンジニアリング";
+const TITLE = "株式会社Human Beings | AI導入・業務自動化・システム開発";
 const DESCRIPTION =
-  "業務の整理から、AIの設計・開発、現場への導入と運用改善まで。株式会社Human Beingsは、企業専用のAIエージェント「AI社員くん」を中心に、AIを現場で働く仕組みにする支援を行います。";
+  "企業の業務自動化と、制作会社・広告代理店の顧客案件の開発を支援します。企業専用AIエージェント「AI社員くん」、n8n等による業務自動化、Webアプリ開発を設計から運用まで一貫対応。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

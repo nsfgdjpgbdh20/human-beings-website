@@ -5,15 +5,21 @@ import { CONTACT_HREF } from "@/lib/site";
 export function CtaBand({
   title = "まずは、一つの業務から。",
   body = "いまの作業、使っているツール、困っていることを伺い、AIに任せられる範囲と、人が確認すべき点を一緒に整理します。まだ何を任せるか決まっていない段階でもご相談いただけます。",
+  primaryLabel = "相談内容を送る",
   href = CONTACT_HREF,
+  secondaryLabel,
+  secondaryHref,
 }: {
   title?: string;
   body?: string;
+  primaryLabel?: string;
   href?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }) {
   return (
     <section aria-labelledby="cta-title" className="bg-ink text-white">
-      <div className="wrap grid gap-8 py-16 md:grid-cols-[1.4fr_1fr] md:items-end md:py-20">
+      <div className="wrap grid gap-8 py-16 md:grid-cols-[1.25fr_1fr] md:items-end md:py-20">
         <div className="space-y-4">
           <h2 id="cta-title" className="text-[1.75rem] font-bold leading-[1.45] sm:text-[2.25rem]">
             {title}
@@ -21,10 +27,20 @@ export function CtaBand({
           <p className="max-w-2xl text-[15px] leading-[1.9] text-[#c9d2da] sm:text-base">{body}</p>
         </div>
         <div className="flex flex-col gap-3 md:items-end">
-          <Link href={href} className="btn-on-dark w-full md:w-auto">
-            相談内容を送る
-            <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+          <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+            <Link href={href} className="btn-on-dark w-full sm:w-auto">
+              {primaryLabel}
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
+            {secondaryLabel && secondaryHref ? (
+              <Link
+                href={secondaryHref}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-white/30 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white sm:w-auto"
+              >
+                {secondaryLabel}
+              </Link>
+            ) : null}
+          </div>
           <p className="text-[13px] text-[#9aa6b1]">通常1〜2営業日以内にメールでご返信します</p>
         </div>
       </div>

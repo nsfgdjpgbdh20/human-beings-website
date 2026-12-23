@@ -3,10 +3,10 @@ import { BrandMark } from "@/components/brand-mark";
 import { COMPANY, CONTACT_HREF, EXTERNAL_LINKS } from "@/lib/site";
 
 const FOOTER_LINKS = [
-  { name: "支援内容", href: "/#services" },
+  { name: "事業内容", href: "/#services" },
+  { name: "協業パートナー", href: "/#partner" },
   { name: "AI社員くん", href: "/ai-shain" },
   { name: "n8n導入・構築支援", href: "/n8n" },
-  { name: "進め方", href: "/#process" },
   { name: "会社情報", href: "/#company" },
   { name: "ご相談窓口", href: CONTACT_HREF },
   { name: "プライバシーポリシー", href: "/privacy-policy" },

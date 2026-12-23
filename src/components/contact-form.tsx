@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Send } from "lucide-react";
 
+type ContactMode = "direct" | "partner";
+
 type FormData = {
   name: string;
   email: string;
@@ -14,7 +16,44 @@ type FormData = {
 const FIELD_CLASS =
   "block w-full rounded-md border border-line-strong bg-surface px-4 text-[16px] text-ink placeholder:text-[#6b737c] transition-colors focus:border-ai focus:outline-none focus:ring-2 focus:ring-ai/25";
 
-export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }) {
+const MODE_PRESETS: Record<
+  ContactMode,
+  {
+    label: string;
+    subject: string;
+    subjectHint: string;
+    messageHint: string;
+    messagePlaceholder: string;
+  }
+> = {
+  direct: {
+    label: "自社の業務を相談する",
+    subject: "",
+    subjectHint: "例：週次レポート作成の自動化について",
+    messageHint:
+      "対象の業務、使っているツール、作業の頻度、ご希望の時期などを分かる範囲でお書きください。機密情報や個人情報は不要です。",
+    messagePlaceholder:
+      "例：毎週月曜に、広告とアクセス解析の数字をスプレッドシートにまとめて社内チャットで共有しています。下書きまでを自動化したいです。",
+  },
+  partner: {
+    label: "顧客案件の開発（協業）を相談する",
+    subject: "協業の相談",
+    subjectHint: "初期入力の「協業の相談」はそのままでも、案件に合わせて編集しても構いません。",
+    messageHint:
+      "依頼したい実装範囲、使用ツール、希望時期の目安をお書きください。顧客名や実データの記載は不要です。",
+    messagePlaceholder:
+      "例：制作中のLPから予約台帳への登録部分を依頼したい。予算感や対応可否を相談したいです。",
+  },
+};
+
+export function ContactForm({
+  defaultSubject = "",
+  defaultMode = "direct",
+}: {
+  defaultSubject?: string;
+  defaultMode?: ContactMode;
+}) {
+  const [mode, setMode] = useState<ContactMode>(defaultMode);
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -23,6 +62,23 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+
+  const preset = MODE_PRESETS[mode];
+
+  // 相談種別ボタンの切り替え時、件名が空またはプリセット値なら連動更新する
+  const handleModeChange = (nextMode: ContactMode) => {
+    setMode(nextMode);
+    setFormData((prev) => {
+      const isDefaultOrEmpty =
+        prev.subject.trim() === "" ||
+        prev.subject === MODE_PRESETS.direct.subject ||
+        prev.subject === MODE_PRESETS.partner.subject;
+      if (!isDefaultOrEmpty) {
+        return prev;
+      }
+      return { ...prev, subject: MODE_PRESETS[nextMode].subject };
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,7 +111,35 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-7">
-      <Field id="name" label="お名前" hint="会社名・部署名もあわせてご記入いただけると、ご案内がスムーズです。">
+      <fieldset className="space-y-2.5">
+        <legend className="text-[14px] font-semibold text-ink">ご相談の区分</legend>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {(["direct", "partner"] as const).map((key) => {
+            const active = mode === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleModeChange(key)}
+                className={
+                  active
+                    ? "min-h-11 rounded-md border border-ink bg-ink px-4 py-2 text-[14px] font-semibold text-white transition-colors"
+                    : "min-h-11 rounded-md border border-line-strong bg-surface px-4 py-2 text-[14px] font-semibold text-ink transition-colors hover:border-ink"
+                }
+              >
+                {MODE_PRESETS[key].label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <Field
+        id="name"
+        label="お名前"
+        hint="会社名・部署名もあわせてご記入いただけると、ご案内がスムーズです。"
+      >
         <input
           id="name"
           name="name"
@@ -86,7 +170,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
         />
       </Field>
 
-      <Field id="subject" label="件名" hint="例：週次レポート作成の自動化について">
+      <Field id="subject" label="件名" hint={preset.subjectHint}>
         <input
           id="subject"
           name="subject"
@@ -99,11 +183,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
         />
       </Field>
 
-      <Field
-        id="message"
-        label="ご相談内容"
-        hint="対象の業務、使っているツール、作業の頻度、ご希望の時期などを分かる範囲でお書きください。機密情報や個人情報は書かないでください。"
-      >
+      <Field id="message" label="ご相談内容" hint={preset.messageHint}>
         <textarea
           id="message"
           name="message"
@@ -112,13 +192,16 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           required
           rows={8}
           aria-describedby="message-hint"
-          placeholder={"例：毎週月曜に、広告とアクセス解析の数字をスプレッドシートにまとめて社内チャットで共有しています。1回2時間ほどかかっており、下書きまでをAIに任せたいです。"}
+          placeholder={preset.messagePlaceholder}
           className={`${FIELD_CLASS} min-h-[200px] py-3 leading-[1.8]`}
         />
       </Field>
 
       {submitError && (
-        <div role="alert" className="rounded-md border border-[#f1b8b2] bg-[#fdf0ee] px-4 py-3 text-[14px] leading-[1.8] text-destructive">
+        <div
+          role="alert"
+          className="rounded-md border border-[#f1b8b2] bg-[#fdf0ee] px-4 py-3 text-[14px] leading-[1.8] text-destructive"
+        >
           送信できませんでした。入力内容をご確認のうえ、時間をおいて再度お試しください。
         </div>
       )}
@@ -131,7 +214,11 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           </Link>
           をご確認ください。
         </p>
-        <button type="submit" disabled={isSubmitting} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-10">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-10"
+        >
           {isSubmitting ? (
             <span>送信中…</span>
           ) : (
@@ -146,12 +233,24 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
   );
 }
 
-function Field({ id, label, hint, children }: { id: string; label: string; hint: string; children: React.ReactNode }) {
+function Field({
+  id,
+  label,
+  hint,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="space-y-2">
       <label htmlFor={id} className="flex items-center gap-2 text-[15px] font-semibold text-ink">
         {label}
-        <span className="rounded-sm bg-human-soft px-1.5 text-[11px] font-semibold text-human">必須</span>
+        <span className="rounded-sm bg-human-soft px-1.5 text-[11px] font-semibold text-human">
+          必須
+        </span>
       </label>
       {children}
       <p id={`${id}-hint`} className="text-[13px] leading-[1.7] text-muted-ink">

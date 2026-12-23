@@ -46,6 +46,17 @@ const MODE_PRESETS: Record<
   },
 };
 
+// 件名を書き換えても協業の相談だと分かるよう、送信時に件名の先頭へ付ける
+const PARTNER_SUBJECT_PREFIX = "【協業】";
+
+const toSubmittedSubject = (mode: ContactMode, subject: string) => {
+  const trimmed = subject.trim();
+  // 空の件名には付けず、APIの必須チェックに任せる
+  return mode === "partner" && trimmed && !trimmed.startsWith(PARTNER_SUBJECT_PREFIX)
+    ? `${PARTNER_SUBJECT_PREFIX}${trimmed}`
+    : trimmed;
+};
+
 export function ContactForm({
   defaultSubject = "",
   defaultMode = "direct",
@@ -65,18 +76,25 @@ export function ContactForm({
 
   const preset = MODE_PRESETS[mode];
 
-  // 相談種別ボタンの切り替え時、件名が空またはプリセット値なら連動更新する
+  // 区分ごとの件名の初期値。導線（?topic=）で渡された件名は、その導線の区分に使う
+  const initialSubjects: Record<ContactMode, string> = {
+    direct: MODE_PRESETS.direct.subject,
+    partner: MODE_PRESETS.partner.subject,
+    [defaultMode]: defaultSubject || MODE_PRESETS[defaultMode].subject,
+  };
+
+  // 相談種別ボタンの切り替え時、件名が空または初期値のままなら連動更新する
   const handleModeChange = (nextMode: ContactMode) => {
     setMode(nextMode);
     setFormData((prev) => {
       const isDefaultOrEmpty =
         prev.subject.trim() === "" ||
-        prev.subject === MODE_PRESETS.direct.subject ||
-        prev.subject === MODE_PRESETS.partner.subject;
+        prev.subject === initialSubjects.direct ||
+        prev.subject === initialSubjects.partner;
       if (!isDefaultOrEmpty) {
         return prev;
       }
-      return { ...prev, subject: MODE_PRESETS[nextMode].subject };
+      return { ...prev, subject: initialSubjects[nextMode] };
     });
   };
 
@@ -89,7 +107,10 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          subject: toSubmittedSubject(mode, formData.subject),
+        }),
       });
 
       if (response.ok) {

@@ -5,7 +5,7 @@ import { ContactForm } from './contact-form';
 // 実際の送信は行わず、APIへ渡す内容だけを確かめる
 const mockFetch = vi.fn();
 
-const PARTNER = '顧客案件の開発（協業）を相談する';
+const PARTNER = '協業・外部開発を相談する';
 const DIRECT = '自社の業務を相談する';
 
 const subjectInput = () => screen.getByLabelText(/件名/) as HTMLInputElement;

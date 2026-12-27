@@ -51,7 +51,7 @@ export function Navigation() {
             ))}
             <li className="ml-3">
               <Link href={CONTACT_HREF} className="btn-primary min-h-10 px-5 text-[14px]">
-                相談する
+                お問い合わせ
               </Link>
             </li>
           </ul>
@@ -85,7 +85,7 @@ export function Navigation() {
             ))}
             <li className="pt-3 pb-2">
               <Link href={CONTACT_HREF} onClick={() => setOpen(false)} className="btn-primary w-full">
-                相談する
+                お問い合わせ
               </Link>
             </li>
           </ul>

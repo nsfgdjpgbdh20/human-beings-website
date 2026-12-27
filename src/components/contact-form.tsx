@@ -36,13 +36,13 @@ const MODE_PRESETS: Record<
       "例：毎週月曜に、広告とアクセス解析の数字をスプレッドシートにまとめて社内チャットで共有しています。下書きまでを自動化したいです。",
   },
   partner: {
-    label: "顧客案件の開発（協業）を相談する",
+    label: "協業・外部開発を相談する",
     subject: "協業の相談",
-    subjectHint: "初期入力の「協業の相談」はそのままでも、案件に合わせて編集しても構いません。",
+    subjectHint: "初期入力の「協業の相談」はそのままでも、案件に合わせて書き換えても構いません。",
     messageHint:
-      "依頼したい実装範囲、使用ツール、希望時期の目安をお書きください。顧客名や実データの記載は不要です。",
+      "依頼したい実装範囲、お使いのツール、希望時期の目安をお書きください。顧客名や実データの記載は不要です。",
     messagePlaceholder:
-      "例：制作中のLPから予約台帳への登録部分を依頼したい。予算感や対応可否を相談したいです。",
+      "例：制作中のLPから予約台帳への登録部分を依頼したいです。費用の目安や対応可否を相談できますでしょうか。",
   },
 };
 
@@ -133,7 +133,7 @@ export function ContactForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-7">
       <fieldset className="space-y-2.5">
-        <legend className="text-[14px] font-semibold text-ink">ご相談の区分</legend>
+        <legend className="text-[14px] font-semibold text-ink">ご相談の種類</legend>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {(["direct", "partner"] as const).map((key) => {
             const active = mode === key;

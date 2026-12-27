@@ -7,8 +7,7 @@ export const COMPANY = {
   name: "株式会社Human Beings",
   nameEn: "Human Beings Inc.",
   representative: "中山 舜",
-  business:
-    "AI導入支援・AI社員くんの開発運用、業務自動化・システム連携、Webアプリ・業務システム開発、制作会社・広告代理店との協業開発",
+  business: "AI導入支援（AI社員くん）、業務自動化、Webアプリ開発、制作会社・広告代理店向けの開発支援",
 } as const;
 
 export const NAV_ITEMS = [

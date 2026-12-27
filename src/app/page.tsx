@@ -21,7 +21,7 @@ const SERVICES = [
   {
     no: "01",
     title: "AI導入支援・AI社員くん",
-    body: "チャットに配属して定型業務の下書きや報告を担う、会社専用のAIエージェントを設計・構築します。導入後の研修と運用改善まで一貫して支援します。",
+    body: "いつものチャットに配属し、定型業務の下書きや定期報告を担う会社専用のAIエージェントを構築します。導入時の研修から運用改善まで一貫して支援します。",
     priceNote: "AI社員くん：初期構築 100万円〜／運用 月5万円〜（税別）",
     href: "/ai-shain",
     linkLabel: "AI社員くんの詳細を見る",
@@ -29,61 +29,62 @@ const SERVICES = [
   {
     no: "02",
     title: "業務自動化・システム連携",
-    body: "広告レポートの集計、問い合わせ対応の下書き、フォームから台帳・チャットへの連携など、日々の繰り返し作業をn8n・GAS・APIで自動化します。",
-    priceNote: "対象業務・連携先に応じて個別お見積もり",
+    body: "n8n・GAS・各種APIを使い、問い合わせの下書き作成や、フォームと台帳・チャット間の連携など、日々の手作業を自動化します。",
+    priceNote: "対象業務・連携先に応じて個別にお見積もり",
     href: "/n8n",
     linkLabel: "n8n構築支援を見る",
   },
   {
     no: "03",
     title: "Webアプリ・業務システム開発",
-    body: "予約・回数券管理、顧客管理、社内申請ツールなど、スプレッドシートでは扱いにくくなった業務をWebアプリとして設計・開発します。",
-    priceNote: "対象範囲・仕様に応じて個別お見積もり",
+    body: "予約・回数券管理や顧客台帳、社内申請ツールなど、スプレッドシートでは扱いにくくなった業務をWebアプリとして設計・開発します。",
+    priceNote: "対象範囲・仕様に応じて個別にお見積もり",
     href: CONTACT_HREF,
-    linkLabel: "開発について相談する",
+    linkLabel: "開発について問い合わせる",
   },
 ] as const;
 
-const PARTNER_CASES = [
+const PARTNER_ITEMS = [
   {
-    title: "LP・フォーム連携の実装",
-    body: "制作中のLPや問い合わせフォームから、予約台帳・CRM・Slack通知までをつなぐバックエンド連携をスポットで実装します。",
+    kind: "協業の対応例",
+    title: "LP・フォーム連携のスポット実装",
+    body: "制作中のLPや問い合わせフォームから、予約台帳・CRM・Slack通知までをつなぐバックエンド部分を実装します。",
   },
   {
-    title: "広告・解析レポートの自動化",
-    body: "複数の広告媒体やアクセス解析の数字を集約し、週次・月次レポートの下書きを自動生成する仕組みを構築します。",
-  },
-  {
+    kind: "協業の対応例",
     title: "クライアント向け業務アプリ開発",
-    body: "予約管理や会員マイページなど、デザイン・フロント以外の業務システム部分を外部開発パートナーとして担当します。",
-  },
-] as const;
-
-const EXAMPLES = [
-  {
-    kind: "対応イメージ",
-    title: "広告・アクセス解析の週次レポート自動化",
-    body: "広告管理画面とGA4の数字を自動取得し、変化の大きい項目を抽出してレポート下書きをチャットへ共有。担当者の確認後に送付する構成です。",
+    body: "予約管理や会員マイページなど、デザイン・フロントエンド以外のシステム構築部分を外部パートナーとして担当します。",
   },
   {
-    kind: "代表の公開テンプレート（n8n公式）",
-    title: "AI実装案のSlack承認・台帳保存",
-    body: "タスクメモからAIが実装手順を生成し、Slackで承認された案だけをスプレッドシートに記録するワークフローです。",
-    href: "https://n8n.io/workflows/11362-convert-task-ideas-to-implementation-plans-with-gpt-4o-slack-and-google-sheets/",
-  },
-  {
-    kind: "代表の公開テンプレート（n8n公式）",
-    title: "検索流入低下ページの自動分析・通知",
-    body: "Search Consoleから順位・クリック低下ページを抽出し、本文と比較した改善案を週次でSlackへ通知します。",
-    href: "https://n8n.io/workflows/11401-auto-audit-seo-traffic-drops-with-ai-and-google-search-console-to-slack/",
+    kind: "代表の公開制作物",
+    title: "n8n公式公開ワークフロー",
+    body: "代表の中山がn8n公式サイトで公開中のテンプレートです。SEO順位低下の自動分析や、Slack承認付きの台帳連携などを公開しています。",
+    href: EXTERNAL_LINKS.n8nCreator,
+    linkLabel: "n8n.io で公開テンプレートを見る",
   },
 ] as const;
 
 const PROCESS = [
-  { no: "01", title: "相談・業務整理", body: "対象業務・ツール・確認点を整理" },
-  { no: "02", title: "範囲と見積もり", body: "実装範囲・受入条件・費用を合意" },
-  { no: "03", title: "設計・実装・検証", body: "実務に近い条件で動作を確認" },
-  { no: "04", title: "引き渡し・運用", body: "手順書の共有と必要に応じた保守" },
+  {
+    no: "01",
+    title: "ヒアリング・整理",
+    body: "対象の業務や使用ツール、人が確認すべき点を整理します。",
+  },
+  {
+    no: "02",
+    title: "範囲とお見積もり",
+    body: "実装範囲と受入条件をすり合わせ、費用と期間をご提示します。",
+  },
+  {
+    no: "03",
+    title: "実装・動作検証",
+    body: "合意した仕様で構築し、実務に近い条件で動作を確かめます。",
+  },
+  {
+    no: "04",
+    title: "引き渡し・運用",
+    body: "操作手順書をお渡しし、必要に応じて保守や改善を行います。",
+  },
 ] as const;
 
 const COMPANY_ROWS = [
@@ -91,14 +92,14 @@ const COMPANY_ROWS = [
   ["代表者", COMPANY.representative],
   ["事業内容", COMPANY.business],
   [
-    "ご相談・契約",
-    "このサイトからのご相談は、当社が窓口となり、当社が契約の当事者としてお引き受けします。秘密保持契約（NDA）にも対応します。",
+    "ご相談・ご契約",
+    "ご相談からご契約まで、当社が直接お引き受けします。秘密保持契約（NDA）にも対応しています。",
   ],
   [
     "AI社員くんについて",
-    "AI社員くんは、当社代表の中山と協業パートナーが共同で運営するサービスです。構築と運用は中山が担当します。",
+    "当社代表の中山と協業パートナーが共同で運営しています。構築と運用は中山が担当します。",
   ],
-  ["行っていないこと", "常駐、24時間対応、成果や削減率の保証、無制限の修正"],
+  ["対応範囲外", "常駐、24時間対応、成果や削減率の保証、無制限の修正"],
 ] as const;
 
 export default function Home() {
@@ -110,7 +111,7 @@ export default function Home() {
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:
-      "企業の業務自動化と、制作会社・広告代理店の顧客案件の開発を支援します。AI導入、業務自動化、Webアプリ開発を設計から運用まで対応。",
+      "日々の集計や転記の自動化から、制作会社・広告代理店のクライアント案件の開発まで。AI導入、業務自動化、Webアプリ開発を支援します。",
   };
 
   return (
@@ -132,7 +133,7 @@ export default function Home() {
                 企業の業務を自動化する。
               </h1>
               <p className="max-w-xl text-[16px] leading-[1.9] text-muted-ink sm:text-[17px]">
-                企業の業務自動化と、制作会社・広告代理店の顧客案件の開発を支援します。業務の整理から設計・実装・運用まで、必要な範囲を明確にしてお引き受けします。
+                日々の集計や転記の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link href={CONTACT_HREF} className="btn-primary">
@@ -140,13 +141,13 @@ export default function Home() {
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <Link href={PARTNER_CONTACT_HREF} className="btn-secondary">
-                  協業・開発を相談する
+                  協業・外部開発を相談する
                 </Link>
               </div>
               <ul className="flex flex-col gap-2 text-[14px] text-ink-soft sm:flex-row sm:flex-wrap sm:gap-x-6">
                 <li className="flex items-center gap-2">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ai" />
-                  スポット案件から相談可能
+                  スポット案件から対応
                 </li>
                 <li className="flex items-center gap-2">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-human" />
@@ -175,7 +176,7 @@ export default function Home() {
                 事業内容
               </h2>
               <p className="lead">
-                自社導入から小規模な業務自動化、Webアプリ開発まで、課題の大きさに合わせてご支援します。
+                AIエージェントの本格導入から、スポットの業務自動化やWebアプリ開発まで、課題の大きさに合わせてご支援します。
               </p>
             </div>
 
@@ -203,98 +204,51 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 制作会社・広告代理店向け協業案内 */}
+        {/* 制作会社・広告代理店向け協業案内＋対応例 */}
         <section
           id="partner"
           aria-labelledby="partner-title"
           className="border-b border-line py-16 lg:py-24"
         >
           <div className="wrap space-y-10">
-            <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
               <div className="space-y-3">
                 <p className="kicker">For Partners</p>
                 <h2 id="partner-title" className="section-title">
                   制作会社・広告代理店の方へ
                 </h2>
                 <p className="lead">
-                  クライアント案件の業務自動化、フォーム連携、広告集計、Webアプリ開発を外部パートナーとして支援します。
+                  クライアント案件のフォーム連携やデータ集計の自動化、業務Webアプリの実装を、外部の開発パートナーとして支援します。
                 </p>
               </div>
               <div className="flex lg:justify-end">
                 <Link href={PARTNER_CONTACT_HREF} className="btn-primary">
-                  顧客案件の開発を相談する
+                  協業について問い合わせる
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
               </div>
             </div>
 
             <ul className="grid gap-5 md:grid-cols-3">
-              {PARTNER_CASES.map((item) => (
-                <li key={item.title} className="card p-6">
-                  <h3 className="text-[17px] font-bold text-ink">{item.title}</h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.85] text-muted-ink">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-
-            <div className="rounded-lg border border-line bg-surface px-6 py-5 text-[14px] leading-[1.85] text-ink-soft">
-              <p className="font-semibold text-ink">協業の前提について</p>
-              <p className="mt-1">
-                スポット・案件単位でご相談いただけます。顧客窓口の分担、実装範囲、引き渡し方法、保守の有無は案件ごとに事前に合意します。常駐・24時間対応は行っていません。
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 対応例・公開制作物 */}
-        <section
-          id="works"
-          aria-labelledby="works-title"
-          className="border-b border-line bg-surface py-16 lg:py-24"
-        >
-          <div className="wrap space-y-10">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl space-y-3">
-                <p className="kicker">Examples</p>
-                <h2 id="works-title" className="section-title">
-                  対応例・公開制作物
-                </h2>
-                <p className="lead">
-                  仕組みの対応イメージと、代表の中山がn8n公式サイトで公開しているワークフローです。顧客への納入実績とは明確に区別して掲載しています。
-                </p>
-              </div>
-              <a
-                href={EXTERNAL_LINKS.n8nCreator}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-ai underline-offset-4 hover:underline"
-              >
-                n8n公式公開テンプレート一覧
-                <ArrowUpRight aria-hidden className="h-4 w-4" />
-                <span className="sr-only">（新しいタブで開きます）</span>
-              </a>
-            </div>
-
-            <ul className="grid gap-6 md:grid-cols-3">
-              {EXAMPLES.map((ex) => (
-                <li key={ex.title} className="card flex flex-col justify-between bg-paper p-6">
+              {PARTNER_ITEMS.map((item) => (
+                <li key={item.title} className="card flex flex-col justify-between p-6">
                   <div>
-                    <span className={ex.kind === "対応イメージ" ? "tag-human" : "tag-ai"}>
-                      {ex.kind}
+                    <span className={item.kind === "代表の公開制作物" ? "tag-ai" : "tag-human"}>
+                      {item.kind}
                     </span>
                     <h3 className="mt-3 text-[17px] font-bold leading-[1.5] text-ink">
-                      {ex.title}
+                      {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.85] text-muted-ink">{ex.body}</p>
+                    <p className="mt-2.5 text-[14px] leading-[1.85] text-muted-ink">{item.body}</p>
                   </div>
-                  {"href" in ex && ex.href ? (
+                  {"href" in item && item.href ? (
                     <a
-                      href={ex.href}
+                      href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-ai underline-offset-4 hover:underline"
                     >
-                      n8n.io で見る
+                      {item.linkLabel}
                       <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
                       <span className="sr-only">（新しいタブで開きます）</span>
                     </a>
@@ -302,11 +256,25 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <div className="space-y-2 rounded-lg border border-line bg-surface px-6 py-5 text-[14px] leading-[1.85] text-ink-soft">
+              <p className="font-semibold text-ink">協業の進め方について</p>
+              <p>
+                案件単位のスポット対応が可能です。顧客窓口の分担、実装範囲、引き渡し方法や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
+              </p>
+              <p className="text-[12px] text-muted-ink">
+                ※上記は対応イメージおよび代表の公開テンプレートであり、顧客への納入実績とは区別しています。
+              </p>
+            </div>
           </div>
         </section>
 
         {/* 進め方（コンパクト1段） */}
-        <section id="process" aria-labelledby="process-title" className="border-b border-line py-14 lg:py-20">
+        <section
+          id="process"
+          aria-labelledby="process-title"
+          className="border-b border-line bg-surface py-14 lg:py-20"
+        >
           <div className="wrap space-y-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-2">
@@ -321,22 +289,18 @@ export default function Home() {
             </div>
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PROCESS.map((p) => (
-                <li key={p.no} className="card p-5">
+                <li key={p.no} className="card bg-paper p-5">
                   <p className="font-mono text-[12px] font-semibold text-ai">{p.no}</p>
                   <h3 className="mt-1.5 text-[16px] font-bold text-ink">{p.title}</h3>
-                  <p className="mt-1 text-[14px] leading-[1.7] text-muted-ink">{p.body}</p>
+                  <p className="mt-1.5 text-[14px] leading-[1.75] text-muted-ink">{p.body}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* 会社と提供体制 */}
-        <section
-          id="company"
-          aria-labelledby="company-title"
-          className="bg-surface py-16 lg:py-24"
-        >
+        {/* 会社概要 */}
+        <section id="company" aria-labelledby="company-title" className="py-16 lg:py-24">
           <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="space-y-4">
               <p className="kicker">Company</p>
@@ -355,9 +319,9 @@ export default function Home() {
                 </div>
               ))}
               <div className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                <dt className="font-semibold text-ink">代表の公開作品</dt>
+                <dt className="font-semibold text-ink">代表の公開制作物</dt>
                 <dd className="text-ink-soft">
-                  n8n公式テンプレート集に、代表の中山が作成したワークフローを公開しています。
+                  ワークフロー自動化ツールn8nの公式テンプレート集に、代表の中山が作成したワークフローを公開しています。
                   <a
                     href={EXTERNAL_LINKS.n8nCreator}
                     target="_blank"
@@ -375,11 +339,11 @@ export default function Home() {
         </section>
 
         <CtaBand
-          title="自社の自動化も、顧客案件の開発も。"
-          body="対象業務や連携したいツールを伺い、対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもご相談いただけます。"
+          title="自社の自動化も、クライアント案件の開発も。"
+          body="対象業務や連携したいツールを伺い、対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもお気軽にお問い合わせください。"
           primaryLabel="自社の業務を相談する"
           href={CONTACT_HREF}
-          secondaryLabel="協業・開発を相談する"
+          secondaryLabel="協業・外部開発を相談する"
           secondaryHref={PARTNER_CONTACT_HREF}
         />
       </main>

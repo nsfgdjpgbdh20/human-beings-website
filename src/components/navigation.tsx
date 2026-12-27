@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
 import { BrandMark } from "@/components/brand-mark";
 
 export function Navigation() {
@@ -31,9 +31,9 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Human Beings トップページ">
+        <Link href="/" className="flex items-center gap-2.5" aria-label={`${COMPANY.name} トップページ`}>
           <BrandMark className="h-7 w-auto" priority />
-          <span className="text-[15px] font-bold tracking-[0.02em] text-ink">Human Beings</span>
+          <span className="whitespace-nowrap text-[15px] font-bold tracking-[0.02em] text-ink">{COMPANY.name}</span>
         </Link>
 
         <nav aria-label="メインメニュー" className="hidden lg:block">

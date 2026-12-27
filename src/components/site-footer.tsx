@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <BrandMark className="h-7 w-7" />
+            <BrandMark className="h-7 w-auto" />
             <span className="text-[15px] font-bold text-ink">{COMPANY.name}</span>
           </div>
           <p className="max-w-md text-sm leading-[1.9] text-muted-ink">

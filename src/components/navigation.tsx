@@ -32,7 +32,7 @@ export function Navigation() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Human Beings トップページ">
-          <BrandMark className="h-7 w-7" />
+          <BrandMark className="h-7 w-auto" priority />
           <span className="text-[15px] font-bold tracking-[0.02em] text-ink">Human Beings</span>
         </Link>
 

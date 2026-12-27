@@ -23,5 +23,4 @@ export const PARTNER_CONTACT_HREF = "/contact?topic=partner";
 export const EXTERNAL_LINKS = {
   n8nCreator: "https://n8n.io/creators/nakayama/",
   note: "https://note.com/humanbeings_ai",
-  instagram: "https://www.instagram.com/humanbeings_ai/",
 } as const;

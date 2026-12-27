@@ -39,11 +39,6 @@ export function SiteFooter() {
                 note<span className="sr-only">（新しいタブで開きます）</span>
               </a>
             </li>
-            <li>
-              <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="text-ink-soft underline-offset-4 hover:text-ink hover:underline">
-                Instagram<span className="sr-only">（新しいタブで開きます）</span>
-              </a>
-            </li>
           </ul>
         </nav>
       </div>

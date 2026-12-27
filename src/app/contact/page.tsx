@@ -38,7 +38,6 @@ export default async function ContactPage({
   const { topic } = await searchParams;
   const key = Array.isArray(topic) ? topic[0] : topic;
   const defaultSubject = (key && TOPIC_SUBJECTS[key]) || "";
-  const defaultMode = key === "partner" ? "partner" : "direct";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -65,7 +64,7 @@ export default async function ContactPage({
                 ご相談窓口
               </h1>
               <p className="lead">
-                自社の業務自動化・AI社員くんの導入から、制作会社・広告代理店様のクライアント案件の開発・協業まで受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
+                自社の業務自動化やAI社員くんの導入から、制作会社・広告代理店様のクライアント案件の開発・協業まで、こちらから受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
               </p>
             </div>
 
@@ -94,7 +93,7 @@ export default async function ContactPage({
           </div>
 
           <div className="card p-6 sm:p-8">
-            <ContactForm defaultSubject={defaultSubject} defaultMode={defaultMode} />
+            <ContactForm defaultSubject={defaultSubject} />
           </div>
         </div>
       </main>

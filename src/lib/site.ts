@@ -12,13 +12,11 @@ export const COMPANY = {
 
 export const NAV_ITEMS = [
   { name: "事業内容", href: "/#services" },
-  { name: "協業パートナー", href: "/#partner" },
   { name: "AI社員くん", href: "/ai-shain" },
   { name: "会社情報", href: "/#company" },
 ] as const;
 
 export const CONTACT_HREF = "/contact";
-export const PARTNER_CONTACT_HREF = "/contact?topic=partner";
 
 export const EXTERNAL_LINKS = {
   n8nCreator: "https://n8n.io/creators/nakayama/",

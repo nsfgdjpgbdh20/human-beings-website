@@ -5,13 +5,7 @@ import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { FlowDiagram } from "@/components/flow-diagram";
 import { CtaBand } from "@/components/cta-band";
-import {
-  COMPANY,
-  CONTACT_HREF,
-  EXTERNAL_LINKS,
-  PARTNER_CONTACT_HREF,
-  SITE_URL,
-} from "@/lib/site";
+import { COMPANY, CONTACT_HREF, EXTERNAL_LINKS, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -41,26 +35,6 @@ const SERVICES = [
     priceNote: "対象範囲・仕様に応じて個別にお見積もり",
     href: CONTACT_HREF,
     linkLabel: "開発について問い合わせる",
-  },
-] as const;
-
-const PARTNER_ITEMS = [
-  {
-    kind: "協業の対応例",
-    title: "LP・フォーム連携のスポット実装",
-    body: "制作中のLPや問い合わせフォームから、予約台帳・CRM・Slack通知までをつなぐバックエンド部分を実装します。",
-  },
-  {
-    kind: "協業の対応例",
-    title: "クライアント向け業務アプリ開発",
-    body: "予約管理や会員マイページなど、デザイン・フロントエンド以外のシステム構築部分を外部パートナーとして担当します。",
-  },
-  {
-    kind: "代表の公開制作物",
-    title: "n8n公式公開ワークフロー",
-    body: "代表の中山がn8n公式サイトで公開中のテンプレートです。SEO順位低下の自動分析や、Slack承認付きの台帳連携などを公開しています。",
-    href: EXTERNAL_LINKS.n8nCreator,
-    linkLabel: "n8n.io で公開テンプレートを見る",
   },
 ] as const;
 
@@ -137,17 +111,17 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link href={CONTACT_HREF} className="btn-primary">
-                  自社の業務を相談する
+                  お問い合わせ
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
-                <Link href={PARTNER_CONTACT_HREF} className="btn-secondary">
-                  協業・外部開発を相談する
+                <Link href="/ai-shain" className="btn-secondary">
+                  主力サービス「AI社員くん」を見る
                 </Link>
               </div>
               <ul className="flex flex-col gap-2 text-[14px] text-ink-soft sm:flex-row sm:flex-wrap sm:gap-x-6">
                 <li className="flex items-center gap-2">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ai" />
-                  スポット案件から対応
+                  スポット案件・協業にも対応
                 </li>
                 <li className="flex items-center gap-2">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-human" />
@@ -201,80 +175,27 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
 
-        {/* 制作会社・広告代理店向け協業案内＋対応例 */}
-        <section
-          id="partner"
-          aria-labelledby="partner-title"
-          className="border-b border-line py-16 lg:py-24"
-        >
-          <div className="wrap space-y-10">
-            <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-              <div className="space-y-3">
-                <p className="kicker">For Partners</p>
-                <h2 id="partner-title" className="section-title">
-                  制作会社・広告代理店の方へ
-                </h2>
-                <p className="lead">
-                  クライアント案件のフォーム連携やデータ集計の自動化、業務Webアプリの実装を、外部の開発パートナーとして支援します。
-                </p>
-              </div>
-              <div className="flex lg:justify-end">
-                <Link href={PARTNER_CONTACT_HREF} className="btn-primary">
-                  協業について問い合わせる
+            {/* 制作会社・広告代理店向け協業の簡潔な案内 */}
+            <div className="rounded-lg border border-line bg-paper p-6 sm:p-7">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-3xl space-y-1.5">
+                  <p className="text-[16px] font-bold text-ink">制作会社・広告代理店様との協業にも対応しています</p>
+                  <p className="text-[14px] leading-[1.85] text-muted-ink">
+                    クライアント案件のLP・フォーム連携、レポート集計の自動化、予約・業務Webアプリの実装などを案件単位のスポットでお引き受けします。顧客窓口の分担や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
+                  </p>
+                </div>
+                <Link href={CONTACT_HREF} className="btn-secondary shrink-0">
+                  ご相談窓口へ
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
               </div>
-            </div>
-
-            <ul className="grid gap-5 md:grid-cols-3">
-              {PARTNER_ITEMS.map((item) => (
-                <li key={item.title} className="card flex flex-col justify-between p-6">
-                  <div>
-                    <span className={item.kind === "代表の公開制作物" ? "tag-ai" : "tag-human"}>
-                      {item.kind}
-                    </span>
-                    <h3 className="mt-3 text-[17px] font-bold leading-[1.5] text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.85] text-muted-ink">{item.body}</p>
-                  </div>
-                  {"href" in item && item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-ai underline-offset-4 hover:underline"
-                    >
-                      {item.linkLabel}
-                      <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
-                      <span className="sr-only">（新しいタブで開きます）</span>
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-
-            <div className="space-y-2 rounded-lg border border-line bg-surface px-6 py-5 text-[14px] leading-[1.85] text-ink-soft">
-              <p className="font-semibold text-ink">協業の進め方について</p>
-              <p>
-                案件単位のスポット対応が可能です。顧客窓口の分担、実装範囲、引き渡し方法や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
-              </p>
-              <p className="text-[12px] text-muted-ink">
-                ※上記は対応イメージおよび代表の公開テンプレートであり、顧客への納入実績とは区別しています。
-              </p>
             </div>
           </div>
         </section>
 
         {/* 進め方（コンパクト1段） */}
-        <section
-          id="process"
-          aria-labelledby="process-title"
-          className="border-b border-line bg-surface py-14 lg:py-20"
-        >
+        <section id="process" aria-labelledby="process-title" className="border-b border-line py-14 lg:py-20">
           <div className="wrap space-y-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-2">
@@ -289,7 +210,7 @@ export default function Home() {
             </div>
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PROCESS.map((p) => (
-                <li key={p.no} className="card bg-paper p-5">
+                <li key={p.no} className="card p-5">
                   <p className="font-mono text-[12px] font-semibold text-ai">{p.no}</p>
                   <h3 className="mt-1.5 text-[16px] font-bold text-ink">{p.title}</h3>
                   <p className="mt-1.5 text-[14px] leading-[1.75] text-muted-ink">{p.body}</p>
@@ -300,7 +221,7 @@ export default function Home() {
         </section>
 
         {/* 会社概要 */}
-        <section id="company" aria-labelledby="company-title" className="py-16 lg:py-24">
+        <section id="company" aria-labelledby="company-title" className="bg-surface py-16 lg:py-24">
           <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="space-y-4">
               <p className="kicker">Company</p>
@@ -341,10 +262,8 @@ export default function Home() {
         <CtaBand
           title="自社の自動化も、クライアント案件の開発も。"
           body="対象業務や連携したいツールを伺い、対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもお気軽にお問い合わせください。"
-          primaryLabel="自社の業務を相談する"
+          primaryLabel="お問い合わせ"
           href={CONTACT_HREF}
-          secondaryLabel="協業・外部開発を相談する"
-          secondaryHref={PARTNER_CONTACT_HREF}
         />
       </main>
       <SiteFooter />

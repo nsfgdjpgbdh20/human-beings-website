@@ -392,9 +392,9 @@ export default function N8nPage() {
                     <h2 className="text-3xl font-bold text-gray-900">Note</h2>
                     <p className="max-w-3xl text-gray-600">自動化のナレッジや最新情報を発信しています。</p>
                 </div>
-                <NoteFeed feedUrl="https://note.com/humanbeings_ai/m/md605f12236e4/rss" />
+                <NoteFeed feedUrl="https://note.com/shunnakayamajp/m/md605f12236e4/rss" />
                  <div className="flex justify-center">
-                      <Link href="https://note.com/humanbeings_ai" target="_blank" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors border-b border-gray-900 pb-0.5 hover:border-gray-600">
+                      <Link href="https://note.com/humanbeings_inc" target="_blank" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors border-b border-gray-900 pb-0.5 hover:border-gray-600">
                           すべてのコラムを見る <ArrowRight className="h-3 w-3" />
                       </Link>
                  </div>

@@ -68,7 +68,7 @@ export function NoteFeed({ feedUrl }: NoteFeedProps) {
     return (
       <div className="w-full py-12 text-center border border-dashed border-gray-300 rounded-2xl bg-gray-50/50">
         <p className="text-gray-500">記事の取得に失敗したか、まだ記事が投稿されていません。</p>
-        <Link href="https://note.com/humanbeings_ai" target="_blank" className="text-sm font-semibold text-blue-600 hover:underline mt-2 inline-block">
+        <Link href="https://note.com/humanbeings_inc" target="_blank" className="text-sm font-semibold text-blue-600 hover:underline mt-2 inline-block">
           Noteで直接見る &rarr;
         </Link>
       </div>

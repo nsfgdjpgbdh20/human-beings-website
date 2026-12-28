@@ -46,8 +46,9 @@ export function Hero({ lines, lead, actions, scene }: { lines: readonly string[]
 }
 
 export function SectionHead({ id, title, children, as: Tag = "h2" }: { id: string; title: string; children?: ReactNode; as?: "h1" | "h2" }) {
+  const long = title.split("\n").some((line) => line.length > 8);
   return (
-    <div className="d-head">
+    <div className="d-head" data-long={long}>
       <Tag id={id} className="d-title">
         {title}
       </Tag>
@@ -125,29 +126,30 @@ export function MiniList({ items }: { items: readonly MiniItem[] }) {
 
 export type RowItem = { mark: string; unit?: string; title: string; text: string };
 
-/** ベルトに乗って流れてくる4枚。会社は進め方、個人は数字に使う */
+/** 特大の数字を1件ずつ見せる区画。単位があれば実績の数字、なければ手順として段をずらす */
 export function BeltRow({ id, title, lead, items }: { id: string; title: string; lead?: string; items: readonly RowItem[] }) {
+  const steps = !items.some((item) => item.unit);
   return (
     <section id={id} className="d-row" aria-labelledby={`${id}-title`}>
       <div className="d-wrap">
         <SectionHead id={`${id}-title`} title={title}>
           {lead ? <p className="d-lead">{lead}</p> : null}
         </SectionHead>
-      </div>
-      <InView>
-        <ol className="d-wrap d-row__track" tabIndex={0} aria-label={title}>
+        <ol className={steps ? "d-figures d-figures--steps" : "d-figures"}>
           {items.map((item, i) => (
-            <li key={item.title} className="d-card" style={index(i)}>
-              <p className="d-card__mark">
+            <li key={item.title} className="d-figure" style={index(i)}>
+              <p className="d-figure__mark">
                 {item.mark}
                 {item.unit ? <small>{item.unit}</small> : null}
               </p>
-              <p className="d-card__title">{item.title}</p>
-              <p className="d-card__text">{item.text}</p>
+              <div>
+                <h3 className="d-figure__title">{item.title}</h3>
+                <p className="d-figure__text">{item.text}</p>
+              </div>
             </li>
           ))}
         </ol>
-      </InView>
+      </div>
       <div className="d-belt" aria-hidden="true">
         <div className="d-belt__tread" />
       </div>
@@ -205,7 +207,7 @@ export function Facts({ id, title, side, rows }: { id: string; title: string; si
 
 export function Closing({ title, body, person, children, as: Tag = "h2" }: { title: string; body: string; person?: ReactNode; children?: ReactNode; as?: "h1" | "h2" }) {
   return (
-    <section className="d-closing" aria-labelledby="closing-title">
+    <section className="d-closing d-iris" aria-labelledby="closing-title">
       <div className={person ? "d-wrap d-closing__inner" : "d-wrap d-closing__inner d-closing__inner--plain"}>
         <div className="d-closing__text">
           <Tag id="closing-title" className="d-title">

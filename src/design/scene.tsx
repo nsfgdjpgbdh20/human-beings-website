@@ -96,6 +96,7 @@ export function Scene({
   return (
     <div ref={root} className="d-scene" data-phase={phase} style={{ "--n": step } as CSSProperties}>
       <div className="d-scene__stage" aria-hidden="true">
+        <div className="d-scene__sun" />
         <div className="d-scene__person">{person}</div>
 
         {/* 搬送中に両端の書類が突然消えないよう、画面外の前後1枚も保持する */}
@@ -136,7 +137,7 @@ export function Scene({
               <rect x="93" y="5" width="134" height="100" rx="8" fill="var(--d-raw-3)" />
               <path d="M112 30q10-12 20 0t20 0t20 0t20 0h14M112 51q10-12 20 0t20 0t20 0" fill="none" stroke="var(--d-ink)" strokeWidth="5" strokeLinecap="round" />
             </g>
-            <path d="M64 70h192l-16 38H80z" fill="var(--d-ink)" />
+            <path d="M64 70h192l-16 38H80z" fill="var(--d-pic-pale)" />
             <rect x="4" y="96" width="312" height="204" rx="26" fill="#fff" />
             <rect x="4" y="238" width="312" height="62" fill="var(--d-sub)" />
             <rect x="25" y="124" width="270" height="86" rx="14" fill="var(--d-ink)" />

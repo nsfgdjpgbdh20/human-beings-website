@@ -6,10 +6,20 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { COMPANY, CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
 import { BrandMark } from "@/components/brand-mark";
+import { ScrollProgressBar } from "@/components/motion-primitives";
 
 export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // スクロール時にヘッダーへ繊細な影を添える
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // ページ遷移したらモバイルメニューを閉じる
   useEffect(() => {
@@ -29,7 +39,12 @@ export function Navigation() {
   const isCurrent = (href: string) => !href.includes("#") && pathname === href;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header
+      className={`sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur transition-shadow duration-200 supports-[backdrop-filter]:bg-paper/85 ${
+        scrolled ? "shadow-[0_8px_24px_-18px_rgba(15,20,25,0.35)]" : ""
+      }`}
+    >
+      <ScrollProgressBar />
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Link href="/" className="flex items-center gap-2.5" aria-label={`${COMPANY.name} トップページ`}>
           <BrandMark className="h-7 w-auto" priority />

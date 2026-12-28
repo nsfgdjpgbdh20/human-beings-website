@@ -5,6 +5,14 @@ import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { FlowDiagram } from "@/components/flow-diagram";
 import { CtaBand } from "@/components/cta-band";
+import {
+  HeroFadeIn,
+  HeroLineReveal,
+  HeroStage,
+  InteractiveCard,
+  ProcessSteps,
+  RevealBlock,
+} from "@/components/motion-primitives";
 import { COMPANY, CONTACT_HREF, EXTERNAL_LINKS, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -96,46 +104,60 @@ export default function Home() {
       />
       <Navigation />
       <main id="main">
-        {/* ヒーロー */}
-        <section className="border-b border-line">
+        {/* ヒーロー：文字リビール＋マウス追従スポットライト＋ライブワークフロー図 */}
+        <HeroStage>
           <div className="wrap grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
             <div className="space-y-7">
-              <p className="kicker">AI &amp; Automation Engineering</p>
+              <HeroFadeIn delay={0}>
+                <p className="kicker">AI &amp; Automation Engineering</p>
+              </HeroFadeIn>
+
               <h1 className="text-[2.15rem] font-bold leading-[1.32] tracking-[-0.02em] text-ink sm:text-[2.85rem] xl:text-[3.25rem]">
-                AIとシステム開発で、
-                <br />
-                企業の業務を自動化する。
+                <HeroLineReveal delay={0.05}>AIとシステム開発で、</HeroLineReveal>
+                <HeroLineReveal delay={0.16}>企業の業務を自動化する。</HeroLineReveal>
               </h1>
-              <p className="max-w-xl text-[16px] leading-[1.9] text-muted-ink sm:text-[17px]">
-                日々の集計や転記の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href={CONTACT_HREF} className="btn-primary">
-                  お問い合わせ
-                  <ArrowRight aria-hidden className="h-4 w-4" />
-                </Link>
-                <Link href="/ai-shain" className="btn-secondary">
-                  主力サービス「AI社員くん」を見る
-                </Link>
-              </div>
-              <ul className="flex flex-col gap-2 text-[14px] text-ink-soft sm:flex-row sm:flex-wrap sm:gap-x-6">
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ai" />
-                  スポット案件・協業にも対応
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-human" />
-                  送信・変更は人が確認する設計
-                </li>
-                <li className="flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ink" />
-                  秘密保持契約（NDA）対応
-                </li>
-              </ul>
+
+              <HeroFadeIn delay={0.26}>
+                <p className="max-w-xl text-[16px] leading-[1.9] text-muted-ink sm:text-[17px]">
+                  日々の集計や転記の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。
+                </p>
+              </HeroFadeIn>
+
+              <HeroFadeIn delay={0.34}>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Link href={CONTACT_HREF} className="btn-primary group">
+                    お問い合わせ
+                    <ArrowRight
+                      aria-hidden
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </Link>
+                  <Link href="/ai-shain" className="btn-secondary">
+                    主力サービス「AI社員くん」を見る
+                  </Link>
+                </div>
+              </HeroFadeIn>
+
+              <HeroFadeIn delay={0.42}>
+                <ul className="flex flex-col gap-2 text-[14px] text-ink-soft sm:flex-row sm:flex-wrap sm:gap-x-6">
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ai" />
+                    スポット案件・協業にも対応
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-human" />
+                    送信・変更は人が確認する設計
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ink" />
+                    秘密保持契約（NDA）対応
+                  </li>
+                </ul>
+              </HeroFadeIn>
             </div>
             <FlowDiagram />
           </div>
-        </section>
+        </HeroStage>
 
         {/* 事業内容 */}
         <section
@@ -144,7 +166,7 @@ export default function Home() {
           className="border-b border-line bg-surface py-16 lg:py-24"
         >
           <div className="wrap space-y-12">
-            <div className="max-w-2xl space-y-3">
+            <RevealBlock className="max-w-2xl space-y-3">
               <p className="kicker">Services</p>
               <h2 id="services-title" className="section-title">
                 事業内容
@@ -152,11 +174,15 @@ export default function Home() {
               <p className="lead">
                 AIエージェントの本格導入から、スポットの業務自動化やWebアプリ開発まで、課題の大きさに合わせてご支援します。
               </p>
-            </div>
+            </RevealBlock>
 
             <ol className="grid gap-6 md:grid-cols-3">
-              {SERVICES.map((s) => (
-                <li key={s.no} className="card flex flex-col justify-between bg-paper p-7">
+              {SERVICES.map((s, idx) => (
+                <InteractiveCard
+                  key={s.no}
+                  delay={idx * 0.08}
+                  className="card flex flex-col justify-between bg-paper p-7"
+                >
                   <div>
                     <p className="font-mono text-[13px] font-semibold text-ai">{s.no}</p>
                     <h3 className="mt-2 text-[20px] font-bold text-ink">{s.title}</h3>
@@ -169,35 +195,45 @@ export default function Home() {
                       className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ai underline-offset-4 hover:underline"
                     >
                       {s.linkLabel}
-                      <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                      <ArrowRight
+                        aria-hidden
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      />
                     </Link>
                   </div>
-                </li>
+                </InteractiveCard>
               ))}
             </ol>
 
             {/* 制作会社・広告代理店向け協業の簡潔な案内 */}
-            <div className="rounded-lg border border-line bg-paper p-6 sm:p-7">
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-3xl space-y-1.5">
-                  <p className="text-[16px] font-bold text-ink">制作会社・広告代理店様との協業にも対応しています</p>
-                  <p className="text-[14px] leading-[1.85] text-muted-ink">
-                    クライアント案件のLP・フォーム連携、レポート集計の自動化、予約・業務Webアプリの実装などを案件単位のスポットでお引き受けします。顧客窓口の分担や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
-                  </p>
+            <RevealBlock delay={0.12}>
+              <div className="group rounded-lg border border-line bg-paper p-6 transition-all duration-300 hover:border-ai/40 hover:shadow-[0_14px_30px_-24px_rgba(0,109,150,0.35)] sm:p-7">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="max-w-3xl space-y-1.5">
+                    <p className="text-[16px] font-bold text-ink">
+                      制作会社・広告代理店様との協業にも対応しています
+                    </p>
+                    <p className="text-[14px] leading-[1.85] text-muted-ink">
+                      クライアント案件のLP・フォーム連携、レポート集計の自動化、予約・業務Webアプリの実装などを案件単位のスポットでお引き受けします。顧客窓口の分担や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
+                    </p>
+                  </div>
+                  <Link href={CONTACT_HREF} className="btn-secondary group/btn shrink-0">
+                    ご相談窓口へ
+                    <ArrowRight
+                      aria-hidden
+                      className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                    />
+                  </Link>
                 </div>
-                <Link href={CONTACT_HREF} className="btn-secondary shrink-0">
-                  ご相談窓口へ
-                  <ArrowRight aria-hidden className="h-4 w-4" />
-                </Link>
               </div>
-            </div>
+            </RevealBlock>
           </div>
         </section>
 
-        {/* 進め方（コンパクト1段） */}
+        {/* 進め方（スクロール連動ライン＋4ステップ） */}
         <section id="process" aria-labelledby="process-title" className="border-b border-line py-14 lg:py-20">
           <div className="wrap space-y-8">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <RevealBlock className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-2">
                 <p className="kicker">Process</p>
                 <h2 id="process-title" className="section-title">
@@ -207,23 +243,15 @@ export default function Home() {
               <p className="text-[14px] text-muted-ink">
                 範囲と受入条件を合意してから構築に進みます。
               </p>
-            </div>
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS.map((p) => (
-                <li key={p.no} className="card p-5">
-                  <p className="font-mono text-[12px] font-semibold text-ai">{p.no}</p>
-                  <h3 className="mt-1.5 text-[16px] font-bold text-ink">{p.title}</h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.75] text-muted-ink">{p.body}</p>
-                </li>
-              ))}
-            </ol>
+            </RevealBlock>
+            <ProcessSteps steps={PROCESS} />
           </div>
         </section>
 
         {/* 会社概要 */}
         <section id="company" aria-labelledby="company-title" className="bg-surface py-16 lg:py-24">
           <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="space-y-4">
+            <RevealBlock className="space-y-4">
               <p className="kicker">Company</p>
               <h2 id="company-title" className="section-title">
                 会社概要
@@ -231,31 +259,36 @@ export default function Home() {
               <p className="lead">
                 品質を保つため、同時にお引き受けする構築案件の数を限っています。既製ツールの方が合う場合は、その旨を正直にお伝えします。
               </p>
-            </div>
-            <dl className="divide-y divide-line border-y border-line text-[15px] leading-[1.85]">
-              {COMPANY_ROWS.map(([k, v]) => (
-                <div key={k} className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                  <dt className="font-semibold text-ink">{k}</dt>
-                  <dd className="text-ink-soft">{v}</dd>
-                </div>
-              ))}
-              <div className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                <dt className="font-semibold text-ink">代表の公開制作物</dt>
-                <dd className="text-ink-soft">
-                  ワークフロー自動化ツールn8nの公式テンプレート集に、代表の中山が作成したワークフローを公開しています。
-                  <a
-                    href={EXTERNAL_LINKS.n8nCreator}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-1 inline-flex items-center gap-0.5 text-ai underline underline-offset-4"
+            </RevealBlock>
+            <RevealBlock delay={0.1}>
+              <dl className="divide-y divide-line border-y border-line text-[15px] leading-[1.85]">
+                {COMPANY_ROWS.map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="grid gap-1 px-2 py-4 transition-colors duration-150 hover:bg-paper/70 sm:grid-cols-[9.5rem_1fr] sm:gap-6"
                   >
-                    n8n.io で見る
-                    <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
-                    <span className="sr-only">（新しいタブで開きます）</span>
-                  </a>
-                </dd>
-              </div>
-            </dl>
+                    <dt className="font-semibold text-ink">{k}</dt>
+                    <dd className="text-ink-soft">{v}</dd>
+                  </div>
+                ))}
+                <div className="grid gap-1 px-2 py-4 transition-colors duration-150 hover:bg-paper/70 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+                  <dt className="font-semibold text-ink">代表の公開制作物</dt>
+                  <dd className="text-ink-soft">
+                    ワークフロー自動化ツールn8nの公式テンプレート集に、代表の中山が作成したワークフローを公開しています。
+                    <a
+                      href={EXTERNAL_LINKS.n8nCreator}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1 inline-flex items-center gap-0.5 text-ai underline underline-offset-4 transition-opacity hover:opacity-80"
+                    >
+                      n8n.io で見る
+                      <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                      <span className="sr-only">（新しいタブで開きます）</span>
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </RevealBlock>
           </div>
         </section>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type Slip = { raw: string; done: string };
 
@@ -37,18 +37,16 @@ function DoneLines({ index }: { index: number }) {
 
 /**
  * 書類がベルトを流れ、機械で整い、人が承認すると先へ進む場面。
- * 何もしなくても一定の間隔で承認され、訪問者がボタンを押すとその場で承認される。
+ * ベルトの説明は人物の前に来た書類と同じデータから作る。
  */
 export function Scene({
   person,
   sleeve,
   slips,
-  note,
 }: {
   person: ReactNode;
   sleeve: string;
   slips: readonly Slip[];
-  note: string;
 }) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<Phase>("wait");
@@ -96,9 +94,7 @@ export function Scene({
     return () => window.clearTimeout(timer);
   }, [phase, auto, visible]);
 
-  const approve = useCallback(() => {
-    setPhase((p) => (p === "wait" ? "stamp" : p));
-  }, []);
+  const current = slips[step % slips.length];
 
   return (
     <div ref={root} className="d-scene" data-phase={phase} style={{ "--n": step } as CSSProperties}>
@@ -139,17 +135,18 @@ export function Scene({
 
         <div className="d-machine">
           <svg viewBox="0 0 320 300">
-            <path d="M96 62h128l-22 44h-84z" fill="var(--d-ink)" />
+            <g className="d-machine__paper">
+              <rect x="93" y="5" width="134" height="100" rx="8" fill="var(--d-raw-3)" />
+              <path d="M112 30q10-12 20 0t20 0t20 0t20 0h14M112 51q10-12 20 0t20 0t20 0" fill="none" stroke="var(--d-ink)" strokeWidth="5" strokeLinecap="round" />
+            </g>
+            <path d="M64 70h192l-16 38H80z" fill="var(--d-ink)" />
             <rect x="4" y="96" width="312" height="204" rx="26" fill="#fff" />
             <rect x="4" y="238" width="312" height="62" fill="var(--d-sub)" />
-            <rect x="46" y="134" width="150" height="74" rx="14" fill="var(--d-ink)" />
-            <text x="121" y="189" textAnchor="middle" fontSize="50" fontWeight="900" fill="#fff" style={{ fontFamily: "inherit" }}>
-              AI
+            <rect x="25" y="124" width="270" height="86" rx="14" fill="var(--d-ink)" />
+            <text x="160" y="183" textAnchor="middle" fontSize="47" fontWeight="900" fill="#fff" style={{ fontFamily: "inherit" }}>
+              AIで整理
             </text>
-            <circle className="d-machine__lamp" cx="250" cy="152" r="17" />
-            <path d="M233 194h34" stroke="var(--d-ink)" strokeWidth="9" strokeLinecap="round" />
-            <path d="M154 62V22" stroke="var(--d-ink)" strokeWidth="10" strokeLinecap="round" />
-            <circle cx="154" cy="18" r="14" fill="var(--d-stamp)" />
+            <path d="M86 269h148m-18-16 18 16-18 16" fill="none" stroke="var(--d-ink)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
 
@@ -168,12 +165,14 @@ export function Scene({
       <div className="d-belt">
         <div className="d-belt__tread" aria-hidden="true" />
         <div className="d-wrap d-belt__panel">
-          <p>{note}</p>
-          <button type="button" className="d-push" aria-disabled={phase !== "wait"} data-down={phase === "stamp"} onClick={approve}>
-            承認する
-          </button>
-          <button type="button" className="d-pause" aria-pressed={!auto} onClick={() => setAuto((v) => !v)}>
-            {auto ? "動きを止める" : "動かす"}
+          <p className="d-example">
+            <span className="d-example__pair">
+              {current.raw}<span aria-hidden="true">→</span><span className="d-sr">から</span>{current.done}<span className="d-sr">を</span>
+            </span>
+            <span>AIが作成し、人が確認します。</span>
+          </p>
+          <button type="button" className="d-pause" onClick={() => setAuto((v) => !v)}>
+            {auto ? "動きを止める" : "再生する"}
           </button>
         </div>
       </div>

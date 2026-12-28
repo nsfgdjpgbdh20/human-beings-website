@@ -100,7 +100,6 @@ export default function Home() {
               person={<PersonBob />}
               sleeve="#ffc93c"
               slips={SLIPS}
-              note="整えるのはAIに任せ、送信や変更の前には人が確認します。赤いボタンで承認すると、書類が先へ進みます。"
             />
           }
         />

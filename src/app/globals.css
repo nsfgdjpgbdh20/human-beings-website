@@ -153,6 +153,14 @@
     background-size: 24px 24px;
   }
 
+  .marquee-track {
+    animation: hb-marquee 30s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
   .card {
     @apply rounded-lg border border-line bg-surface;
   }
@@ -261,5 +269,20 @@
 
   .n8n-section-bg {
     background: linear-gradient(180deg, #fafafa 0%, #ffffff 50%, #fafafa 100%);
+  }
+}
+
+@keyframes hb-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

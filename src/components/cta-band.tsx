@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Closing } from "@/design/blocks";
-import { PersonGlasses } from "@/design/people";
 import { CONTACT_HREF } from "@/lib/site";
 
 export function CtaBand({
@@ -15,7 +14,7 @@ export function CtaBand({
   href?: string;
 }) {
   return (
-    <Closing title={title} body={body} person={<PersonGlasses />}>
+    <Closing title={title} body={body}>
       <Link href={href} className="d-btn">
         {label}
       </Link>

@@ -37,7 +37,6 @@ function DoneLines({ index }: { index: number }) {
 
 /**
  * 書類がベルトを流れ、機械で整い、人が承認すると先へ進む場面。
- * ベルトの説明は人物の前に来た書類と同じデータから作る。
  */
 export function Scene({
   person,
@@ -93,8 +92,6 @@ export function Scene({
     const timer = window.setTimeout(() => setPhase("stamp"), WAIT_MS);
     return () => window.clearTimeout(timer);
   }, [phase, auto, visible]);
-
-  const current = slips[step % slips.length];
 
   return (
     <div ref={root} className="d-scene" data-phase={phase} style={{ "--n": step } as CSSProperties}>
@@ -162,19 +159,18 @@ export function Scene({
         </div>
       </div>
 
-      <div className="d-belt">
-        <div className="d-belt__tread" aria-hidden="true" />
-        <div className="d-wrap d-belt__panel">
-          <p className="d-example">
-            <span className="d-example__pair">
-              {current.raw}<span aria-hidden="true">→</span><span className="d-sr">から</span>{current.done}<span className="d-sr">を</span>
-            </span>
-            <span>AIが作成し、人が確認します。</span>
-          </p>
-          <button type="button" className="d-pause" onClick={() => setAuto((v) => !v)}>
-            {auto ? "動きを止める" : "再生する"}
-          </button>
-        </div>
+      <button
+        type="button"
+        className="d-scene__toggle"
+        aria-label={auto ? "動きを止める" : "再生する"}
+        onClick={() => setAuto((v) => !v)}
+      >
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d={auto ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 2l13 8-13 8z"} />
+        </svg>
+      </button>
+      <div className="d-belt" aria-hidden="true">
+        <div className="d-belt__tread" />
       </div>
     </div>
   );

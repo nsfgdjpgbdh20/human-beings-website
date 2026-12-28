@@ -203,10 +203,10 @@ export function Facts({ id, title, side, rows }: { id: string; title: string; si
   );
 }
 
-export function Closing({ title, body, person, children, as: Tag = "h2" }: { title: string; body: string; person: ReactNode; children?: ReactNode; as?: "h1" | "h2" }) {
+export function Closing({ title, body, person, children, as: Tag = "h2" }: { title: string; body: string; person?: ReactNode; children?: ReactNode; as?: "h1" | "h2" }) {
   return (
     <section className="d-closing" aria-labelledby="closing-title">
-      <div className="d-wrap d-closing__inner">
+      <div className={person ? "d-wrap d-closing__inner" : "d-wrap d-closing__inner d-closing__inner--plain"}>
         <div className="d-closing__text">
           <Tag id="closing-title" className="d-title">
             {title}
@@ -214,9 +214,7 @@ export function Closing({ title, body, person, children, as: Tag = "h2" }: { tit
           <p className="d-lead">{body}</p>
           {children}
         </div>
-        <div className="d-closing__person" aria-hidden="true">
-          {person}
-        </div>
+        {person && <div className="d-closing__person" aria-hidden="true">{person}</div>}
       </div>
     </section>
   );

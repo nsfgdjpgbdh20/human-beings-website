@@ -286,7 +286,6 @@
   }
 
   .d-hero__sub .d-lead,
-  .d-belt__panel p,
   .d-pagehead__text .d-lead {
     word-break: auto-phrase;
     text-wrap: balance;
@@ -534,61 +533,33 @@
     transition: background-position var(--move, 1s) cubic-bezier(0.6, 0, 0.25, 1);
   }
 
-  .d-belt__panel {
+  .d-scene > .d-belt {
+    padding-bottom: 0.65rem;
+  }
+
+  .d-scene__toggle {
+    position: absolute;
+    z-index: 6;
+    left: 4vw;
+    bottom: calc(32cqw + 2rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.5rem;
-    padding-block: 0.95rem;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--d-ink);
+    background: rgb(255 255 255 / 55%);
   }
 
-  .d-example {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 1.75rem;
-    font-size: 0.93rem;
-    line-height: 1.6;
+  .d-scene__toggle:hover {
+    background: #fff;
   }
 
-  .d-example__pair {
-    font-size: clamp(1rem, 1.6vw, 1.3rem);
-    font-weight: 900;
-  }
-
-  .d-example__pair > [aria-hidden] {
-    margin-inline: 0.5em;
-    color: var(--d-ground);
-  }
-
-  .d-belt :focus-visible {
-    outline-color: #fff;
-  }
-
-  .d-pause {
-    min-width: 6.4rem;
-    min-height: 2.75rem;
-    padding-inline: 0.5rem;
-    font-weight: 700;
-    font-size: 0.85rem;
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  @media (max-width: 45rem) {
-    .d-example {
-      display: grid;
-      font-size: clamp(0.75rem, 3.5vw, 0.9rem);
-    }
-
-    .d-example__pair {
-      font-size: clamp(0.8rem, 3.9vw, 1rem);
-    }
-
-    .d-pause {
-      min-width: 5rem;
-      padding-inline: 0;
-      font-size: 0.78rem;
+  @media (min-width: 45rem) {
+    .d-scene__toggle {
+      left: auto;
+      right: 4vw;
+      bottom: calc(15cqw + 2rem);
     }
   }
 
@@ -975,6 +946,20 @@
     .d-closing__person {
       width: min(26rem, 100%);
     }
+  }
+
+  .d-closing__inner--plain {
+    grid-template-columns: 1fr;
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
+
+  .d-closing__inner--plain .d-closing__text {
+    justify-self: center;
+    justify-items: center;
+    padding-bottom: 0;
+    text-align: center;
+    text-wrap: balance;
+    gap: 1rem;
   }
 
   /* 下層ページの冒頭 */

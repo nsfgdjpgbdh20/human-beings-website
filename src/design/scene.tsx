@@ -58,7 +58,13 @@ export function Scene({
 
   // 動きを減らす設定の人には自動で動かさない
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stopIfReduced = () => {
+      if (motion.matches) setAuto(false);
+    };
+    stopIfReduced();
+    motion.addEventListener("change", stopIfReduced);
+    return () => motion.removeEventListener("change", stopIfReduced);
   }, []);
 
   // 画面の外では止める
@@ -71,16 +77,22 @@ export function Scene({
   }, []);
 
   useEffect(() => {
-    if (phase === "wait" && (!auto || !visible)) return;
-    const ms = phase === "move" ? MOVE_MS : phase === "wait" ? WAIT_MS : STAMP_MS;
+    if (phase === "wait") return;
+    const ms = phase === "move" ? MOVE_MS : STAMP_MS;
     const timer = window.setTimeout(() => {
       if (phase === "move") setPhase("wait");
-      if (phase === "wait") setPhase("stamp");
       if (phase === "stamp") {
         setStep((n) => n + 1);
         setPhase("move");
       }
     }, ms);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
+  // 停止や画面外への移動で、進行中の押印と搬送のタイマーを巻き戻さない。
+  useEffect(() => {
+    if (phase !== "wait" || !auto || !visible) return;
+    const timer = window.setTimeout(() => setPhase("stamp"), WAIT_MS);
     return () => window.clearTimeout(timer);
   }, [phase, auto, visible]);
 
@@ -93,7 +105,8 @@ export function Scene({
       <div className="d-scene__stage" aria-hidden="true">
         <div className="d-scene__person">{person}</div>
 
-        {[2, 1, 0, -1, -2, -3, -4].map((r) => {
+        {/* 搬送中に両端の書類が突然消えないよう、画面外の前後1枚も保持する */}
+        {[3, 2, 1, 0, -1, -2, -3, -4].map((r) => {
           const id = step - r;
           const slip = slips[((id % slips.length) + slips.length) % slips.length];
           const tone = ((id % 3) + 3) % 3;
@@ -156,7 +169,7 @@ export function Scene({
         <div className="d-belt__tread" aria-hidden="true" />
         <div className="d-wrap d-belt__panel">
           <p>{note}</p>
-          <button type="button" className="d-push" data-down={phase === "stamp"} onClick={approve}>
+          <button type="button" className="d-push" aria-disabled={phase !== "wait"} data-down={phase === "stamp"} onClick={approve}>
             承認する
           </button>
           <button type="button" className="d-pause" aria-pressed={!auto} onClick={() => setAuto((v) => !v)}>

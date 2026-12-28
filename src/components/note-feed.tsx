@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import Image from "next/image";
+import { SmartLink } from "@/design/blocks";
+import { EXTERNAL_LINKS } from "@/lib/site";
 
 type NoteArticle = {
   title: string;
@@ -45,83 +45,35 @@ export function NoteFeed({ feedUrl }: NoteFeedProps) {
   }, [feedUrl]);
 
   if (loading) {
-    return (
-      <div className="grid gap-6 md:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="animate-pulse flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white"
-          >
-            <div className="aspect-video w-full bg-gray-200" />
-            <div className="p-6 space-y-3">
-              <div className="h-5 bg-gray-200 rounded w-3/4" />
-              <div className="h-4 bg-gray-200 rounded w-full" />
-              <div className="h-4 bg-gray-200 rounded w-2/3" />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+    return <p role="status">記事を読み込んでいます…</p>;
   }
 
   if (error || articles.length === 0) {
     return (
-      <div className="w-full py-12 text-center border border-dashed border-gray-300 rounded-2xl bg-gray-50/50">
-        <p className="text-gray-500">記事の取得に失敗したか、まだ記事が投稿されていません。</p>
-        <Link href="https://note.com/humanbeings_ai" target="_blank" className="text-sm font-semibold text-blue-600 hover:underline mt-2 inline-block">
-          Noteで直接見る &rarr;
-        </Link>
-      </div>
+      <p>
+        記事を読み込めませんでした。
+        <SmartLink href={EXTERNAL_LINKS.note} className="d-link">
+          noteで直接見る
+        </SmartLink>
+      </p>
     );
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-3">
-      {articles.map((article, index) => (
-        <Link
-          key={index}
-          href={article.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all hover:shadow-lg"
-        >
-          {article.thumbnail ? (
-            <div className="relative aspect-video w-full overflow-hidden bg-gray-100">
-              <Image
-                src={article.thumbnail}
-                alt={article.title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-            </div>
-          ) : (
-            <div className="relative aspect-video w-full overflow-hidden bg-gray-100 flex items-center justify-center text-gray-400">
-              <span className="text-sm">画像なし</span>
-            </div>
-          )}
-
-          <div className="flex flex-1 flex-col justify-between p-6">
-            <div className="space-y-3">
-              <h3 className="line-clamp-2 text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                {article.title}
-              </h3>
-              <p className="line-clamp-3 text-sm text-gray-600 leading-relaxed">
-                {article.contentSnippet}
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
-              <span className="text-xs text-gray-500">
-                {new Date(article.pubDate).toLocaleDateString("ja-JP")}
+    <ul className="d-points">
+      {articles.map((article) => (
+        <li key={article.link}>
+          <SmartLink href={article.link} className="d-article">
+            {article.thumbnail ? (
+              <span className="d-pic d-article__image">
+                <Image src={article.thumbnail} alt="" fill sizes="(max-width: 960px) 100vw, 33vw" />
               </span>
-              <span className="flex items-center gap-1 text-xs font-medium text-gray-900">
-                記事を読む <ExternalLink className="h-3 w-3" />
-              </span>
-            </div>
-          </div>
-        </Link>
+            ) : null}
+            <span className="d-mini__title">{article.title}</span>
+            <span className="d-small">{new Date(article.pubDate).toLocaleDateString("ja-JP")}</span>
+          </SmartLink>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

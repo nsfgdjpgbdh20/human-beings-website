@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatSample } from "@/components/chat-sample";
 import { FaqList } from "@/components/faq-list";
 import { CtaBand } from "@/components/cta-band";
+import { DayRow, Facts, SectionHead } from "@/design/blocks";
 import { CONTACT_HREF, SITE_URL } from "@/lib/site";
 
 const DESCRIPTION =
@@ -78,6 +78,27 @@ const DELIVERABLES = [
   ["説明会・研修", "経営陣向けの説明会と、現場の方向けの使い方の研修"],
 ] as const;
 
+const POINTS = [
+  ["同僚に頼むように", "チャットで「〇〇さん、先週の数字まとめて」と頼めます。AIの使い方を覚える必要はありません。"],
+  ["担当が決まっているから、自分から動く", "決まった時間に数字を集め、いつもと違う動きに気づいたら報告します。"],
+  ["確認する人がいるから、任せられる", "送信・設定変更・支払いは担当者の確認を経てから。どこまで任せるかは会社ごとに決めます。"],
+] as const;
+
+const PRICES = [
+  {
+    name: "初期構築（最初に一度）",
+    amount: "100",
+    unit: "万円〜",
+    items: ["業務の洗い出し・設計", "AI社員の構築・ツールとの接続", "実際の業務に近い条件での検証", "経営陣向け説明会・現場向け研修"],
+  },
+  {
+    name: "運用・保守（配属後、毎月）",
+    amount: "5",
+    unit: "万円〜／月",
+    items: ["稼働の確認・不具合の対応", "使い方の相談", "月次レポート", "基本1台分の端末・環境の維持費"],
+  },
+] as const;
+
 const FAQ = [
   [
     "どんな会社に向いていますか？",
@@ -125,36 +146,22 @@ export default function AiShainPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <main id="main">
-        {/* ヒーロー */}
-        <section className="border-b border-line">
-          <div className="wrap grid gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-16">
-            <div className="space-y-7">
-              <nav aria-label="パンくずリスト" className="text-[13px] text-muted-ink">
-                <ol className="flex items-center gap-2">
-                  <li>
-                    <Link href="/" className="underline-offset-4 hover:underline">
-                      トップ
-                    </Link>
-                  </li>
-                  <li aria-hidden>/</li>
-                  <li aria-current="page">AI社員くん</li>
-                </ol>
-              </nav>
-              <p className="kicker">Main Service</p>
-              <h1 className="text-[2.25rem] font-bold leading-[1.3] tracking-[-0.02em] text-ink sm:text-[3rem]">
+        <section className="d-pagehead">
+          <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
+            <div className="d-pagehead__text">
+              <h1 className="d-title">
                 いつものチャットに、
                 <br />
                 会社専用のAI社員を。
               </h1>
-              <p className="max-w-xl text-[16px] leading-[1.95] text-muted-ink sm:text-[17px]">
+              <p className="d-lead">
                 AI社員くんは、会社ごとに設計・構築するAIエージェントです。名前と担当業務、確認する人を決めてチャットに配属し、集計・調査・レポートの下書きなどの定型業務を任せます。判断と確認は、人が行います。
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href={CONTACT_AI} className="btn-primary">
+              <div className="d-actions">
+                <Link href={CONTACT_AI} className="d-btn">
                   AI社員くんについて相談する
-                  <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
-                <a href="#pricing" className="btn-secondary">
+                <a href="#pricing" className="d-btn d-btn--sub">
                   料金の考え方を見る
                 </a>
               </div>
@@ -163,205 +170,121 @@ export default function AiShainPage() {
           </div>
         </section>
 
-        {/* AI社員とは */}
-        <section aria-labelledby="about-title" className="py-20 lg:py-24">
-          <div className="wrap space-y-12">
-            <div className="max-w-3xl space-y-4">
-              <p className="kicker">What it is</p>
-              <h2 id="about-title" className="section-title">名前と担当と、確認する人がいるAI。</h2>
-              <p className="lead">
+        <section className="d-section" aria-labelledby="about-title">
+          <div className="d-wrap">
+            <SectionHead id="about-title" title="名前と担当と、確認する人がいるAI。">
+              <p className="d-lead">
                 AIチャットは、人が話しかけて初めて動きます。AI社員は、担当業務と動くタイミングを決めておくことで、頼まれる前に決まった仕事を進め、結果をチャットで報告します。
               </p>
-            </div>
-            <ul className="grid gap-6 md:grid-cols-3">
-              {[
-                ["同僚に頼むように", "チャットで「〇〇さん、先週の数字まとめて」と頼めます。AIの使い方を覚える必要はありません。"],
-                ["担当が決まっているから、自分から動く", "決まった時間に数字を集め、いつもと違う動きに気づいたら報告します。"],
-                ["確認する人がいるから、任せられる", "送信・設定変更・支払いは担当者の確認を経てから。どこまで任せるかは会社ごとに決めます。"],
-              ].map(([t, b]) => (
-                <li key={t} className="card p-7">
-                  <h3 className="text-[18px] font-bold leading-[1.6] text-ink">{t}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.9] text-muted-ink">{b}</p>
+            </SectionHead>
+            <ul className="d-points">
+              {POINTS.map(([title, text]) => (
+                <li key={title}>
+                  <h3 className="d-heading">{title}</h3>
+                  <p>{text}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* 任せられる仕事 */}
-        <section aria-labelledby="tasks-title" className="border-t border-line bg-surface py-20 lg:py-24">
-          <div className="wrap space-y-10">
-            <div className="max-w-3xl space-y-4">
-              <p className="kicker">Tasks</p>
-              <h2 id="tasks-title" className="section-title">
-                下書きと集計はAI社員が。
-                <br />
-                判断と確認は人が。
-              </h2>
-              <p className="lead">はじめはマーケティングまわりの集計・調査・レポート作成から検討するのがおすすめです。</p>
-            </div>
-            <div className="overflow-hidden rounded-lg border border-line">
-              <table className="w-full border-collapse text-left text-[14px] leading-[1.8]">
-                <caption className="sr-only">任せられる仕事の例と、AI社員と人の分担</caption>
-                <thead className="hidden bg-paper text-[12px] font-semibold tracking-[0.06em] md:table-header-group">
-                  <tr>
-                    <th scope="col" className="w-[22%] px-5 py-3 text-muted-ink">仕事</th>
-                    <th scope="col" className="px-5 py-3 text-ai">AI社員がやること</th>
-                    <th scope="col" className="w-[30%] px-5 py-3 text-human">人に残すこと</th>
+        <section className="d-section d-section--tint" aria-labelledby="tasks-title">
+          <div className="d-wrap">
+            <SectionHead id="tasks-title" title={"下書きと集計は\nAI社員が。\n判断と確認は人が。"}>
+              <p className="d-lead">
+                はじめはマーケティングまわりの集計・調査・レポート作成から検討するのがおすすめです。
+              </p>
+            </SectionHead>
+            <table className="d-table">
+              <caption className="d-sr">任せられる仕事の例と、AI社員と人の分担</caption>
+              <thead>
+                <tr>
+                  <th scope="col">仕事</th>
+                  <th scope="col">AI社員がやること</th>
+                  <th scope="col">人に残すこと</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TASKS.map((t) => (
+                  <tr key={t.name}>
+                    <th scope="row">{t.name}</th>
+                    <td data-label="AI社員がやること">{t.ai}</td>
+                    <td data-label="人に残すこと">{t.human}</td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-line bg-surface">
-                  {TASKS.map((t) => (
-                    <tr key={t.name}>
-                      <th scope="row" className="block px-5 pt-5 align-top font-bold text-ink md:table-cell md:py-5">
-                        {t.name}
-                      </th>
-                      <td className="block px-5 pt-2 align-top text-ink-soft md:table-cell md:py-5">
-                        <span className="tag-ai mr-2 md:hidden">AI社員</span>
-                        {t.ai}
-                      </td>
-                      <td className="block px-5 pb-5 pt-2 align-top text-ink-soft md:table-cell md:py-5">
-                        <span className="tag-human mr-2 md:hidden">人</span>
-                        {t.human}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="note">掲載は業務の例です。実現の方法と範囲は、業務を確認してからご提案します。</p>
+                ))}
+              </tbody>
+            </table>
+            <p className="d-small" style={{ marginTop: "1.5rem" }}>
+              掲載は業務の例です。実現の方法と範囲は、業務を確認してからご提案します。
+            </p>
           </div>
         </section>
 
-        {/* 1日の例 */}
-        <section aria-labelledby="day-title" className="py-20 lg:py-24">
-          <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="space-y-4">
-              <p className="kicker">A day</p>
-              <h2 id="day-title" className="section-title">AI社員の1日（例）</h2>
-              <p className="lead">朝の数字集めから、気づいたことの報告まで。人は、判断と確認に集中できます。</p>
-              <p className="note">架空の例です。動く時間と担当業務は会社ごとに決めます。</p>
-            </div>
-            <ol className="border-l border-line-strong">
-              {DAY.map((d) => (
-                <li key={d.time} className="relative pb-8 pl-7 last:pb-0">
-                  <span aria-hidden className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-ai" />
-                  <p className="font-mono text-[13px] font-semibold text-ai">{d.time}</p>
-                  <h3 className="mt-0.5 text-[16px] font-bold text-ink">{d.title}</h3>
-                  <p className="mt-1 text-[15px] leading-[1.85] text-muted-ink">{d.text}</p>
-                  {"human" in d && (
-                    <p className="mt-2">
-                      <span className="tag-human">人の確認：{d.human}</span>
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <DayRow
+          id="day"
+          title="AI社員の1日（例）"
+          lead="朝の数字集めから、気づいたことの報告まで。人は、判断と確認に集中できます。架空の例で、動く時間と担当業務は会社ごとに決めます。"
+          items={DAY}
+        />
 
-        {/* 接続と納品物 */}
-        <section aria-labelledby="delivery-title" className="border-t border-line bg-surface py-20 lg:py-24">
-          <div className="wrap grid gap-14 lg:grid-cols-2">
-            <div className="space-y-6">
-              <p className="kicker">Integrations</p>
-              <h2 className="section-title">つなげられるツール</h2>
-              <p className="lead">
+        <section className="d-section" aria-labelledby="tools-title">
+          <div className="d-wrap">
+            <SectionHead id="tools-title" title="つなげられるツール">
+              <p className="d-lead">
                 お使いのツールの仕様・契約・権限を確認して、対応できるかをご案内します。下記は検討の多い例です。
               </p>
-              <div className="space-y-5">
-                {TOOLS.map((g) => (
-                  <div key={g.group}>
-                    <p className="text-[13px] font-semibold text-muted-ink">{g.group}</p>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {g.items.map((item) => (
-                        <li key={item} className="rounded-md border border-line bg-paper px-3 py-1.5 text-[14px] text-ink">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <p className="note">記載のツール名は各社の商標です。各社との提携や認定を示すものではありません。</p>
+            </SectionHead>
+            <div className="d-prices">
+              {TOOLS.map((g) => (
+                <div key={g.group}>
+                  <h3 className="d-heading">{g.group}</h3>
+                  <p style={{ marginTop: "0.5rem" }}>{g.items.join("、")}</p>
+                </div>
+              ))}
             </div>
-            <div className="space-y-6">
-              <p className="kicker">Deliverables</p>
-              <h2 id="delivery-title" className="section-title">お渡しするもの</h2>
-              <dl className="divide-y divide-line border-y border-line">
-                {DELIVERABLES.map(([k, v]) => (
-                  <div key={k} className="py-4">
-                    <dt className="text-[15px] font-bold text-ink">{k}</dt>
-                    <dd className="mt-1 text-[14px] leading-[1.85] text-muted-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="d-small" style={{ marginTop: "2rem" }}>
+              記載のツール名は各社の商標です。各社との提携や認定を示すものではありません。
+            </p>
           </div>
         </section>
 
-        {/* 料金 */}
-        <section id="pricing" aria-labelledby="pricing-title" className="py-20 lg:py-24">
-          <div className="wrap space-y-10">
-            <div className="max-w-3xl space-y-4">
-              <p className="kicker">Pricing</p>
-              <h2 id="pricing-title" className="section-title">料金の考え方</h2>
-              <p className="lead">
+        <Facts id="delivery" title="お渡しするもの" rows={DELIVERABLES} />
+
+        <section id="pricing" className="d-section d-section--tint" aria-labelledby="pricing-title">
+          <div className="d-wrap">
+            <SectionHead id="pricing-title" title="料金の考え方">
+              <p className="d-lead">
                 会社ごとにつくるため、下記は目安です。対象の業務、つなげるツール、承認の流れを確認し、範囲と費用を事前にご案内します。
               </p>
+            </SectionHead>
+            <div className="d-prices">
+              {PRICES.map((price) => (
+                <div key={price.name} className="d-price">
+                  <h3 className="d-heading">{price.name}</h3>
+                  <p className="d-price__amount">
+                    {price.amount}
+                    <small>{price.unit}（税別）</small>
+                  </p>
+                  <ul className="d-list">
+                    {price.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="card p-7">
-                <p className="text-[13px] font-semibold text-muted-ink">最初に一度</p>
-                <h3 className="mt-1 text-[18px] font-bold text-ink">初期構築</h3>
-                <p className="mt-4 text-ink">
-                  <span className="text-[2.25rem] font-bold tracking-[-0.02em]">100</span>
-                  <span className="ml-1 text-[16px] font-semibold">万円〜</span>
-                  <span className="ml-2 text-[13px] text-muted-ink">税別</span>
-                </p>
-                <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[14px] leading-[1.7] text-ink-soft">
-                  {["業務の洗い出し・設計", "AI社員の構築・ツールとの接続", "実際の業務に近い条件での検証", "経営陣向け説明会・現場向け研修"].map((x) => (
-                    <li key={x} className="flex gap-2">
-                      <span aria-hidden className="mt-[0.7rem] h-px w-3 shrink-0 bg-ink" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="card p-7">
-                <p className="text-[13px] font-semibold text-muted-ink">配属後、毎月</p>
-                <h3 className="mt-1 text-[18px] font-bold text-ink">運用・保守</h3>
-                <p className="mt-4 text-ink">
-                  <span className="text-[2.25rem] font-bold tracking-[-0.02em]">5</span>
-                  <span className="ml-1 text-[16px] font-semibold">万円〜 / 月</span>
-                  <span className="ml-2 text-[13px] text-muted-ink">税別</span>
-                </p>
-                <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[14px] leading-[1.7] text-ink-soft">
-                  {["稼働の確認・不具合の対応", "使い方の相談", "月次レポート", "基本1台分の端末・環境の維持費"].map((x) => (
-                    <li key={x} className="flex gap-2">
-                      <span aria-hidden className="mt-[0.7rem] h-px w-3 shrink-0 bg-ink" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <ul className="space-y-1.5 text-[13px] leading-[1.8] text-muted-ink">
-              <li>・AIの利用料は、お客様に直接ご契約・お支払いいただきます。</li>
-              <li>・対象の業務やつなげるツールが増える場合、承認の流れが複雑な場合は、初期構築の費用が上がります。</li>
-              <li>・新しい仕事・機能・連携の追加は、別にお見積もりします。</li>
-              <li>・研修のみ、小さな業務自動化のみのご依頼は、範囲を決めて個別にお見積もりします。</li>
+            <ul className="d-list d-small" style={{ marginTop: "2rem" }}>
+              <li>AIの利用料は、お客様に直接ご契約・お支払いいただきます。</li>
+              <li>対象の業務やつなげるツールが増える場合、承認の流れが複雑な場合は、初期構築の費用が上がります。</li>
+              <li>新しい仕事・機能・連携の追加は、別にお見積もりします。</li>
+              <li>研修のみ、小さな業務自動化のみのご依頼は、範囲を決めて個別にお見積もりします。</li>
             </ul>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section aria-labelledby="faq-title" className="border-t border-line bg-surface py-20 lg:py-24">
-          <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="space-y-4">
-              <p className="kicker">FAQ</p>
-              <h2 id="faq-title" className="section-title">よくある質問</h2>
-            </div>
+        <section className="d-section" aria-labelledby="faq-title">
+          <div className="d-wrap">
+            <SectionHead id="faq-title" title="よくある質問" />
             <FaqList items={FAQ} />
           </div>
         </section>
@@ -369,6 +292,7 @@ export default function AiShainPage() {
         <CtaBand
           title="任せたい作業を、一つ教えてください。"
           body="いまの手順と使っているツールを伺い、AI社員に任せられる範囲と、人が確認すべき点を整理します。費用と期間は、範囲が決まってからご提案します。"
+          label="相談内容を送る"
           href={CONTACT_AI}
         />
       </main>

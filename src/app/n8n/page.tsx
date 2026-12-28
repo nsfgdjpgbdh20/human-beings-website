@@ -144,7 +144,7 @@ export default function N8nPage() {
         <section className="d-pagehead">
           <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
             <div className="d-pagehead__text">
-              <h1 className="d-title">n8n導入・構築コンサルティング</h1>
+              <h1 className="d-title"><span className="inline-block">n8n導入・構築</span><span className="inline-block">コンサルティング</span></h1>
               <p className="d-lead">
                 ワークフロー自動化ツール「n8n」を使い、部門をまたぐ業務フローを自動化します。n8n公式認定クリエイターが、要件定義から実装、内製化支援まで伴走します。
               </p>

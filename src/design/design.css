@@ -999,8 +999,18 @@
 
   .d-pagehead__inner {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem 4rem;
     align-items: center;
+  }
+
+  /* 長い複合語の最小幅に引っ張られて説明や挿絵まで広がるのを防ぐ */
+  @media (max-width: 45rem) {
+    .d-pagehead__text .d-title {
+      font-size: clamp(1.6rem, 8.5vw, 2.1rem);
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   .d-pagehead__text > * + * {

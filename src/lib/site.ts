@@ -11,9 +11,9 @@ export const COMPANY = {
 } as const;
 
 export const NAV_ITEMS = [
-  { name: "事業内容", href: "/#services" },
-  { name: "AI社員くん", href: "/ai-shain" },
-  { name: "会社情報", href: "/#company" },
+  { label: "事業内容", href: "/#services" },
+  { label: "AI社員くん", href: "/ai-shain" },
+  { label: "会社情報", href: "/#company" },
 ] as const;
 
 export const CONTACT_HREF = "/contact";

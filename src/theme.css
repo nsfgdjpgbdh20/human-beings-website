@@ -1,0 +1,21 @@
+/* 会社サイトだけの色・書体・角の丸み。形や配置は src/design/（共通デザイン）側で決まる */
+:root {
+  --d-ground: #3db8ea;
+  --d-ink: #10233d;
+  --d-paper: #ffffff;
+  --d-tint: #e4f4fc;
+  --d-sub: #ffd24a;
+  --d-stamp: #d63a22;
+  --d-pic-blue: #3db8ea;
+  --d-pic-yellow: #ffd24a;
+  --d-pic-pale: #dbe6ee;
+  --d-raw-1: #ffd24a;
+  --d-raw-2: #ffb5a3;
+  --d-raw-3: #bfe5c6;
+  --d-font: var(--font-site), "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --d-display: clamp(2.1rem, 5.5vw, 5.2rem);
+  --d-overlap: 14vw; /* 広い画面で場面を文章の横へ引き上げる量 */
+  --d-radius: 0.5rem;
+  --d-radius-s: 0.3rem;
+  --d-radius-btn: 0.4rem;
+}

@@ -30,8 +30,7 @@ npm run test:coverage # カバレッジレポート付きテスト
 ### 技術スタック
 - **フレームワーク**: Next.js 15（App Router）+ TypeScript
 - **スタイリング**: Tailwind CSS v4
-- **UIコンポーネント**: shadcn/ui（`src/components/ui/`配下）
-- **アニメーション**: Framer Motion
+- **見た目と動き**: 個人サイトと共通の部品（`src/design/`）。サイト固有の色・書体・丸みは `src/theme.css`
 - **メール送信**: Resend API（未設定時はコンソール出力にフォールバック）
 - **テスト**: Vitest + Testing Library + happy-dom
 
@@ -42,20 +41,21 @@ src/
 │   ├── api/
 │   │   ├── contact/       # お問い合わせAPI（POST /api/contact）
 │   │   └── note-feed/     # note.com用RSSフィードプロキシ
-│   ├── page.tsx           # トップ（支援内容・AI社員くん・進め方・会社情報・FAQ）
+│   ├── page.tsx           # トップ（事業内容・協業案内・進め方・会社概要）
 │   ├── ai-shain/          # AI社員くん詳細
 │   ├── contact/           # ご相談窓口（?topic=ai-shain|n8n で件名の初期値を設定）
 │   ├── n8n/               # n8nサービスページ
 │   ├── privacy-policy/    # プライバシーポリシー
 │   └── thanks/            # サンクスページ（問い合わせ後）
+├── design/                # 共通デザインの配布先（直接編集しない。原本は agency/site-design/src/）
+├── theme.css              # 会社サイトだけの色・書体・角の丸み
 ├── components/
-│   ├── ui/                # shadcn/ui基本コンポーネント
-│   ├── navigation.tsx     # 共通ヘッダー（モバイルメニュー付き）
-│   ├── site-footer.tsx    # 共通フッター
-│   ├── flow-diagram.tsx / chat-sample.tsx  # 表示例の図（架空と明記）
+│   ├── navigation.tsx / site-footer.tsx / cta-band.tsx  # 共通部品に会社の情報を渡す
+│   ├── brand-mark.tsx     # 正式ロゴ
+│   ├── chat-sample.tsx    # チャットの表示例（架空と明記）
+│   ├── faq-list.tsx / note-feed.tsx
 │   ├── contact-form.tsx   # お問い合わせフォーム（取得項目は名前・メール・件名・本文のみ）
-│   ├── scroll-reveal.tsx  # Framer Motionスクロールアニメーション
-│   └── workflow-circuit.tsx # 装飾用SVGコンポーネント
+│   └── ui/                # shadcn/ui（現在はどのページからも未使用）
 └── lib/
     ├── site.ts            # 会社情報・ナビゲーション・外部リンク
     └── utils.ts           # ユーティリティ関数（cn: クラス名結合）
@@ -65,9 +65,7 @@ src/
 
 **パスエイリアス**: `@/`は`src/`にマッピング（tsconfig.jsonとvitest.config.tsで設定）
 
-**クライアントコンポーネント**: Framer Motionアニメーション用に`"use client"`ディレクティブを使用
-
-**CSS変数**: `globals.css`でカスタムプロパティ定義（例: `--background`, `--electric`）
+**デザインの変更**: 配置・動き・絵は `agency/site-design/src/` を編集し、`node site-design/sync.mjs` で両サイトへ配る。手順は `agency/site-design/README.md`
 
 **お問い合わせフロー**: フォーム送信 → `/api/contact` → Resend APIでメール送信 → `/thanks`へリダイレクト
 

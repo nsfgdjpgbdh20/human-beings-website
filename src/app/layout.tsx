@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
+const siteFont = Zen_Kaku_Gothic_New({
+  weight: ["500", "700", "900"],
   display: "swap",
-  variable: "--font-inter",
+  preload: false,
+  variable: "--font-site",
 });
 
 const TITLE = "株式会社Human Beings | AI導入・業務自動化・システム開発";
@@ -60,11 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={inter.variable}>
+    <html lang="ja" className={siteFont.variable}>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+          className="d-skip"
         >
           本文へ移動
         </a>

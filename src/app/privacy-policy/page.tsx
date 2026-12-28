@@ -81,60 +81,51 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navigation />
-      <main id="main" className="py-14 lg:py-20">
-        <article className="wrap max-w-3xl">
-          <header className="space-y-4 border-b border-line pb-8">
-            <p className="kicker">Privacy Policy</p>
-            <h1 className="text-[2rem] font-bold leading-[1.4] text-ink sm:text-[2.5rem]">プライバシーポリシー</h1>
-            <p className="text-[15px] leading-[1.9] text-muted-ink">
+      <main id="main">
+        <section className="d-pagehead">
+          <div className="d-wrap d-pagehead__text">
+            <h1 className="d-title">プライバシーポリシー</h1>
+            <p style={{ maxWidth: "44rem" }}>
               {COMPANY.name}（以下「当社」）は、本ウェブサイトでお預かりする個人情報を、個人情報の保護に関する法律その他の法令を守り、以下のとおり取り扱います。
             </p>
-          </header>
-
-          <ol className="divide-y divide-line">
+          </div>
+        </section>
+        <article className="d-wrap d-policy">
+          <ol>
             {SECTIONS.map((section, i) => (
-              <li key={section.title} className="py-8">
-                <h2 className="text-[18px] font-bold text-ink">
+              <li key={section.title}>
+                <h2 className="d-heading">
                   {i + 1}. {section.title}
                 </h2>
                 {section.body?.map((p) => (
-                  <p key={p} className="mt-3 text-[15px] leading-[1.95] text-ink-soft">
-                    {p}
-                  </p>
+                  <p key={p}>{p}</p>
                 ))}
                 {section.items && (
-                  <ul className="mt-3 space-y-1.5">
+                  <ul className="d-list">
                     {section.items.map((item) => (
-                      <li key={item} className="flex gap-2 text-[15px] leading-[1.85] text-ink-soft">
-                        <span aria-hidden className="mt-[0.8rem] h-px w-3 shrink-0 bg-ink" />
-                        {item}
-                      </li>
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 )}
               </li>
             ))}
-            <li className="py-8">
-              <h2 className="text-[18px] font-bold text-ink">{SECTIONS.length + 1}. お問い合わせ窓口</h2>
-              <p className="mt-3 text-[15px] leading-[1.95] text-ink-soft">
+            <li>
+              <h2 className="d-heading">{SECTIONS.length + 1}. お問い合わせ窓口</h2>
+              <p>
                 個人情報の取扱いに関するご質問・ご請求は、
-                <Link href={CONTACT_HREF} className="text-ai underline underline-offset-4">
+                <Link href={CONTACT_HREF} className="d-link">
                   ご相談窓口
                 </Link>
                 のフォームからご連絡ください。
               </p>
-              <dl className="card mt-5 grid gap-2 p-5 text-[15px] leading-[1.8] sm:grid-cols-[7rem_1fr]">
-                <dt className="font-semibold text-ink">事業者名</dt>
-                <dd className="text-ink-soft">{COMPANY.name}</dd>
-                <dt className="font-semibold text-ink">代表者</dt>
-                <dd className="text-ink-soft">{COMPANY.representative}</dd>
-                <dt className="font-semibold text-ink">所在地</dt>
-                <dd className="text-ink-soft">ご請求に応じて遅滞なくお知らせします</dd>
-              </dl>
+              <ul className="d-list">
+                <li>事業者名：{COMPANY.name}</li>
+                <li>代表者：{COMPANY.representative}</li>
+                <li>所在地：ご請求に応じて遅滞なくお知らせします</li>
+              </ul>
             </li>
           </ol>
-
-          <p className="border-t border-line pt-6 text-[13px] text-muted-ink">制定：{ENACTED}</p>
+          <p className="d-small">制定：{ENACTED}</p>
         </article>
       </main>
       <SiteFooter />

@@ -146,7 +146,7 @@ export default function AiShainPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <main id="main">
-        <section className="d-pagehead">
+        <section className="d-pagehead d-mesh">
           <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
             <div className="d-pagehead__text">
               <h1 className="d-title">
@@ -229,7 +229,7 @@ export default function AiShainPage() {
 
         <section className="d-section" aria-labelledby="tools-title">
           <div className="d-wrap">
-            <SectionHead id="tools-title" title="つなげられるツール">
+            <SectionHead id="tools-title" title="つなげられるツール" en="Tools">
               <p className="d-lead">
                 お使いのツールの仕様・契約・権限を確認して、対応できるかをご案内します。下記は検討の多い例です。
               </p>
@@ -248,11 +248,11 @@ export default function AiShainPage() {
           </div>
         </section>
 
-        <Facts id="delivery" title="お渡しするもの" rows={DELIVERABLES} />
+        <Facts id="delivery" title="お渡しするもの" en="Deliverables" rows={DELIVERABLES} />
 
         <section id="pricing" className="d-section d-section--tint" aria-labelledby="pricing-title">
           <div className="d-wrap">
-            <SectionHead id="pricing-title" title="料金の考え方">
+            <SectionHead id="pricing-title" title="料金の考え方" en="Pricing">
               <p className="d-lead">
                 会社ごとにつくるため、下記は目安です。対象の業務、つなげるツール、承認の流れを確認し、範囲と費用を事前にご案内します。
               </p>
@@ -284,7 +284,7 @@ export default function AiShainPage() {
 
         <section className="d-section" aria-labelledby="faq-title">
           <div className="d-wrap">
-            <SectionHead id="faq-title" title="よくある質問" />
+            <SectionHead id="faq-title" title="よくある質問" en="FAQ" />
             <FaqList items={FAQ} />
           </div>
         </section>

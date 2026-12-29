@@ -24,10 +24,12 @@ export function SmartLink({ href, className, children }: { href: string; classNa
   );
 }
 
+/** 冒頭。画面いっぱいの色の面に、見出しと動く場面を重ねる */
 export function Hero({ lines, lead, actions, scene }: { lines: readonly string[]; lead: string; actions: ReactNode; scene: ReactNode }) {
   return (
-    <section className="d-hero">
-      <div className="d-wrap d-hero__text">
+    <section className="d-hero d-mesh">
+      {scene}
+      <div className="d-hero__text">
         <h1 className="d-display">
           {lines.map((line, i) => (
             <span key={line} className="d-line" style={index(i)}>
@@ -35,25 +37,33 @@ export function Hero({ lines, lead, actions, scene }: { lines: readonly string[]
             </span>
           ))}
         </h1>
-        <div className="d-hero__sub">
-          <p className="d-lead">{lead}</p>
-          <div className="d-actions">{actions}</div>
-        </div>
+        <p className="d-lead">{lead}</p>
+        <div className="d-actions">{actions}</div>
       </div>
-      {scene}
     </section>
   );
 }
 
-export function SectionHead({ id, title, children, as: Tag = "h2" }: { id: string; title: string; children?: ReactNode; as?: "h1" | "h2" }) {
-  const long = title.split("\n").some((line) => line.length > 8);
+/** 区画の見出し。en を渡すと、英字を大きく、日本語を小さく見せる */
+export function SectionHead({ id, title, en, children, as: Tag = "h2" }: { id: string; title: string; en?: string; children?: ReactNode; as?: "h1" | "h2" }) {
   return (
-    <div className="d-head" data-long={long}>
-      <Tag id={id} className="d-title">
-        {title}
-      </Tag>
-      {children}
+    <div className="d-head">
+      <Title id={id} title={title} en={en} as={Tag} />
+      {children ? <div className="d-head__side">{children}</div> : null}
     </div>
+  );
+}
+
+function Title({ id, title, en, as: Tag = "h2" }: { id: string; title: string; en?: string; as?: "h1" | "h2" }) {
+  return (
+    <Tag id={id} className={en ? "d-title d-title--en" : "d-title"}>
+      {en ? (
+        <span className="d-en" lang="en">
+          {en}
+        </span>
+      ) : null}
+      <span>{title}</span>
+    </Tag>
   );
 }
 
@@ -68,29 +78,30 @@ export type GalleryItem = {
   linkLabel?: string;
 };
 
+/** 事業内容・制作例。広い画面では、次のカードが前のカードの上に重なっていく */
 export function Gallery({ items }: { items: readonly GalleryItem[] }) {
   return (
-    <ul className="d-gallery" data-rest={items.length - 1}>
-      {items.map((item) => (
-        <li key={item.title} className="d-item">
-          <InView className={`d-pic d-pic--${item.tone}`}>
-            <Picture name={item.picture} />
-          </InView>
+    <ul className="d-gallery">
+      {items.map((item, i) => (
+        <li key={item.title} className="d-item" style={index(i)}>
           <div className="d-item__text">
-            {item.kind ? <p className="d-item__kind">{item.kind}</p> : null}
+            {item.kind ? <p className="d-tag">{item.kind}</p> : null}
             <h3 className="d-heading">{item.title}</h3>
             {item.body.map((text) => (
               <p key={text}>{text}</p>
             ))}
             {item.meta ? <p className="d-item__meta">{item.meta}</p> : null}
             {item.href ? (
-              <p>
-                <SmartLink href={item.href} className="d-link">
+              <p className="d-item__link">
+                <SmartLink href={item.href} className="d-btn d-btn--line">
                   {item.linkLabel}
                 </SmartLink>
               </p>
             ) : null}
           </div>
+          <InView className={`d-pic d-pic--${item.tone}`}>
+            <Picture name={item.picture} />
+          </InView>
         </li>
       ))}
     </ul>
@@ -108,14 +119,10 @@ export function MiniList({ items }: { items: readonly MiniItem[] }) {
             <InView className={`d-pic d-pic--${item.tone}`}>
               <Mini name={item.picture} />
             </InView>
-            <span>
+            <span className="d-mini__text">
               <span className="d-small">{item.kind}</span>
-              <span className="d-mini__title" style={{ display: "block" }}>
-                {item.title}
-              </span>
-              <span className="d-small" style={{ display: "block" }}>
-                {item.body}
-              </span>
+              <span className="d-mini__title">{item.title}</span>
+              <span className="d-small">{item.body}</span>
             </span>
           </SmartLink>
         </li>
@@ -126,32 +133,29 @@ export function MiniList({ items }: { items: readonly MiniItem[] }) {
 
 export type RowItem = { mark: string; unit?: string; title: string; text: string };
 
-/** 特大の数字を1件ずつ見せる区画。単位があれば実績の数字、なければ手順として段をずらす */
-export function BeltRow({ id, title, lead, items }: { id: string; title: string; lead?: string; items: readonly RowItem[] }) {
+/** 数字か手順を横に並べる区画。単位があれば実績の数字、なければ線でつないだ手順として見せる */
+export function Figures({ id, title, en, lead, items }: { id: string; title: string; en?: string; lead?: string; items: readonly RowItem[] }) {
   const steps = !items.some((item) => item.unit);
   return (
-    <section id={id} className="d-row" aria-labelledby={`${id}-title`}>
+    <section id={id} className="d-section" aria-labelledby={`${id}-title`}>
       <div className="d-wrap">
-        <SectionHead id={`${id}-title`} title={title}>
+        <SectionHead id={`${id}-title`} title={title} en={en}>
           {lead ? <p className="d-lead">{lead}</p> : null}
         </SectionHead>
-        <ol className={steps ? "d-figures d-figures--steps" : "d-figures"}>
-          {items.map((item, i) => (
-            <li key={item.title} className="d-figure" style={index(i)}>
-              <p className="d-figure__mark">
-                {item.mark}
-                {item.unit ? <small>{item.unit}</small> : null}
-              </p>
-              <div>
+        <InView className={steps ? "d-figures d-figures--steps" : "d-figures"}>
+          <ol>
+            {items.map((item, i) => (
+              <li key={item.title} className="d-figure" style={index(i)}>
+                <p className="d-figure__mark">
+                  {item.mark}
+                  {item.unit ? <small>{item.unit}</small> : null}
+                </p>
                 <h3 className="d-figure__title">{item.title}</h3>
                 <p className="d-figure__text">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="d-belt" aria-hidden="true">
-        <div className="d-belt__tread" />
+              </li>
+            ))}
+          </ol>
+        </InView>
       </div>
     </section>
   );
@@ -159,10 +163,10 @@ export function BeltRow({ id, title, lead, items }: { id: string; title: string;
 
 export type DayItem = { time: string; title: string; text: string; human?: string };
 
-/** 時刻順の流れ。人が確認する場面にはハンコの色で印を付ける */
+/** 時刻順の流れ。人が確認する場面には印を付ける */
 export function DayRow({ id, title, lead, items }: { id: string; title: string; lead: string; items: readonly DayItem[] }) {
   return (
-    <section id={id} className="d-section d-section--ground" aria-labelledby={`${id}-title`}>
+    <section id={id} className="d-section" aria-labelledby={`${id}-title`}>
       <div className="d-wrap">
         <SectionHead id={`${id}-title`} title={title}>
           <p className="d-lead">{lead}</p>
@@ -182,14 +186,12 @@ export function DayRow({ id, title, lead, items }: { id: string; title: string; 
   );
 }
 
-export function Facts({ id, title, side, rows }: { id: string; title: string; side?: ReactNode; rows: readonly (readonly [string, ReactNode])[] }) {
+export function Facts({ id, title, en, side, rows }: { id: string; title: string; en?: string; side?: ReactNode; rows: readonly (readonly [string, ReactNode])[] }) {
   return (
     <section id={id} className="d-section" aria-labelledby={`${id}-title`}>
       <div className="d-wrap d-facts">
         <div className="d-facts__side">
-          <h2 id={`${id}-title`} className="d-title">
-            {title}
-          </h2>
+          <Title id={`${id}-title`} title={title} en={en} />
           {side}
         </div>
         <dl>
@@ -205,18 +207,16 @@ export function Facts({ id, title, side, rows }: { id: string; title: string; si
   );
 }
 
-export function Closing({ title, body, person, children, as: Tag = "h2" }: { title: string; body: string; person?: ReactNode; children?: ReactNode; as?: "h1" | "h2" }) {
+/** 最後の案内。冒頭と同じ色の面で締める */
+export function Closing({ title, body, children, as: Tag = "h2" }: { title: string; body: string; children?: ReactNode; as?: "h1" | "h2" }) {
   return (
-    <section className="d-closing d-iris" aria-labelledby="closing-title">
-      <div className={person ? "d-wrap d-closing__inner" : "d-wrap d-closing__inner d-closing__inner--plain"}>
-        <div className="d-closing__text">
-          <Tag id="closing-title" className="d-title">
-            {title}
-          </Tag>
-          <p className="d-lead">{body}</p>
-          {children}
-        </div>
-        {person && <div className="d-closing__person" aria-hidden="true">{person}</div>}
+    <section className="d-closing d-mesh" aria-labelledby="closing-title">
+      <div className="d-wrap d-closing__text">
+        <Tag id="closing-title" className="d-title">
+          {title}
+        </Tag>
+        <p className="d-lead">{body}</p>
+        {children}
       </div>
     </section>
   );
@@ -275,7 +275,7 @@ export function Footer({ name, nav, socials, copyright }: { name: string; nav: r
             ))}
           </ul>
         </div>
-        <p className="d-footer__name" aria-hidden="true">
+        <p className="d-footer__name" lang="en" aria-hidden="true">
           {name}
         </p>
         <p className="d-small">{copyright}</p>

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Zen_Kaku_Gothic_New } from "next/font/google";
+import { Host_Grotesk, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
 const siteFont = Zen_Kaku_Gothic_New({
-  weight: ["500", "700", "900"],
+  weight: ["500", "700"],
   display: "swap",
   preload: false,
   variable: "--font-site",
 });
+
+const enFont = Host_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-en" });
 
 const TITLE = "株式会社Human Beings | AI導入・業務自動化・システム開発";
 const DESCRIPTION =
@@ -61,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={siteFont.variable}>
+    <html lang="ja" className={`${siteFont.variable} ${enFont.variable}`}>
       <body>
         <a
           href="#main"

@@ -1,22 +1,38 @@
 /* 会社サイトだけの色・書体・角の丸み。形や配置は src/design/（共通デザイン）側で決まる */
 :root {
-  --d-ground: #3db8ea;
-  --d-ink: #10233d;
-  --d-paper: #ffffff;
-  --d-tint: #e4f4fc;
-  --d-sub: #ffd24a;
-  --d-stamp: #d63a22;
-  --d-pic-blue: #3db8ea;
-  --d-pic-yellow: #ffd24a;
-  --d-pic-pale: #dbe6ee;
-  --d-raw-1: #ffd24a;
-  --d-raw-2: #ffb5a3;
-  --d-raw-3: #bfe5c6;
+  --d-ink: #0c1a33;
+  --d-muted: #55637a;
+  --d-base: #f3f6fb;
+  --d-tint: #e3edff;
+  --d-line: #dfe6f0;
+  --d-line-strong: #c3cddb;
+  --d-field: #8a97aa;
+  --d-error: #c42b1c;
+
+  /* 色の面。左の deep から右の accent-3 へ明るくなる */
+  --d-deep: #0a37c8;
+  --d-accent: #0f62fe;
+  --d-accent-2: #1fb6ff;
+  --d-accent-3: #6ff0d8;
+  --d-accent-text: #0b50d8; /* 白い面で読める濃さ */
+  --d-footer: #0a37c8;
+
+  /* 色の面の上に置く文字・ボタン・線 */
+  --d-on: #ffffff;
+  --d-on-btn: #ffffff;
+  --d-on-btn-text: #0c1a33;
+  --d-on-arrow: none;
+  --d-on-line: rgb(255 255 255 / 38%);
+  --d-on-pulse: #ffffff;
+  --d-on-chip: rgb(6 30 130 / 24%);
+  --d-shadow: rgb(8 24 80 / 22%);
+
   --d-font: var(--font-site), "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --d-display: clamp(2.1rem, 7.1vw, 7rem);
-  --d-overlap: 14vw; /* 広い画面で場面を文章の横へ引き上げる量 */
-  --d-wordmark: clamp(2.4rem, 15vw, 15rem); /* フッターの社名を端から端まで見せる大きさ */
-  --d-radius: 0.5rem;
-  --d-radius-s: 0.3rem;
-  --d-radius-btn: 0.4rem;
+  --d-font-en: var(--font-en), "Helvetica Neue", Arial, sans-serif;
+  --d-display: clamp(min(1.95rem, 8.1vw), 5vw, 5rem);
+  --d-wordmark: clamp(2.6rem, 14.6vw, 13.2rem); /* フッターの社名を端から端まで見せる大きさ */
+  --d-radius-l: 1.75rem;
+  --d-radius: 1.1rem;
+  --d-radius-s: 0.65rem;
+  --d-radius-btn: 0.8rem;
 }

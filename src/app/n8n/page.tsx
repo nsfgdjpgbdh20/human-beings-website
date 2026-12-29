@@ -5,7 +5,7 @@ import { FaqList } from "@/components/faq-list";
 import { Navigation } from "@/components/navigation";
 import { NoteFeed } from "@/components/note-feed";
 import { SiteFooter } from "@/components/site-footer";
-import { BeltRow, MiniList, SectionHead, SmartLink, type MiniItem, type RowItem } from "@/design/blocks";
+import { Figures, MiniList, SectionHead, SmartLink, type MiniItem, type RowItem } from "@/design/blocks";
 import { Picture } from "@/design/pictures";
 import { EXTERNAL_LINKS } from "@/lib/site";
 
@@ -141,7 +141,7 @@ export default function N8nPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <main id="main">
-        <section className="d-pagehead">
+        <section className="d-pagehead d-mesh">
           <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
             <div className="d-pagehead__text">
               <h1 className="d-title"><span className="inline-block">n8n導入・構築</span><span className="inline-block">コンサルティング</span></h1>
@@ -181,16 +181,17 @@ export default function N8nPage() {
           </div>
         </section>
 
-        <BeltRow
+        <Figures
           id="scope"
           title="支援範囲"
+          en="Scope"
           lead="ツールの導入だけでなく、業務プロセスの見直しから運用の定着までサポートします。"
           items={STEPS}
         />
 
         <section id="works" className="d-section" aria-labelledby="works-title">
           <div className="d-wrap">
-            <SectionHead id="works-title" title="公開テンプレート">
+            <SectionHead id="works-title" title="公開テンプレート" en="Templates">
               <p className="d-lead">
                 n8nの公式テンプレート集で、代表の中山が公開している7件のワークフローです。
                 <SmartLink href={EXTERNAL_LINKS.n8nCreator} className="d-link">
@@ -204,7 +205,7 @@ export default function N8nPage() {
 
         <section className="d-section d-section--tint" aria-labelledby="price-title">
           <div className="d-wrap">
-            <SectionHead id="price-title" title="料金プラン">
+            <SectionHead id="price-title" title="料金プラン" en="Pricing">
               <p className="d-lead">課題の規模やフェーズに合わせてご提案します。</p>
             </SectionHead>
             <div className="d-prices">
@@ -234,14 +235,14 @@ export default function N8nPage() {
 
         <section className="d-section" aria-labelledby="faq-title">
           <div className="d-wrap">
-            <SectionHead id="faq-title" title="よくある質問" />
+            <SectionHead id="faq-title" title="よくある質問" en="FAQ" />
             <FaqList items={FAQ} />
           </div>
         </section>
 
         <section className="d-section d-section--tint" aria-labelledby="note-title">
           <div className="d-wrap">
-            <SectionHead id="note-title" title="noteの記事">
+            <SectionHead id="note-title" title="noteの記事" en="Articles">
               <p>
                 <SmartLink href={EXTERNAL_LINKS.note} className="d-link">
                   すべてのコラムを見る

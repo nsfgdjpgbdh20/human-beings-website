@@ -56,13 +56,17 @@ export default async function ContactPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navigation />
-      <main id="main" className="d-pagehead">
-        <div className="d-wrap">
-          <SectionHead id="contact-title" title="ご相談窓口" as="h1">
-            <p className="d-lead">
-              自社の業務自動化やAI社員くんの導入から、制作会社・広告代理店様のクライアント案件の開発・協業まで、こちらから受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
-            </p>
-          </SectionHead>
+      <main id="main">
+        <section className="d-pagehead d-mesh">
+          <div className="d-wrap">
+            <SectionHead id="contact-title" title="ご相談窓口" as="h1">
+              <p className="d-lead">
+                自社の業務自動化やAI社員くんの導入から、制作会社・広告代理店様のクライアント案件の開発・協業まで、こちらから受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
+              </p>
+            </SectionHead>
+          </div>
+        </section>
+        <div className="d-wrap d-section">
           <div className="d-panel">
             <ContactForm defaultSubject={defaultSubject} />
           </div>

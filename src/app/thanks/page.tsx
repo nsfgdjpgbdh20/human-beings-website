@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { Closing } from "@/design/blocks";
-import { PersonBob } from "@/design/people";
 
 export const metadata: Metadata = {
   title: "送信完了",
@@ -22,7 +21,6 @@ export default function ThanksPage() {
         <Closing
           title="送信が完了しました"
           body="ご相談ありがとうございます。内容を確認のうえ、通常1〜2営業日以内に、ご入力いただいたメールアドレスへご返信します。数日たっても返信が届かない場合は、迷惑メールフォルダをご確認のうえ、お手数ですが再度ご連絡ください。"
-          person={<PersonBob />}
           as="h1"
         >
           <div className="d-actions">

@@ -1,235 +1,315 @@
 import type { CSSProperties, ReactNode } from "react";
 
-// 事業内容・制作例の絵。色はサイトごとの変数を使うので、両サイトで同じ絵を共有できる
+// 事業内容・制作例の絵。色の面に、業務画面の白いカードを重ねて見せる。中身はすべて架空の表示例。
+// 色はサイトごとの変数を使うので、両サイトで同じ絵を共有できる
 const INK = "var(--d-ink)";
-const BLUE = "var(--d-pic-blue)";
-const YELLOW = "var(--d-pic-yellow)";
-const STAMP = "var(--d-stamp)";
-const PALE = "var(--d-pic-pale)";
+const MUTED = "var(--d-muted)";
+const LINE = "var(--d-line)";
+const BASE = "var(--d-base)";
+const MAIN = "var(--d-accent)";
+const LIGHT = "var(--d-accent-2)";
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function Hanko({ x, y, r = 34 }: { x: number; y: number; r?: number }) {
+function Card({ x, y, w, h, r = 14, i = 0, children }: { x: number; y: number; w: number; h: number; r?: number; i?: number; children?: ReactNode }) {
   return (
-    <g className="p-box p-stamp">
-      <g transform={`rotate(-14 ${x} ${y})`}>
-        <circle cx={x} cy={y} r={r} fill="none" stroke={STAMP} strokeWidth={r * 0.15} />
-        <text x={x} y={y + r * 0.27} textAnchor="middle" fontSize={r * 0.76} fontWeight="900" fill={STAMP}>
-          承認
-        </text>
-      </g>
+    <g className="p-pop" style={at(i)}>
+      <rect className="p-card" x={x} y={y} width={w} height={h} rx={r} fill="#fff" />
+      {children}
     </g>
   );
 }
 
-function Lines({ x, y, widths, color = PALE, gap = 20 }: { x: number; y: number; widths: number[]; color?: string; gap?: number }) {
+function T({ x, y, size = 14, bold = false, color = INK, anchor, children }: { x: number; y: number; size?: number; bold?: boolean; color?: string; anchor?: "middle" | "end"; children: ReactNode }) {
   return (
-    <>
-      {widths.map((w, i) => (
-        <rect key={i} x={x} y={y + i * gap} width={w} height="9" rx="4.5" fill={color} />
-      ))}
-    </>
+    <text x={x} y={y} fontSize={size} fontWeight={bold ? 700 : 500} fill={color} textAnchor={anchor}>
+      {children}
+    </text>
+  );
+}
+
+function Check({ x, y, r = 11 }: { x: number; y: number; r?: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r} fill={MAIN} />
+      <path d={`m${x - r * 0.42} ${y} ${r * 0.32} ${r * 0.34} ${r * 0.56} ${-r * 0.62}`} fill="none" stroke="#fff" strokeWidth={r * 0.2} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  );
+}
+
+function Pill({ x, y, w, children }: { x: number; y: number; w: number; children: string }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height="28" rx="14" fill={INK} />
+      <T x={x + w / 2} y={y + 19} size={13} bold color="#fff" anchor="middle">
+        {children}
+      </T>
+    </g>
   );
 }
 
 const PICTURES = {
-  // 予約アプリ：カレンダーの画面と回数券
+  // 予約アプリ：予約の画面と回数券
   app: (
     <>
-      <rect x="112" y="34" width="190" height="330" rx="26" fill={INK} />
-      <rect x="124" y="48" width="166" height="316" rx="14" fill="#fff" />
-      <rect x="124" y="48" width="166" height="50" rx="14" fill={BLUE} />
-      <text x="207" y="81" textAnchor="middle" fontSize="20" fontWeight="900" fill={INK}>
-        体験予約
-      </text>
-      {Array.from({ length: 20 }, (_, i) => {
-        const x = 138 + (i % 5) * 29;
-        const y = 116 + Math.floor(i / 5) * 32;
-        const on = i === 7 || i === 13;
-        return (
-          <g key={i} className={on ? "p-box p-pop" : undefined} style={at(on ? 3 : 0)}>
-            <rect x={x} y={y} width="22" height="24" rx="6" fill={on ? STAMP : PALE} />
+      <g transform="translate(-24 0)">
+        <Card x={62} y={42} w={226} h={330} r={24}>
+        <T x={84} y={80} size={18} bold>
+          予約
+        </T>
+        {["月", "火", "水", "木", "金"].map((d, i) => (
+          <g key={d}>
+            <rect x={80 + i * 39} y="98" width="33" height="50" rx="10" fill={i === 2 ? MAIN : BASE} />
+            <T x={96.5 + i * 39} y={118} size={11} color={i === 2 ? "var(--d-on)" : MUTED} anchor="middle">
+              {d}
+            </T>
+            <T x={96.5 + i * 39} y={138} size={15} bold color={i === 2 ? "var(--d-on)" : INK} anchor="middle">
+              {14 + i}
+            </T>
           </g>
-        );
-      })}
-      <rect x="138" y="254" width="138" height="36" rx="18" fill={INK} />
-      <g transform="rotate(-9 350 214)">
-        <g className="p-box p-pop" style={at(2)}>
-          <rect x="246" y="152" width="200" height="118" rx="12" fill="#fff" />
-          <rect x="246" y="152" width="200" height="34" rx="12" fill={YELLOW} />
-          <text x="346" y="176" textAnchor="middle" fontSize="17" fontWeight="900" fill={INK}>
-            回数券
-          </text>
-          {Array.from({ length: 8 }, (_, i) => (
-            <circle key={i} cx={276 + (i % 4) * 46} cy={209 + Math.floor(i / 4) * 34} r="12" fill={i < 3 ? STAMP : PALE} />
-          ))}
-        </g>
+        ))}
+        {["10:00", "13:30", "18:00"].map((time, i) => (
+          <g key={time}>
+            <rect x="80" y={164 + i * 50} width="189" height="40" rx="10" fill={i === 1 ? "#fff" : BASE} stroke={i === 1 ? MAIN : "none"} strokeWidth="2" />
+            <T x={96} y={189 + i * 50} size={15} bold>
+              {time}
+            </T>
+            <T x={253} y={189 + i * 50} size={13} color={MUTED} anchor="end">
+              {i === 1 ? "体験" : "空き"}
+            </T>
+          </g>
+        ))}
+      </Card>
       </g>
+      <Card x={276} y={154} w={168} h={118} i={3}>
+        <T x={294} y={184} size={13} color={MUTED}>
+          回数券の残り
+        </T>
+        <T x={294} y={223} size={32} bold>
+          5<tspan fontSize="15"> / 8回</tspan>
+        </T>
+        <rect x="294" y="240" width="132" height="9" rx="4.5" fill={BASE} />
+        <rect className="p-left p-widen" style={at(5)} x="294" y="240" width="82" height="9" rx="4.5" fill={MAIN} />
+      </Card>
     </>
   ),
   // 提案を人が承認し、台帳に残す
   approve: (
     <>
-      <g className="p-box p-pop">
-        <path d="M54 58h270a18 18 0 0 1 18 18v104a18 18 0 0 1-18 18H112l-34 30v-30H54a18 18 0 0 1-18-18V76a18 18 0 0 1 18-18Z" fill="#fff" />
-        <Lines x={64} y={86} widths={[196, 236, 150]} color={INK} gap={26} />
-      </g>
-      <Hanko x={312} y={176} r={46} />
-      <g className="p-box p-pop" style={at(4)}>
-        <rect x="196" y="236" width="254" height="120" rx="10" fill="#fff" />
-        <rect x="196" y="236" width="254" height="28" rx="10" fill={BLUE} />
-        <path d="M196 292h254M282 264v92M366 264v92" stroke={PALE} strokeWidth="4" />
-        <rect x="208" y="273" width="58" height="10" rx="5" fill={INK} />
-        <rect x="296" y="273" width="54" height="10" rx="5" fill={INK} />
-        <circle cx="408" cy="278" r="9" fill={STAMP} />
-      </g>
+      <Card x={44} y={38} w={270} h={158}>
+        <T x={66} y={70} size={13} color={MUTED}>
+          実装案
+        </T>
+        <T x={66} y={97} size={17} bold>
+          問い合わせの自動振り分け
+        </T>
+        <rect x="66" y="114" width="212" height="8" rx="4" fill={LINE} />
+        <rect x="66" y="130" width="158" height="8" rx="4" fill={LINE} />
+        <Pill x={66} y={152} w={72}>
+          承認
+        </Pill>
+        <rect x="146" y="152" width="92" height="28" rx="14" fill={BASE} />
+        <T x={192} y={171} size={13} anchor="middle">
+          作り直す
+        </T>
+      </Card>
+      <Card x={176} y={176} w={262} h={114} i={3}>
+        {["タスクの整理", "週次の集計", "返信の下書き"].map((name, i) => (
+          <g key={name}>
+            <T x={196} y={207 + i * 32} size={14} bold={i === 0}>
+              {name}
+            </T>
+            <Check x={414} y={202 + i * 32} r={9} />
+            {i < 2 ? <path d={`M176 ${219 + i * 32}h262`} stroke={LINE} /> : null}
+          </g>
+        ))}
+      </Card>
     </>
   ),
   // 検索順位が落ちたページを見つける
   search: (
     <>
-      <rect x="44" y="44" width="330" height="236" rx="16" fill="#fff" />
-      <path d="M78 236h262M78 192h262M78 148h262M78 104h262" stroke={PALE} strokeWidth="4" />
-      <path
-        className="p-draw"
-        pathLength={1}
-        d="M80 112 128 98l46 18 46-22 42 44 40 66 38 20"
-        fill="none"
-        stroke={BLUE}
-        strokeWidth="13"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <g className="p-box p-pop" style={at(6)}>
-        <path d="m366 262 62 64" stroke={INK} strokeWidth="26" strokeLinecap="round" />
-        <circle cx="312" cy="206" r="72" fill={YELLOW} fillOpacity=".35" stroke={INK} strokeWidth="17" />
-        <path d="M312 166v46" stroke={STAMP} strokeWidth="15" strokeLinecap="round" />
-        <circle cx="312" cy="240" r="9" fill={STAMP} />
-      </g>
+      <Card x={44} y={46} w={332} h={222}>
+        <T x={66} y={80} size={13} color={MUTED}>
+          掲載順位
+        </T>
+        <path d="M66 112h288M66 152h288M66 192h288M66 232h288" stroke={LINE} />
+        <path
+          className="p-draw"
+          pathLength={1}
+          d="M66 134 114 122l48 12 48-18 48 40 48 48 48 14"
+          fill="none"
+          stroke={MAIN}
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="258" cy="156" r="7" fill="#fff" stroke={MAIN} strokeWidth="4" />
+      </Card>
+      <Card x={236} y={176} w={206} h={106} i={5}>
+        <T x={256} y={206} size={13} color={MUTED}>
+          直したいページ
+        </T>
+        <T x={256} y={232} size={16} bold>
+          タイトルの修正案
+        </T>
+        <T x={256} y={262} size={15} bold color="var(--d-accent-text)">
+          4位から9位へ低下
+        </T>
+      </Card>
     </>
   ),
   // 音声が投稿文になる
   voice: (
     <>
-      {[46, 92, 140, 74, 168, 112, 58, 128, 84].map((h, i) => (
-        <rect
-          key={i}
-          className="p-box p-grow"
-          style={at(i)}
-          x={36 + i * 24}
-          y={160 - h / 2}
-          width="14"
-          height={h}
-          rx="7"
-          fill={i % 3 === 1 ? STAMP : INK}
-        />
-      ))}
-      <g className="p-box p-pop" style={at(5)}>
-        <path d="M262 74h166a18 18 0 0 1 18 18v138a18 18 0 0 1-18 18H330l-36 34v-34h-32a18 18 0 0 1-18-18V92a18 18 0 0 1 18-18Z" fill="#fff" />
-        <circle cx="280" cy="110" r="16" fill={BLUE} />
-        <Lines x={306} y={106} widths={[74]} color={INK} />
-        <Lines x={266} y={146} widths={[154, 154, 96]} gap={24} />
-      </g>
+      <Card x={40} y={64} w={232} h={128}>
+        <T x={62} y={94} size={13} color={MUTED}>
+          新しい音声
+        </T>
+        {[18, 34, 52, 26, 60, 40, 22, 48, 32, 56, 28, 16, 38, 24].map((h, i) => (
+          <rect key={i} className="p-box p-grow" style={at(i / 2)} x={62 + i * 13.6} y={140 - h / 2} width="6" height={h} rx="3" fill={i < 8 ? MAIN : LIGHT} />
+        ))}
+      </Card>
+      <Card x={206} y={142} w={234} h={142} i={4}>
+        <T x={228} y={172} size={13} color={MUTED}>
+          投稿の下書き
+        </T>
+        <T x={228} y={199} size={15} bold>
+          今週の配信で話した、
+        </T>
+        <T x={228} y={221} size={15} bold>
+          作業を減らす3つの工夫
+        </T>
+        <Pill x={228} y={240} w={104}>
+          確認して投稿
+        </Pill>
+      </Card>
     </>
   ),
   // チャットに配属されたAI社員
   chat: (
     <>
-      <rect x="40" y="34" width="400" height="330" rx="20" fill="#fff" />
-      <rect x="40" y="34" width="92" height="330" rx="20" fill={INK} />
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x="58" y={62 + i * 34} width={i === 1 ? 56 : 44} height="12" rx="6" fill={i === 1 ? YELLOW : "#fff"} opacity={i === 1 ? 1 : 0.5} />
-      ))}
-      <g className="p-box p-pop">
-        <rect x="152" y="58" width="50" height="50" rx="14" fill={BLUE} />
-        <circle cx="168" cy="80" r="5" fill={INK} />
-        <circle cx="186" cy="80" r="5" fill={INK} />
-        <path d="M168 92q9 7 18 0" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
-        <path d="M177 58V46" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-        <circle cx="177" cy="44" r="6" fill={STAMP} />
-        <rect x="216" y="58" width="196" height="92" rx="14" fill={PALE} />
-        <text x="232" y="86" fontSize="17" fontWeight="900" fill={INK}>
-          週次レポートの
-        </text>
-        <text x="232" y="110" fontSize="17" fontWeight="900" fill={INK}>
-          下書きができました
-        </text>
-        <rect x="232" y="124" width="112" height="9" rx="4.5" fill={INK} opacity=".25" />
-      </g>
-      <g className="p-box p-pop" style={at(4)}>
-        <rect x="214" y="170" width="148" height="48" rx="14" fill={YELLOW} />
-        <text x="288" y="200" textAnchor="middle" fontSize="17" fontWeight="900" fill={INK}>
-          確認します
-        </text>
-        <circle cx="390" cy="194" r="24" fill="#fbc795" />
-        <path d="M366 192c0-30 48-30 48 0-14-2-24-8-28-14-4 8-12 12-20 14Z" fill={INK} />
-      </g>
-      <g className="p-box p-pop" style={at(7)}>
-        <rect x="152" y="238" width="50" height="50" rx="14" fill={BLUE} />
-        <circle cx="168" cy="260" r="5" fill={INK} />
-        <circle cx="186" cy="260" r="5" fill={INK} />
-        <path d="M168 272q9 7 18 0" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
-        <rect x="216" y="238" width="170" height="48" rx="14" fill={PALE} />
-        <rect x="232" y="257" width="124" height="10" rx="5" fill={INK} opacity=".25" />
-      </g>
+      <Card x={36} y={34} w={318} h={122}>
+        <rect x="56" y="56" width="38" height="38" rx="11" fill={MAIN} />
+        <T x={75} y={82} size={17} bold color="#fff" anchor="middle">
+          AI
+        </T>
+        <T x={106} y={72} size={14} bold>
+          ミナト（AI社員）
+        </T>
+        <T x={334} y={72} size={12} color={MUTED} anchor="end">
+          8:02
+        </T>
+        <T x={106} y={100} size={15}>
+          先週分のレポートの
+        </T>
+        <T x={106} y={123} size={15}>
+          下書きができました。
+        </T>
+      </Card>
+      <Card x={196} y={132} w={246} h={72} i={3}>
+        <circle cx="228" cy="168" r="18" fill={BASE} />
+        <T x={228} y={174} size={15} bold anchor="middle">
+          佐
+        </T>
+        <T x={258} y={163} size={14} bold>
+          佐藤
+        </T>
+        <T x={258} y={185} size={15}>
+          確認します。案Aで。
+        </T>
+      </Card>
+      <Card x={74} y={222} w={270} h={64} i={6}>
+        <Check x={104} y={254} r={13} />
+        <T x={130} y={260} size={15} bold>
+          担当者の確認が済みました
+        </T>
+      </Card>
     </>
   ),
   // フォームから台帳・チャットへ
   flow: (
     <>
-      <path
-        d="M118 160h112q28 0 28-28v-6q0-28 28-28h70M230 160q28 0 28 28v8q0 28 28 28h70"
-        fill="none"
-        stroke={INK}
-        strokeWidth="17"
-      />
-      <path
-        className="p-draw"
-        pathLength={1}
-        d="M118 160h112q28 0 28-28v-6q0-28 28-28h70"
-        fill="none"
-        stroke={YELLOW}
-        strokeWidth="7"
-      />
-      <g className="p-box p-pop">
-        <rect x="34" y="72" width="136" height="176" rx="14" fill="#fff" />
-        <rect x="52" y="94" width="66" height="12" rx="6" fill={INK} />
-        {[0, 1].map((i) => (
-          <rect key={i} x="52" y={120 + i * 36} width="100" height="24" rx="6" fill={PALE} />
+      <path d="M150 160h66c40 0 34-72 74-72h40M150 160h66c40 0 34 78 74 78h40" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="3" />
+      <path className="p-draw" pathLength={1} d="M150 160h66c40 0 34-72 74-72h40" fill="none" stroke="#fff" strokeWidth="5" />
+      <path className="p-draw" pathLength={1} d="M150 160h66c40 0 34 78 74 78h40" fill="none" stroke="#fff" strokeWidth="5" />
+      <Card x={34} y={62} w={150} h={196}>
+        <T x={54} y={92} size={14} bold>
+          お問い合わせ
+        </T>
+        {["会社名", "ご相談内容"].map((label, i) => (
+          <g key={label}>
+            <T x={54} y={118 + i * 54} size={11} color={MUTED}>
+              {label}
+            </T>
+            <rect x="54" y={125 + i * 54} width="110" height="26" rx="7" fill={BASE} />
+          </g>
         ))}
-        <rect x="52" y="200" width="100" height="30" rx="15" fill={STAMP} />
-      </g>
-      <g className="p-box p-pop" style={at(5)}>
-        <rect x="334" y="38" width="118" height="112" rx="14" fill="#fff" />
-        <rect x="334" y="38" width="118" height="30" rx="14" fill={BLUE} />
-        <path d="M334 96h118M334 122h118M376 68v82M414 68v82" stroke={PALE} strokeWidth="4" />
-      </g>
-      <g className="p-box p-pop" style={at(7)}>
-        <path d="M350 176h86a16 16 0 0 1 16 16v64a16 16 0 0 1-16 16h-46l-26 24v-24h-14a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16Z" fill="#fff" />
-        <Lines x={354} y={202} widths={[78, 58]} color={INK} gap={26} />
-      </g>
+        <Pill x={54} y={218} w={62}>
+          送信
+        </Pill>
+      </Card>
+      <Card x={290} y={42} w={156} h={96} i={4}>
+        <T x={308} y={70} size={14} bold>
+          顧客台帳
+        </T>
+        <path d="M290 84h156M290 111h156M354 84v54" stroke={LINE} />
+        <T x={308} y={103} size={12} color={MUTED}>
+          受付
+        </T>
+        <T x={368} y={103} size={12}>
+          1件追加
+        </T>
+      </Card>
+      <Card x={290} y={190} w={156} h={96} i={6}>
+        <T x={308} y={218} size={14} bold>
+          担当へ通知
+        </T>
+        <T x={308} y={244} size={12} color={MUTED}>
+          新しい相談が
+        </T>
+        <T x={308} y={263} size={12} color={MUTED}>
+          届きました
+        </T>
+        <Check x={420} y={213} r={9} />
+      </Card>
     </>
   ),
   // 業務システム：大きい画面と小さい画面
   system: (
     <>
-      <rect x="36" y="46" width="334" height="228" rx="16" fill="#fff" />
-      <rect x="36" y="46" width="334" height="34" rx="16" fill={INK} />
-      <circle cx="58" cy="63" r="6" fill={STAMP} />
-      <circle cx="78" cy="63" r="6" fill={YELLOW} />
-      <rect x="54" y="98" width="70" height="158" rx="8" fill={PALE} />
-      {[34, 58, 46, 78, 64, 92].map((h, i) => (
-        <rect key={i} className="p-bottom p-grow" style={at(i)} x={144 + i * 34} y={196 - h} width="22" height={h} rx="4" fill={i === 5 ? STAMP : BLUE} />
-      ))}
-      <Lines x={144} y={216} widths={[196, 150]} />
-      <g className="p-box p-pop" style={at(5)}>
-        <rect x="330" y="122" width="112" height="200" rx="18" fill={INK} />
-        <rect x="339" y="133" width="94" height="178" rx="10" fill="#fff" />
-        <circle cx="386" cy="172" r="22" fill={YELLOW} />
-        <path d="m376 172 8 8 14-16" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <Lines x={354} y={212} widths={[64, 64, 40]} />
-        <rect x="354" y="278" width="64" height="20" rx="10" fill={STAMP} />
-      </g>
+      <Card x={36} y={44} w={340} h={222}>
+        <rect x="52" y="60" width="70" height="190" rx="9" fill={BASE} />
+        {["予約", "顧客", "売上"].map((label, i) => (
+          <T key={label} x={68} y={88 + i * 30} size={13} bold={i === 2} color={i === 2 ? "var(--d-accent-text)" : MUTED}>
+            {label}
+          </T>
+        ))}
+        <T x={142} y={86} size={14} bold>
+          今月の売上
+        </T>
+        <path d="M142 214h212" stroke={LINE} />
+        {[42, 66, 54, 84, 72, 104].map((h, i) => (
+          <rect key={i} className="p-bottom p-grow" style={at(i)} x={146 + i * 35} y={214 - h} width="21" height={h} rx="5" fill={i === 5 ? MAIN : LIGHT} />
+        ))}
+        <rect x="142" y="230" width="120" height="8" rx="4" fill={LINE} />
+      </Card>
+      <Card x={312} y={116} w={130} h={184} r={20} i={5}>
+        <T x={330} y={146} size={13} bold>
+          申請
+        </T>
+        {["交通費", "備品", "休暇"].map((label, i) => (
+          <g key={label}>
+            <T x={330} y={178 + i * 30} size={13}>
+              {label}
+            </T>
+            <Check x={418} y={173 + i * 30} r={8} />
+          </g>
+        ))}
+        <Pill x={330} y={256} w={94}>
+          まとめて確認
+        </Pill>
+      </Card>
     </>
   ),
 } satisfies Record<string, ReactNode>;
@@ -237,73 +317,53 @@ const PICTURES = {
 // 一覧用の正方形の小さな絵（120×120）
 const MINIS = {
   reel: (
-    <>
-      <rect x="36" y="14" width="48" height="92" rx="10" fill={INK} />
-      <rect x="41" y="20" width="38" height="80" rx="6" fill="#fff" />
-      <text x="60" y="56" textAnchor="middle" fontSize="30" fontWeight="900" fill={STAMP}>
-        ?
-      </text>
-      <g className="p-box p-pop">
-        <circle cx="60" cy="78" r="13" fill={INK} />
-        <path d="m56 71 11 7-11 7Z" fill="#fff" />
-      </g>
-    </>
+    <Card x={36} y={18} w={48} h={84} r={11}>
+      <circle cx="60" cy="60" r="14" fill={INK} />
+      <path d="m56 53 11 7-11 7Z" fill="#fff" />
+    </Card>
   ),
   carousel: (
     <>
-      <rect x="50" y="28" width="54" height="64" rx="7" fill={INK} />
-      <rect x="34" y="28" width="54" height="64" rx="7" fill={BLUE} stroke="#fff" strokeWidth="3" />
-      <g className="p-box p-pop">
-        <rect x="16" y="28" width="56" height="64" rx="7" fill="#fff" />
-        <path d="m16 78 18-20 14 14 10-9 14 14v8a7 7 0 0 1-7 7H23a7 7 0 0 1-7-7Z" fill={STAMP} />
-        <circle cx="56" cy="44" r="7" fill={YELLOW} />
-      </g>
+      <rect x="54" y="32" width="46" height="56" rx="8" fill="#fff" opacity=".4" />
+      <rect x="40" y="32" width="46" height="56" rx="8" fill="#fff" opacity=".6" />
+      <Card x={22} y={32} w={50} h={56} r={8}>
+        <path d="m22 78 16-18 12 12 8-7 14 13v2a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8Z" fill={MAIN} />
+        <circle cx="58" cy="47" r="6" fill={LIGHT} />
+      </Card>
     </>
   ),
   score: (
-    <>
-      <rect x="26" y="16" width="68" height="88" rx="7" fill="#fff" />
-      <rect x="37" y="28" width="38" height="6" rx="3" fill={INK} />
-      <rect x="37" y="41" width="46" height="5" rx="2.5" fill={PALE} />
-      <g className="p-box p-stamp" fill="none" stroke={STAMP} strokeWidth="5" strokeLinecap="round">
-        <circle cx="63" cy="74" r="21" />
-        <circle cx="63" cy="74" r="10" />
-      </g>
-    </>
+    <Card x={24} y={24} w={72} h={72} r={12}>
+      <circle cx="60" cy="60" r="21" fill="none" stroke={BASE} strokeWidth="8" />
+      <circle className="p-draw" pathLength={1} cx="60" cy="60" r="21" fill="none" stroke={MAIN} strokeWidth="8" strokeDasharray=".78 1" strokeLinecap="round" transform="rotate(-90 60 60)" />
+    </Card>
   ),
   drill: (
-    <>
-      <rect x="30" y="12" width="60" height="96" rx="11" fill={INK} />
-      <rect x="35" y="19" width="50" height="82" rx="6" fill="#fff" />
-      {[34, 22, 38, 14].map((w, i) => (
+    <Card x={24} y={24} w={72} h={72} r={12}>
+      {[44, 28, 36].map((w, i) => (
         <g key={i}>
-          <rect x="41" y={29 + i * 17} width="38" height="8" rx="4" fill={PALE} />
-          <rect className="p-left p-widen" style={at(i)} x="41" y={29 + i * 17} width={w} height="8" rx="4" fill={i === 2 ? STAMP : BLUE} />
+          <rect x="36" y={41 + i * 15} width="48" height="7" rx="3.5" fill={BASE} />
+          <rect className="p-left p-widen" style={at(i)} x="36" y={41 + i * 15} width={w} height="7" rx="3.5" fill={i ? LIGHT : MAIN} />
         </g>
       ))}
-    </>
+    </Card>
   ),
   quiz: (
     <>
-      <g className="p-box p-pop">
-        <rect x="12" y="32" width="46" height="56" rx="8" fill="#fff" />
-        <circle cx="35" cy="60" r="13" fill="none" stroke={BLUE} strokeWidth="7" />
-      </g>
-      <g className="p-box p-pop" style={at(2)}>
-        <rect x="62" y="32" width="46" height="56" rx="8" fill="#fff" />
-        <path d="m74 49 22 22m0-22L74 71" stroke={STAMP} strokeWidth="7" strokeLinecap="round" />
-      </g>
+      <Card x={18} y={36} w={40} h={48} r={9}>
+        <circle cx="38" cy="60" r="10" fill="none" stroke={MAIN} strokeWidth="5" />
+      </Card>
+      <Card x={62} y={36} w={40} h={48} r={9} i={2}>
+        <path d="m74 52 16 16m0-16L74 68" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      </Card>
     </>
   ),
   video: (
-    <>
-      <rect x="12" y="26" width="96" height="68" rx="9" fill={INK} />
-      <g className="p-box p-pop">
-        <circle cx="60" cy="53" r="17" fill={STAMP} />
-        <path d="m55 44 15 9-15 9Z" fill="#fff" />
-      </g>
-      <rect className="p-left p-widen" x="28" y="79" width="64" height="7" rx="3.5" fill={YELLOW} />
-    </>
+    <Card x={18} y={30} w={84} h={60} r={10}>
+      <circle cx="60" cy="55" r="13" fill={INK} />
+      <path d="m56 48 11 7-11 7Z" fill="#fff" />
+      <rect className="p-left p-widen" x="30" y="77" width="44" height="5" rx="2.5" fill={MAIN} />
+    </Card>
   ),
 } satisfies Record<string, ReactNode>;
 

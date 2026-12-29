@@ -3,8 +3,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
-import { BeltRow, Facts, Gallery, Hero, SectionHead, SmartLink, type GalleryItem, type RowItem } from "@/design/blocks";
-import { PersonBob } from "@/design/people";
+import { Facts, Figures, Gallery, Hero, SectionHead, SmartLink, type GalleryItem, type RowItem } from "@/design/blocks";
 import { Scene, type Slip } from "@/design/scene";
 import { COMPANY, CONTACT_HREF, EXTERNAL_LINKS, SITE_URL } from "@/lib/site";
 
@@ -12,13 +11,33 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// ベルトの上を流れる書類。左が機械に入る前、右が整ったあと
+// 冒頭で流れる作業。raw が整える前、done が整ったあと。中身は架空の表示例
 const SLIPS: Slip[] = [
-  { raw: "広告の数字", done: "週次レポート" },
-  { raw: "問い合わせ", done: "返信の下書き" },
-  { raw: "予約の連絡", done: "予約台帳" },
-  { raw: "申請のメモ", done: "社内の申請書" },
-  { raw: "顧客リスト", done: "顧客台帳" },
+  { raw: "広告の数字", done: "週次レポート", view: "report" },
+  {
+    raw: "問い合わせメール",
+    done: "返信の下書き",
+    view: "text",
+    text: "お問い合わせありがとうございます。\nご希望の日時を確認いたしました。\n14日（水）13時30分からご案内できます。\nご都合はいかがでしょうか。",
+  },
+  {
+    raw: "予約の連絡",
+    done: "予約台帳",
+    view: "table",
+    rows: [["10:00", "初回相談", "確定"], ["11:30", "打ち合わせ", "確定"], ["13:30", "初回相談", "調整中"], ["16:00", "見学", "確定"]],
+  },
+  {
+    raw: "申請のメモ",
+    done: "社内の申請書",
+    view: "table",
+    rows: [["備品の購入", "モニター 2台", "記入済み"], ["出張", "大阪 1泊2日", "記入済み"], ["研修の参加", "オンライン", "記入済み"]],
+  },
+  {
+    raw: "顧客リスト",
+    done: "顧客台帳",
+    view: "table",
+    rows: [["A社", "見積もりを送付", "返信待ち"], ["B社", "初回の打ち合わせ", "日程確定"], ["C社", "契約の更新", "来月"], ["D社", "資料の送付", "完了"]],
+  },
 ];
 
 const SERVICES: GalleryItem[] = [
@@ -95,18 +114,12 @@ export default function Home() {
               </Link>
             </>
           }
-          scene={
-            <Scene
-              person={<PersonBob />}
-              sleeve="#ffc93c"
-              slips={SLIPS}
-            />
-          }
+          scene={<Scene slips={SLIPS} />}
         />
 
         <section id="services" className="d-section" aria-labelledby="services-title">
           <div className="d-wrap">
-            <SectionHead id="services-title" title="事業内容">
+            <SectionHead id="services-title" title="事業内容" en="Services">
               <p className="d-lead">
                 AIエージェントの本格導入から、スポットの業務自動化やWebアプリ開発まで、課題の大きさに合わせてご支援します。
               </p>
@@ -129,11 +142,12 @@ export default function Home() {
           </div>
         </section>
 
-        <BeltRow id="process" title="進め方" lead="範囲と受入条件を合意してから構築に進みます。" items={PROCESS} />
+        <Figures id="process" title="進め方" en="Process" lead="範囲と受入条件を合意してから構築に進みます。" items={PROCESS} />
 
         <Facts
           id="company"
           title="会社概要"
+          en="Company"
           side={
             <p>
               品質を保つため、同時にお引き受けする構築案件の数を限っています。既製ツールの方が合う場合は、その旨を正直にお伝えします。

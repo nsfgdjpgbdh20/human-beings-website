@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Host_Grotesk, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const siteFont = Zen_Kaku_Gothic_New({
-  weight: ["500", "700"],
+// サイトで使う文字だけを入れた軽い書体。文章を変えたら agency/site-design/fonts.mjs で作り直す
+const siteFont = localFont({
+  src: [
+    { path: "../fonts/site-500.woff2", weight: "500" },
+    { path: "../fonts/site-700.woff2", weight: "700" },
+  ],
   display: "swap",
-  preload: false,
+  adjustFontFallback: false,
   variable: "--font-site",
 });
 

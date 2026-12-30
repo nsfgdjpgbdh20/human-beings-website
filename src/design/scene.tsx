@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { FlowLight } from "./flow-light";
 
 /** raw：整える前の作業、done：整ったあとの書類。中身はすべて架空の表示例 */
 export type Slip = {
@@ -11,33 +12,31 @@ export type Slip = {
   rows?: readonly (readonly string[])[];
 };
 
-const PHASES = ["draft", "check", "done"] as const;
-const PHASE_MS = [2100, 1500, 1500];
-const STATUS = { draft: "AIが下書き中", check: "人が確認", done: "完了" };
+// send は、作業名から出た光が業務画面へ届くまで。届くと同時に書類が切り替わる
+const PHASES = ["draft", "check", "done", "send"] as const;
+const PHASE_MS = [2100, 1500, 1500, 800];
+const STATUS = { draft: "AIが下書き中", check: "人が確認", done: "完了", send: "完了" };
 
 const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
-// 左でばらばらに始まり、右で1本の束にそろう線。順番を入れ替えて交差させる
+// 左でばらばらに始まり、業務画面の手前で束にそろい、右へまっすぐ抜ける線。順番を入れ替えて交差させる
 const STARTS = [7, 2, 10, 5, 0, 8, 3, 11, 6, 1, 9, 4];
 const WIDE = STARTS.map((from, i) => {
-  const y = 590 + from * 26;
-  const end = 556 + i * 8;
-  return `M-20 ${y} C 170 ${y - 50 + (i % 3) * 45}, 300 ${y + 40 - (i % 4) * 34}, 480 ${690 + (from - 5.5) * 15} S 700 ${end}, 1020 ${end}`;
+  const y = 560 + from * 27;
+  const end = 566 + i * 11;
+  return `M-20 ${y} C 150 ${y - 70 + (i % 3) * 60}, 290 ${y + 50 - (i % 4) * 40}, 450 ${670 + (from - 5.5) * 20} S 610 ${end}, 740 ${end} H 1420`;
 });
 const TALL = STARTS.map((from, i) => {
   const x = 10 + from * 34;
   const end = 150 + i * 9;
-  return `M${x} -10 C ${x + 40 - (i % 3) * 40} 60, ${end - 30 + (i % 4) * 20} 90, ${end} 190 V 420`;
+  return `M${x} -10 C ${x + 40 - (i % 3) * 40} 90, ${end - 24 + (i % 4) * 16} 120, ${end} 215 V 420`;
 });
 
 function Lines({ paths, box, className }: { paths: string[]; box: string; className: string }) {
   return (
     <svg className={className} viewBox={box} preserveAspectRatio="none" fill="none">
-      {paths.map((d, i) => (
-        <g key={d}>
-          <path d={d} className="d-flow__line" />
-          <path d={d} className="d-flow__pulse" pathLength={1} style={index(i)} />
-        </g>
+      {paths.map((d) => (
+        <path key={d} d={d} className="d-flow__line" vectorEffect="non-scaling-stroke" />
       ))}
     </svg>
   );
@@ -127,13 +126,15 @@ export function Scene({ slips }: { slips: readonly Slip[] }) {
     return () => window.clearTimeout(timer);
   }, [tick, running]);
 
-  const current = Math.floor(tick / PHASES.length) % slips.length;
-  const slip = slips[current];
+  const round = Math.floor(tick / PHASES.length);
+  const slip = slips[round % slips.length];
+  const current = (phase === "send" ? round + 1 : round) % slips.length;
 
   return (
     <div ref={root} className="d-flow" data-phase={phase} data-running={running} aria-hidden="true">
       <Lines className="d-flow__wide" box="0 0 1400 860" paths={WIDE} />
       <Lines className="d-flow__tall" box="0 0 400 600" paths={TALL} />
+      <FlowLight wide={WIDE} tall={TALL} running={running} current={current} sendMs={PHASE_MS[3]} />
 
       <ul className="d-flow__raws">
         {slips.map((s, i) => (
@@ -146,7 +147,7 @@ export function Scene({ slips }: { slips: readonly Slip[] }) {
       <div className="d-window">
         <div className="d-window__card">
           <div className="d-window__bar">
-            <span className="d-window__status" key={phase}>
+            <span className="d-window__status" key={STATUS[phase]}>
               {STATUS[phase]}
             </span>
             <span>表示例</span>

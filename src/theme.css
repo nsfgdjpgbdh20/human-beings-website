@@ -22,9 +22,10 @@
   --d-on-btn: #ffffff;
   --d-on-btn-text: #0c1a33;
   --d-on-arrow: none;
-  --d-on-line: rgb(255 255 255 / 38%);
+  --d-on-line: rgb(255 255 255 / 42%);
+  --d-on-glow: #6ff0d8;
   --d-on-pulse: #ffffff;
-  --d-on-chip: rgb(6 30 130 / 24%);
+  --d-on-chip: rgb(12 66 214 / 92%);
   --d-shadow: rgb(8 24 80 / 22%);
 
   --d-font: var(--font-site), "Hiragino Sans", "Noto Sans JP", sans-serif;

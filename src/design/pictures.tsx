@@ -14,7 +14,10 @@ const at = (i: number) => ({ "--i": i }) as CSSProperties;
 function Card({ x, y, w, h, r = 14, i = 0, children }: { x: number; y: number; w: number; h: number; r?: number; i?: number; children?: ReactNode }) {
   return (
     <g className="p-pop" style={at(i)}>
-      <rect className="p-card" x={x} y={y} width={w} height={h} rx={r} fill="#fff" />
+      {/* 影。ぼかしの効果は動くたびに計算し直して重いので、薄い面を2枚ずらして敷く */}
+      <rect x={x - 1} y={y + 3} width={w + 2} height={h + 1} rx={r + 1} fill="var(--d-shadow)" opacity=".45" />
+      <rect x={x + 3} y={y + 8} width={w - 6} height={h} rx={r} fill="var(--d-shadow)" opacity=".4" />
+      <rect x={x} y={y} width={w} height={h} rx={r} fill="#fff" />
       {children}
     </g>
   );

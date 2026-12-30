@@ -93,7 +93,7 @@ export default function Home() {
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:
-      "日々の集計や転記の自動化から、制作会社・広告代理店のクライアント案件の開発まで。AI導入、業務自動化、Webアプリ開発を支援します。",
+      "日々の集計や分析の自動化から、制作会社・広告代理店のクライアント案件の開発まで。AI導入、業務自動化、Webアプリ開発を支援します。",
   };
 
   return (
@@ -103,7 +103,7 @@ export default function Home() {
       <main id="main">
         <Hero
           lines={["AIとシステム開発で、", "企業の業務を自動化する。"]}
-          lead="日々の集計や転記の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。"
+          lead="日々の集計や分析の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。"
           actions={
             <>
               <Link href={CONTACT_HREF} className="d-btn">

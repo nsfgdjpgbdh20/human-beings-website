@@ -99,7 +99,7 @@ export function FlowLight({ wide, tall, running, current, sendMs }: { wide: read
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      lines = (isWide ? wide : tall).map((d) => sample(d, width / (isWide ? 1400 : 400), height / (isWide ? 860 : 600)));
+      lines = (isWide ? wide : tall).map((d) => sample(d, width / (isWide ? 1400 : 400), height / (isWide ? 860 : 300)));
       // 作業名の端から業務画面の端までを結ぶ線
       const win = root.querySelector(".d-window__card")!.getBoundingClientRect();
       links = [...root.querySelectorAll(".d-flow__raws li")].map((li) => {

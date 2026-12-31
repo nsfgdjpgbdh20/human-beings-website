@@ -26,10 +26,13 @@ const WIDE = STARTS.map((from, i) => {
   const end = 566 + i * 11;
   return `M-20 ${y} C 150 ${y - 70 + (i % 3) * 60}, 290 ${y + 50 - (i % 4) * 40}, 450 ${670 + (from - 5.5) * 20} S 610 ${end}, 740 ${end} H 1420`;
 });
+// 狭い画面用。左右の端から波打って入り、業務画面の上で束になって降りる
 const TALL = STARTS.map((from, i) => {
-  const x = 10 + from * 34;
-  const end = 150 + i * 9;
-  return `M${x} -10 C ${x + 40 - (i % 3) * 40} 90, ${end - 24 + (i % 4) * 16} 120, ${end} 215 V 420`;
+  const left = from % 2 === 0;
+  const y = 14 + from * 15;
+  const x = (n: number) => (left ? n : 400 - n);
+  const end = x(204 + ((i * 5) % 6) * 9);
+  return `M${x(-10)} ${y} C ${x(50)} ${y - 34 + (i % 3) * 20}, ${x(84)} ${y + 40 - (i % 4) * 14}, ${x(130)} ${y + 30} S ${end} ${232 - (i % 3) * 12}, ${end} 300`;
 });
 
 function Lines({ paths, box, className }: { paths: string[]; box: string; className: string }) {
@@ -133,7 +136,7 @@ export function Scene({ slips }: { slips: readonly Slip[] }) {
   return (
     <div ref={root} className="d-flow" data-phase={phase} data-running={running} aria-hidden="true">
       <Lines className="d-flow__wide" box="0 0 1400 860" paths={WIDE} />
-      <Lines className="d-flow__tall" box="0 0 400 600" paths={TALL} />
+      <Lines className="d-flow__tall" box="0 0 400 300" paths={TALL} />
       <FlowLight wide={WIDE} tall={TALL} running={running} current={current} sendMs={PHASE_MS[3]} />
 
       <ul className="d-flow__raws">

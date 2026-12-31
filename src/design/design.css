@@ -444,8 +444,7 @@
   }
 
   .d-flow__light,
-  .d-flow__wide,
-  .d-flow__tall {
+  .d-flow__lines {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -453,7 +452,7 @@
     height: 100%;
   }
 
-  .d-flow__wide {
+  .d-flow__lines {
     display: none;
   }
 
@@ -720,22 +719,53 @@
       max-width: 44rem;
       margin-inline: 0;
     }
+  }
 
-    /* 作業名と業務画面の間を空けて、線が集まるところを見せる。線は業務画面の上端で終わる */
+  /* 中くらいの幅は、広い画面と同じく作業名を左、業務画面を右に置き、線を左から流す */
+  @media (min-width: 35.01rem) and (max-width: 59.99rem) {
     .d-flow {
-      grid-template-rows: auto clamp(7.5rem, 22vw, 11rem) auto;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 2rem;
+      padding-top: 3.75rem;
     }
 
-    .d-flow__light,
-    .d-flow__tall {
-      grid-area: 1 / 1 / 3 / 2;
-      inset: -1rem calc(-1 * clamp(1.15rem, 4vw, 4rem)) 0;
-      width: calc(100% + 2 * clamp(1.15rem, 4vw, 4rem));
-      height: calc(100% + 1rem);
+    .d-flow__mid {
+      display: block;
     }
 
-    .d-window {
-      grid-row: 3;
+    .d-flow__raws {
+      padding-bottom: 0.5rem;
+    }
+
+    /* 業務画面が細くなるので、文字と行間を詰めて書類を枠に収める */
+    .d-window__card {
+      height: 25rem;
+    }
+
+    .d-window__bar,
+    .d-window__body,
+    .d-window__steps {
+      padding-inline: clamp(1rem, 2.4vw, 1.25rem);
+    }
+
+    .d-doc__text {
+      padding: 0.8rem 0.9rem;
+      font-size: 0.85rem;
+      line-height: 1.75;
+    }
+
+    .d-doc__stats b {
+      font-size: clamp(1.2rem, 3.4vw, 1.4rem);
+    }
+
+    .d-doc__stats p {
+      white-space: nowrap;
+    }
+
+    .d-doc__rows li {
+      gap: 0.5rem;
+      padding-block: 0.4rem;
     }
   }
 
@@ -766,8 +796,24 @@
       height: 1.9rem;
     }
 
+    /* 作業名と業務画面の間を空けて、線が束になるところを見せる。線は業務画面の上端で終わる */
     .d-flow {
+      grid-template-rows: auto 7.5rem auto;
       padding-block: 1.75rem 1.25rem;
+    }
+
+    .d-flow__light,
+    .d-flow__tall {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .d-flow__tall {
+      display: block;
+      mask-image: linear-gradient(transparent 4%, #000 42%);
+    }
+
+    .d-window {
+      grid-row: 3;
     }
 
     .d-flow__raws {
@@ -838,10 +884,6 @@
 
     .d-flow__wide {
       display: block;
-    }
-
-    .d-flow__tall {
-      display: none;
     }
 
     .d-flow__raws {

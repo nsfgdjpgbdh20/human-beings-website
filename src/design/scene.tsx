@@ -26,18 +26,22 @@ const WIDE = STARTS.map((from, i) => {
   const end = 566 + i * 11;
   return `M-20 ${y} C 150 ${y - 70 + (i % 3) * 60}, 290 ${y + 50 - (i % 4) * 40}, 450 ${670 + (from - 5.5) * 20} S 610 ${end}, 740 ${end} H 1420`;
 });
-// 狭い画面用。左右の端から波打って入り、業務画面の上で束になって降りる
+// 中くらいの幅用。広い画面と同じ流れを、横に並べた作業名と業務画面の高さに合わせる
+const MID = STARTS.map((from, i) => {
+  const y = 34 + from * 21;
+  const end = 112 + i * 6;
+  return `M-6 ${y} C 40 ${y - 24 + (i % 3) * 20}, 78 ${y + 18 - (i % 4) * 14}, 122 ${146 + (from - 5.5) * 10} S 168 ${end}, 208 ${end} H 406`;
+});
+// 狭い画面用。作業名から真下へ出て、交差しながら平行な束になる。短い距離なので曲がりは1回だけにする
 const TALL = STARTS.map((from, i) => {
-  const left = from % 2 === 0;
-  const y = 14 + from * 15;
-  const x = (n: number) => (left ? n : 400 - n);
-  const end = x(204 + ((i * 5) % 6) * 9);
-  return `M${x(-10)} ${y} C ${x(50)} ${y - 34 + (i % 3) * 20}, ${x(84)} ${y + 40 - (i % 4) * 14}, ${x(130)} ${y + 30} S ${end} ${232 - (i % 3) * 12}, ${end} 300`;
+  const x = 26 + from * 31.6;
+  const end = 145 + i * 10;
+  return `M${x} 20 V ${40 + (i % 3) * 10} C ${x} ${170 + (i % 4) * 10}, ${end} ${130 + (i % 3) * 14}, ${end} 270 V 300`;
 });
 
 function Lines({ paths, box, className }: { paths: string[]; box: string; className: string }) {
   return (
-    <svg className={className} viewBox={box} preserveAspectRatio="none" fill="none">
+    <svg className={`d-flow__lines ${className}`} viewBox={box} preserveAspectRatio="none" fill="none">
       {paths.map((d) => (
         <path key={d} d={d} className="d-flow__line" vectorEffect="non-scaling-stroke" />
       ))}
@@ -136,8 +140,9 @@ export function Scene({ slips }: { slips: readonly Slip[] }) {
   return (
     <div ref={root} className="d-flow" data-phase={phase} data-running={running} aria-hidden="true">
       <Lines className="d-flow__wide" box="0 0 1400 860" paths={WIDE} />
+      <Lines className="d-flow__mid" box="0 0 400 300" paths={MID} />
       <Lines className="d-flow__tall" box="0 0 400 300" paths={TALL} />
-      <FlowLight wide={WIDE} tall={TALL} running={running} current={current} sendMs={PHASE_MS[3]} />
+      <FlowLight running={running} current={current} sendMs={PHASE_MS[3]} />
 
       <ul className="d-flow__raws">
         {slips.map((s, i) => (

@@ -8,14 +8,18 @@ const FRAME_MS = 15; // 120Hzの画面でも毎秒60コマまでにする
 type Point = readonly [number, number];
 
 /** 線の上の位置を等間隔の点にしておき、毎コマの計算を軽くする */
-function sample(d: string, sx: number, sy: number): Point[] {
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", d);
+function sample(path: SVGPathElement, sx: number, sy: number): Point[] {
   const total = path.getTotalLength();
   return Array.from({ length: SAMPLES + 1 }, (_, i) => {
     const p = path.getPointAtLength((total * i) / SAMPLES);
     return [p.x * sx, p.y * sy] as const;
   });
+}
+
+function curve(d: string) {
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  return sample(path, 1, 1);
 }
 
 /** 尾を引く光を1つ描く。head・tail は線の上の位置（0〜1） */
@@ -64,7 +68,7 @@ function drawLight(ctx: CanvasRenderingContext2D, points: Point[], tail: number,
  * 線の上を流れる光。SVGの線を毎コマ塗り直すと冒頭全体が重くなるので、光だけを1枚のcanvasに描く。
  * current が変わると、その作業名から業務画面まで太い光が走る。
  */
-export function FlowLight({ wide, tall, running, current, sendMs }: { wide: readonly string[]; tall: readonly string[]; running: boolean; current: number; sendMs: number }) {
+export function FlowLight({ running, current, sendMs }: { running: boolean; current: number; sendMs: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const sent = useRef({ current, at: 0 });
 
@@ -79,7 +83,6 @@ export function FlowLight({ wide, tall, running, current, sendMs }: { wide: read
     const style = getComputedStyle(canvas);
     const core = style.getPropertyValue("--d-on-pulse").trim();
     const glow = style.getPropertyValue("--d-on-glow").trim();
-    const wideScreen = window.matchMedia("(min-width: 60rem)");
     const root = canvas.parentElement!;
     let lines: Point[][] = [];
     let links: Point[][] = [];
@@ -90,28 +93,30 @@ export function FlowLight({ wide, tall, running, current, sendMs }: { wide: read
     const measure = () => {
       const box = canvas.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio, 1.5);
-      const isWide = wideScreen.matches;
-      thin = isWide ? 1 : 0.65;
       width = box.width;
       height = box.height;
+      thin = Math.min(1, Math.max(0.65, width / 900));
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      lines = (isWide ? wide : tall).map((d) => sample(d, width / (isWide ? 1400 : 400), height / (isWide ? 860 : 300)));
+      // 画面幅ごとに線の絵が違うので、いま表示されているものに合わせる
+      const svg = [...root.querySelectorAll<SVGSVGElement>(".d-flow__lines")].find((el) => getComputedStyle(el).display !== "none");
+      const view = svg?.viewBox.baseVal;
+      lines = svg && view ? [...svg.querySelectorAll("path")].map((path) => sample(path, width / view.width, height / view.height)) : [];
       // 作業名の端から業務画面の端までを結ぶ線
       const win = root.querySelector(".d-window__card")!.getBoundingClientRect();
       links = [...root.querySelectorAll(".d-flow__raws li")].map((li) => {
         const r = li.getBoundingClientRect();
-        if (isWide) {
+        if (win.left > r.right) {
           const [x, y] = [r.right - box.left, r.top + r.height / 2 - box.top];
           const [ex, ey] = [win.left - box.left, win.top + win.height * 0.42 - box.top];
-          return sample(`M${x} ${y} C ${x + (ex - x) * 0.55} ${y}, ${x + (ex - x) * 0.45} ${ey}, ${ex} ${ey}`, 1, 1);
+          return curve(`M${x} ${y} C ${x + (ex - x) * 0.55} ${y}, ${x + (ex - x) * 0.45} ${ey}, ${ex} ${ey}`);
         }
         const [x, y] = [r.left + r.width / 2 - box.left, r.bottom - box.top];
         const [ex, ey] = [win.left + win.width / 2 - box.left, win.top - box.top];
-        return sample(`M${x} ${y} C ${x} ${y + (ey - y) * 0.6}, ${ex} ${y + (ey - y) * 0.4}, ${ex} ${ey}`, 1, 1);
+        return curve(`M${x} ${y} C ${x} ${y + (ey - y) * 0.6}, ${ex} ${y + (ey - y) * 0.4}, ${ex} ${ey}`);
       });
     };
     measure();
@@ -142,7 +147,7 @@ export function FlowLight({ wide, tall, running, current, sendMs }: { wide: read
       cancelAnimationFrame(raf);
       resize.disconnect();
     };
-  }, [running, wide, tall, sendMs]);
+  }, [running, sendMs]);
 
   return <canvas ref={ref} className="d-flow__light" />;
 }

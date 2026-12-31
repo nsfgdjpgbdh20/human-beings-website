@@ -779,7 +779,12 @@
     }
 
     .d-window__card {
-      height: 21.5rem;
+      height: 22.25rem;
+    }
+
+    .d-doc__rows li {
+      gap: 0.5rem;
+      padding-block: 0.4rem;
     }
 
     .d-window__bar,

@@ -5,8 +5,6 @@ import { ContactForm } from './contact-form';
 // 実際の送信は行わず、APIへ渡す内容だけを確かめる
 const mockFetch = vi.fn();
 
-const subjectInput = () => screen.getByLabelText(/件名/) as HTMLInputElement;
-
 const submit = async () => {
   fireEvent.change(screen.getByLabelText(/お名前/), { target: { value: '山田太郎' } });
   fireEvent.change(screen.getByLabelText(/メールアドレス/), { target: { value: 'yamada@example.co.jp' } });
@@ -28,21 +26,23 @@ describe('ContactForm', () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    window.history.replaceState(null, '', '/');
   });
 
-  it('4項目のみをAPIへ送信する', async () => {
+  it('入力は3項目で、件名は自動で付けて送信する', async () => {
     render(<ContactForm />);
-    fireEvent.change(subjectInput(), { target: { value: 'フォーム連携のご相談' } });
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
 
     const body = await submit();
-    expect(body.subject).toBe('フォーム連携のご相談');
+    expect(body.subject).toBe('humanbeings.co.jp からのご相談');
     // プライバシーポリシーに記載した取得項目から増やさない
     expect(Object.keys(body).sort()).toEqual(['email', 'message', 'name', 'subject']);
+    expect(body).toMatchObject({ name: '山田太郎', email: 'yamada@example.co.jp', message: '相談です' });
   });
 
-  it('初期件名が指定されていればそのまま入力欄に反映して送信する', async () => {
-    render(<ContactForm defaultSubject="AI社員くんについての相談" />);
-    expect(subjectInput().value).toBe('AI社員くんについての相談');
+  it('AI社員くん・n8nのページから来たときは、件名で分かるようにする', async () => {
+    window.history.replaceState(null, '', '/?topic=ai-shain#contact');
+    render(<ContactForm />);
     expect((await submit()).subject).toBe('AI社員くんについての相談');
   });
 });

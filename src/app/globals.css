@@ -5,12 +5,12 @@
 
 /* src/components/ui/ の部品が使う色の名前を、サイトの色に対応させる */
 @theme inline {
-  --color-background: var(--d-paper);
+  --color-background: var(--d-base);
   --color-foreground: var(--d-ink);
   --color-ring: var(--d-ink);
-  --color-input: var(--d-ink);
-  --color-border: var(--d-pic-pale);
-  --color-destructive: var(--d-stamp);
+  --color-input: var(--d-field);
+  --color-border: var(--d-line);
+  --color-destructive: var(--d-error);
   --color-primary: var(--d-ink);
   --color-primary-foreground: #fff;
   --color-accent: var(--d-tint);

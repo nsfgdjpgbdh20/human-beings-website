@@ -1,176 +1,177 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { FlowLight } from "./flow-light";
 
-export type Slip = { raw: string; done: string };
+/** raw：整える前の作業、done：整ったあとの書類。中身はすべて架空の表示例 */
+export type Slip = {
+  raw: string;
+  done: string;
+  view: "report" | "text" | "table" | "list";
+  text?: string;
+  rows?: readonly (readonly string[])[];
+};
 
-type Phase = "move" | "wait" | "stamp";
+// send は、作業名から出た光が業務画面へ届くまで。届くと同時に書類が切り替わる
+const PHASES = ["draft", "check", "done", "send"] as const;
+const PHASE_MS = [2100, 1500, 1500, 800];
+const STATUS = { draft: "AIが下書き中", check: "人が確認", done: "完了", send: "完了" };
 
-const MOVE_MS = 1100;
-const WAIT_MS = 2600;
-const STAMP_MS = 750;
-const RAW_COLORS = ["var(--d-raw-1)", "var(--d-raw-2)", "var(--d-raw-3)"];
+const index = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function RawLines() {
+// 左でばらばらに始まり、業務画面の手前で束にそろい、右へまっすぐ抜ける線。順番を入れ替えて交差させる
+const STARTS = [7, 2, 10, 5, 0, 8, 3, 11, 6, 1, 9, 4];
+const WIDE = STARTS.map((from, i) => {
+  const y = 560 + from * 27;
+  const end = 566 + i * 11;
+  return `M-20 ${y} C 150 ${y - 70 + (i % 3) * 60}, 290 ${y + 50 - (i % 4) * 40}, 450 ${670 + (from - 5.5) * 20} S 610 ${end}, 740 ${end} H 1420`;
+});
+// 中くらいの幅用。広い画面と同じ流れを、横に並べた作業名と業務画面の高さに合わせる
+const MID = STARTS.map((from, i) => {
+  const y = 34 + from * 21;
+  const end = 112 + i * 6;
+  return `M-6 ${y} C 40 ${y - 24 + (i % 3) * 20}, 78 ${y + 18 - (i % 4) * 14}, 122 ${146 + (from - 5.5) * 10} S 168 ${end}, 208 ${end} H 406`;
+});
+// 狭い画面用。作業名から真下へ出て、交差しながら平行な束になる。短い距離なので曲がりは1回だけにする
+const TALL = STARTS.map((from, i) => {
+  const x = 26 + from * 31.6;
+  const end = 145 + i * 10;
+  return `M${x} 20 V ${40 + (i % 3) * 10} C ${x} ${170 + (i % 4) * 10}, ${end} ${130 + (i % 3) * 14}, ${end} 270 V 300`;
+});
+
+function Lines({ paths, box, className }: { paths: string[]; box: string; className: string }) {
   return (
-    <svg viewBox="0 0 100 34" fill="none" stroke="var(--d-ink)" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M3 8c8-9 12 9 20 0s12 8 20-1 12 9 21 0 13 6 25-2" />
-      <path d="M3 25c10-7 13 6 24-1s14 7 32-1" />
-    </svg>
-  );
-}
-
-function DoneLines({ index }: { index: number }) {
-  const bars = [
-    [10, 16, 13, 22, 28],
-    [22, 14, 19, 26, 20],
-    [12, 18, 24, 17, 27],
-  ][index % 3];
-  return (
-    <svg viewBox="0 0 100 34" aria-hidden="true">
-      {bars.map((h, i) => (
-        <rect key={i} x={i * 11} y={34 - h} width="8" height={h} fill="var(--d-pic-blue)" />
+    <svg className={`d-flow__lines ${className}`} viewBox={box} preserveAspectRatio="none" fill="none">
+      {paths.map((d) => (
+        <path key={d} d={d} className="d-flow__line" vectorEffect="non-scaling-stroke" />
       ))}
     </svg>
   );
 }
 
-/**
- * 書類がベルトを流れ、機械で整い、人が承認すると先へ進む場面。
- */
-export function Scene({
-  person,
-  sleeve,
-  slips,
-}: {
-  person: ReactNode;
-  sleeve: string;
-  slips: readonly Slip[];
-}) {
-  const [step, setStep] = useState(0);
-  const [phase, setPhase] = useState<Phase>("wait");
-  const [auto, setAuto] = useState(true);
-  const [visible, setVisible] = useState(true);
+function Report() {
+  return (
+    <>
+      <div className="d-doc__stats">
+        {[
+          ["問い合わせ", "48", "件"],
+          ["予約", "31", "件"],
+          ["1件あたり", "2,140", "円"],
+        ].map(([label, value, unit], i) => (
+          <p key={label} className="d-doc__in" style={index(i)}>
+            <span>{label}</span>
+            <b>{value}</b>
+            <small>{unit}</small>
+          </p>
+        ))}
+      </div>
+      <svg className="d-doc__chart" viewBox="0 0 400 130" preserveAspectRatio="none" fill="none">
+        <path d="M0 32h400M0 78h400M0 124h400" stroke="var(--d-line)" />
+        <path className="d-doc__area" d="M0 104 58 88l57 10 57-34 57 12 57-40 57 6 57-28V130H0Z" />
+        <path className="p-draw" pathLength={1} d="M0 104 58 88l57 10 57-34 57 12 57-40 57 6 57-28" stroke="var(--d-accent)" strokeWidth="4" strokeLinejoin="round" />
+      </svg>
+    </>
+  );
+}
+
+function Doc({ slip }: { slip: Slip }): ReactNode {
+  if (slip.view === "report") return <Report />;
+  if (slip.view === "text") {
+    return (
+      <p className="d-doc__text">
+        {slip.text?.split("\n").map((line, i) => (
+          <span key={line} className="d-doc__in" style={index(i)}>
+            {line}
+          </span>
+        ))}
+      </p>
+    );
+  }
+  return (
+    <ul className={`d-doc__rows d-doc__rows--${slip.view}`}>
+      {slip.rows?.map((row, i) => (
+        <li key={row.join()} className="d-doc__in" style={index(i)}>
+          {row.map((cell) => (
+            <span key={cell}>{cell}</span>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** ばらばらの作業が線になって集まり、整った書類になって人の確認へ進む場面。冒頭の面の中に敷く */
+export function Scene({ slips }: { slips: readonly Slip[] }) {
+  const [tick, setTick] = useState(0);
+  const [running, setRunning] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
-  // 動きを減らす設定の人には自動で動かさない
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const stopIfReduced = () => {
-      if (motion.matches) setAuto(false);
-    };
-    stopIfReduced();
-    motion.addEventListener("change", stopIfReduced);
-    return () => motion.removeEventListener("change", stopIfReduced);
-  }, []);
-
-  // 画面の外では止める
+  // 画面の外と「動きを減らす」設定では進めない
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () => setRunning(visible && !motion.matches);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
     io.observe(el);
-    return () => io.disconnect();
+    motion.addEventListener("change", update);
+    return () => {
+      io.disconnect();
+      motion.removeEventListener("change", update);
+    };
   }, []);
 
-  useEffect(() => {
-    if (phase === "wait") return;
-    const ms = phase === "move" ? MOVE_MS : STAMP_MS;
-    const timer = window.setTimeout(() => {
-      if (phase === "move") setPhase("wait");
-      if (phase === "stamp") {
-        setStep((n) => n + 1);
-        setPhase("move");
-      }
-    }, ms);
-    return () => window.clearTimeout(timer);
-  }, [phase]);
+  const phase = PHASES[tick % PHASES.length];
 
-  // 停止や画面外への移動で、進行中の押印と搬送のタイマーを巻き戻さない。
   useEffect(() => {
-    if (phase !== "wait" || !auto || !visible) return;
-    const timer = window.setTimeout(() => setPhase("stamp"), WAIT_MS);
+    if (!running) return;
+    const timer = window.setTimeout(() => setTick((n) => n + 1), PHASE_MS[tick % PHASES.length]);
     return () => window.clearTimeout(timer);
-  }, [phase, auto, visible]);
+  }, [tick, running]);
+
+  const round = Math.floor(tick / PHASES.length);
+  const slip = slips[round % slips.length];
+  const current = (phase === "send" ? round + 1 : round) % slips.length;
 
   return (
-    <div ref={root} className="d-scene" data-phase={phase} style={{ "--n": step } as CSSProperties}>
-      <div className="d-scene__stage" aria-hidden="true">
-        <div className="d-scene__person">{person}</div>
+    <div ref={root} className="d-flow" data-phase={phase} data-running={running} aria-hidden="true">
+      <Lines className="d-flow__wide" box="0 0 1400 860" paths={WIDE} />
+      <Lines className="d-flow__mid" box="0 0 400 300" paths={MID} />
+      <Lines className="d-flow__tall" box="0 0 400 300" paths={TALL} />
+      <FlowLight running={running} current={current} sendMs={PHASE_MS[3]} />
 
-        {/* 搬送中に両端の書類が突然消えないよう、画面外の前後1枚も保持する */}
-        {[3, 2, 1, 0, -1, -2, -3, -4].map((r) => {
-          const id = step - r;
-          const slip = slips[((id % slips.length) + slips.length) % slips.length];
-          const tone = ((id % 3) + 3) % 3;
-          return (
-            <div
-              key={id}
-              className="d-slip"
-              data-r={r}
-              data-sealed={r > 0 || (r === 0 && phase === "stamp")}
-              style={
-                {
-                  "--r": r,
-                  "--c": RAW_COLORS[tone],
-                  "--tilt": `${[-7, 5, -4][tone]}deg`,
-                } as CSSProperties
-              }
-            >
-              <div className="d-slip__face d-slip__face--raw">
-                <span>{slip.raw}</span>
-                <RawLines />
-              </div>
-              <div className="d-slip__face d-slip__face--done">
-                <span>{slip.done}</span>
-                <DoneLines index={tone} />
-                <span className="d-seal">承認</span>
-              </div>
-            </div>
-          );
-        })}
+      <ul className="d-flow__raws">
+        {slips.map((s, i) => (
+          <li key={s.raw} data-on={i === current} style={index(i)}>
+            {s.raw}
+          </li>
+        ))}
+      </ul>
 
-        <div className="d-machine">
-          <svg viewBox="0 0 320 300">
-            <g className="d-machine__paper">
-              <rect x="93" y="5" width="134" height="100" rx="8" fill="var(--d-raw-3)" />
-              <path d="M112 30q10-12 20 0t20 0t20 0t20 0h14M112 51q10-12 20 0t20 0t20 0" fill="none" stroke="var(--d-ink)" strokeWidth="5" strokeLinecap="round" />
-            </g>
-            <path d="M64 70h192l-16 38H80z" fill="var(--d-ink)" />
-            <rect x="4" y="96" width="312" height="204" rx="26" fill="#fff" />
-            <rect x="4" y="238" width="312" height="62" fill="var(--d-sub)" />
-            <rect x="25" y="124" width="270" height="86" rx="14" fill="var(--d-ink)" />
-            <text x="160" y="183" textAnchor="middle" fontSize="47" fontWeight="900" fill="#fff" style={{ fontFamily: "inherit" }}>
-              AIで整理
-            </text>
-            <path d="M86 269h148m-18-16 18 16-18 16" fill="none" stroke="var(--d-ink)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+      <div className="d-window">
+        <div className="d-window__card">
+          <div className="d-window__bar">
+            <span className="d-window__status" key={STATUS[phase]}>
+              {STATUS[phase]}
+            </span>
+            <span>表示例</span>
+          </div>
+          <div className="d-window__body" key={slip.done}>
+            <p className="d-window__title">{slip.done}</p>
+            <Doc slip={slip} />
+          </div>
+          <ol className="d-window__steps">
+            {["下書き", "確認", "完了"].map((label, i) => (
+              <li key={label} data-on={i <= tick % PHASES.length}>
+                {label}
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <div className="d-arm">
-          <svg viewBox="0 0 200 80">
-            <rect x="2" y="25" width="16" height="30" rx="4" fill="#8e1f12" />
-            <rect x="14" y="28" width="46" height="24" rx="5" fill="var(--d-stamp)" />
-            <rect x="82" y="8" width="130" height="64" rx="26" fill={sleeve} />
-            <rect x="80" y="8" width="26" height="64" rx="9" fill="#fff" />
-            <rect x="36" y="12" width="50" height="56" rx="22" fill="#fbc795" />
-            <path d="M40 30h22M38 41h24M40 52h22" stroke="#e09a66" strokeWidth="4" strokeLinecap="round" />
-          </svg>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        className="d-scene__toggle"
-        aria-label={auto ? "動きを止める" : "再生する"}
-        onClick={() => setAuto((v) => !v)}
-      >
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d={auto ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 2l13 8-13 8z"} />
-        </svg>
-      </button>
-      <div className="d-belt" aria-hidden="true">
-        <div className="d-belt__tread" />
       </div>
     </div>
   );

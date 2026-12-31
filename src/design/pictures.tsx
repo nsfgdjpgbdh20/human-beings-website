@@ -315,6 +315,49 @@ const PICTURES = {
       </Card>
     </>
   ),
+  // 動画制作：再生画面と、映像・音声・字幕を並べた編集画面
+  video: (
+    <g transform="translate(-14 0)">
+      <Card x={62} y={30} w={300} h={184} r={16}>
+        <rect x="74" y="42" width="276" height="140" rx="9" fill={BASE} />
+        <T x={94} y={74} size={17} bold>
+          AIに仕事を教える
+        </T>
+        {["店の名前", "書き方", "署名"].map((label, i) => (
+          <g key={label}>
+            <Check x={104} y={98 + i * 24} r={7} />
+            <T x={120} y={103 + i * 24} size={13}>
+              {label}
+            </T>
+          </g>
+        ))}
+        <circle cx="280" cy="112" r="28" fill={INK} />
+        <path d="m271 98 24 14-24 14Z" fill="#fff" />
+        <rect x="74" y="195" width="276" height="6" rx="3" fill={LINE} />
+        <rect className="p-left p-widen" x="74" y="195" width="120" height="6" rx="3" fill={MAIN} />
+      </Card>
+      <Card x={118} y={188} w={328} h={112} i={4}>
+        {(
+          [
+            ["映像", MAIN, [[0, 92], [98, 64], [168, 76]]],
+            ["音声", LIGHT, [[0, 58], [64, 98], [168, 60]]],
+            ["字幕", INK, [[0, 44], [50, 50], [106, 56], [168, 40]]],
+          ] as const
+        ).map(([label, color, clips], row) => (
+          <g key={label}>
+            <T x={136} y={219 + row * 30} size={12} bold color={MUTED}>
+              {label}
+            </T>
+            {clips.map(([x, w], i) => (
+              <rect key={x} className="p-left p-widen" style={at(row + i)} x={176 + x} y={206 + row * 30} width={w} height="18" rx="5" fill={color} />
+            ))}
+          </g>
+        ))}
+        <path d="M296 198v92" stroke={INK} strokeWidth="2" />
+        <circle cx="296" cy="198" r="4" fill={INK} />
+      </Card>
+    </g>
+  ),
 } satisfies Record<string, ReactNode>;
 
 // 一覧用の正方形の小さな絵（120×120）

@@ -1088,6 +1088,11 @@
       gap: 1.25rem;
     }
 
+    /* 件数が奇数のときは、最後の1件を横いっぱいにして空きを作らない */
+    .d-minis > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .d-mini {
       grid-template-columns: 8.5rem 1fr;
       gap: 1.6rem;

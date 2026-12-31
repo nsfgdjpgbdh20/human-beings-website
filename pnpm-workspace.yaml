@@ -1,0 +1,12 @@
+# インストール時のスクリプトは動かさない（個人サイトと同じ方針）
+allowBuilds:
+  "@tailwindcss/oxide": false
+  esbuild: false
+  sharp: false
+  unrs-resolver: false
+# 公開先が古い版の pnpm を使う場合の同じ指定
+ignoredBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - esbuild
+  - sharp
+  - unrs-resolver

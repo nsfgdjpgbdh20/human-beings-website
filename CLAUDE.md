@@ -14,15 +14,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # 開発
-npm run dev          # 開発サーバー起動（Turbopack使用、http://localhost:3000）
-npm run build        # 本番ビルド
-npm start            # 本番サーバー起動
-npm run lint         # ESLintチェック
+pnpm dev          # 開発サーバー起動（Turbopack使用、http://localhost:3000）
+pnpm build        # 本番ビルド
+pnpm start            # 本番サーバー起動
+pnpm lint         # ESLintチェック
 
 # テスト（Vitest）
-npm run test         # テスト実行
-npm run test:ui      # UIモードでテスト実行
-npm run test:coverage # カバレッジレポート付きテスト
+pnpm test         # テスト実行
+pnpm test:ui      # UIモードでテスト実行
+pnpm test:coverage # カバレッジレポート付きテスト
 ```
 
 ## アーキテクチャ
@@ -79,7 +79,7 @@ CONTACT_TO_EMAIL=      # 受信先メールアドレス
 ClaudeのChrome拡張（claude-in-chrome MCP）を使ってUIテストを行う。
 
 ### テスト手順
-1. `npm run dev`で開発サーバーを起動
+1. `pnpm dev`で開発サーバーを起動
 2. Chrome拡張でブラウザを開き、`http://localhost:3000`にアクセス
 3. 以下の観点でUIを検証：
    - レイアウトが崩れていないか
@@ -101,5 +101,5 @@ ClaudeのChrome拡張（claude-in-chrome MCP）を使ってUIテストを行う�
 ビルド、大規模リファクタリング、複数ファイルの変更など長時間実行されるタスクの場合、**タスク完了後にバックグラウンドエージェントで結果を検証すること**。
 
 例：
-- コード変更後 → バックグラウンドエージェントで `npm run lint && npm run build` を実行して検証
+- コード変更後 → バックグラウンドエージェントで `pnpm lint && pnpm build` を実行して検証
 - UI変更後 → バックグラウンドエージェントでChrome拡張を使ってUIテストを実行

@@ -65,7 +65,7 @@
 
 ### 必要な環境
 - Node.js 18.17以上
-- npm または yarn
+- pnpm（版は `package.json` の `packageManager` で指定）
 
 ### インストール
 
@@ -75,10 +75,10 @@ git clone https://github.com/[your-username]/human-beings-website.git
 cd human-beings-website
 
 # 依存関係をインストール
-npm install
+pnpm install
 
 # 開発サーバーを起動
-npm run dev
+pnpm dev
 ```
 
 ブラウザで [http://localhost:3000](http://localhost:3000) を開いて確認してください。
@@ -87,16 +87,16 @@ npm run dev
 
 ```bash
 # 開発サーバー起動
-npm run dev
+pnpm dev
 
 # プロダクションビルド
-npm run build
+pnpm build
 
 # プロダクションサーバー起動  
-npm start
+pnpm start
 
 # リンターチェック
-npm run lint
+pnpm lint
 ```
 
 ## 📧 メール送信の設定（Resend 無料プラン）
@@ -107,7 +107,7 @@ npm run lint
    - `RESEND_API_KEY`: 発行したAPIキー
    - `RESEND_FROM_EMAIL`: 送信元メールアドレス（例: `onboarding@resend.dev`）
    - `CONTACT_TO_EMAIL`: 通知を受け取りたいメールアドレス
-4. Resend SDKの動的レンダリングで使用する `@react-email/render` をインストールします（`npm install @react-email/render`）。
+4. Resend SDKの動的レンダリングで使用する `@react-email/render` をインストールします（`pnpm add @react-email/render`）。
 5. 開発サーバーを再起動すると `/api/contact` から実際にメールが送信されます。
 
 > **メモ**: APIキーを設定していない場合でも、フォーム送信は安全にログ出力へフォールバックするため、開発中に誤送信する心配はありません。

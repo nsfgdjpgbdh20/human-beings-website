@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 個人情報の取扱いに関するご質問・ご請求は、
                 <Link href={CONTACT_HREF} className="d-link">
-                  ご相談窓口
+                  お問い合わせページ
                 </Link>
                 のフォームからご連絡ください。
               </p>

@@ -134,13 +134,19 @@ export function MiniList({ items }: { items: readonly MiniItem[] }) {
 export type RowItem = { mark: string; unit?: string; title: string; text: string };
 
 /** 数字か手順を横に並べる区画。単位があれば実績の数字、なければ線でつないだ手順として見せる */
-export function Figures({ id, title, en, lead, items }: { id: string; title: string; en?: string; lead?: string; items: readonly RowItem[] }) {
+export function Figures({ id, title, en, lead, items }: { id: string; title: string; en?: string; lead?: string | readonly string[]; items: readonly RowItem[] }) {
   const steps = !items.some((item) => item.unit);
   return (
     <section id={id} className="d-section" aria-labelledby={`${id}-title`}>
       <div className="d-wrap">
         <SectionHead id={`${id}-title`} title={title} en={en}>
-          {lead ? <p className="d-lead">{lead}</p> : null}
+          {lead
+            ? [lead].flat().map((text) => (
+                <p key={text} className="d-lead">
+                  {text}
+                </p>
+              ))
+            : null}
         </SectionHead>
         <InView className={steps ? "d-figures d-figures--steps" : "d-figures"}>
           <ol>
@@ -222,7 +228,7 @@ export function Closing({ title, body, children, as: Tag = "h2" }: { title: stri
   );
 }
 
-export type Social = { label: string; href: string; icon: "x" | "note" | "linkedin" | "n8n" };
+export type Social = { label: string; href: string; icon: "x" | "note" | "linkedin" | "n8n" | "person" };
 
 const SOCIAL_ICONS: Record<Social["icon"], ReactNode> = {
   x: (
@@ -244,6 +250,12 @@ const SOCIAL_ICONS: Record<Social["icon"], ReactNode> = {
       <circle cx="19" cy="6" r="2.5" />
       <circle cx="19" cy="18" r="2.5" />
       <path d="M7.5 12h4l5-6M11.5 12l5 6" />
+    </g>
+  ),
+  person: (
+    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6" />
     </g>
   ),
 };

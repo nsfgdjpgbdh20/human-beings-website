@@ -56,13 +56,13 @@ const SERVICES: GalleryItem[] = [
   {
     title: "業務自動化・システム連携",
     body: [
-      "n8n・GAS・各種APIを使い、問い合わせの下書き作成や、フォームと台帳・チャット間の連携など、日々の手作業を自動化します。",
+      "n8n・Dify・GAS・各種APIなどを使い、問い合わせの下書き作成や、フォームとシートの連携、データの集計と分析など、日々の手作業を自動化します。",
     ],
     meta: "対象業務・連携先に応じて個別にお見積もり",
     picture: "flow",
     tone: "ground",
     href: "/n8n",
-    linkLabel: "n8n構築支援を見る",
+    linkLabel: "自動化の詳細を見る",
   },
   {
     title: "Webアプリ・業務システム開発",
@@ -93,7 +93,7 @@ export default function Home() {
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:
-      "日々の集計や分析の自動化から、制作会社・広告代理店のクライアント案件の開発まで。AI導入、業務自動化、Webアプリ開発を支援します。",
+      "日々の集計や分析の自動化から、広告運用、業務システム開発まで。AI導入、業務自動化、Webアプリ開発を支援します。",
   };
 
   return (
@@ -103,16 +103,11 @@ export default function Home() {
       <main id="main">
         <Hero
           lines={["AIとシステム開発で、", "企業の業務を自動化する。"]}
-          lead="日々の集計や分析の自動化から、制作会社・広告代理店様のクライアント案件の開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。"
+          lead="日々の集計や分析の自動化から、広告運用、業務システム開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。"
           actions={
-            <>
-              <Link href={CONTACT_HREF} className="d-btn">
-                お問い合わせ
-              </Link>
-              <Link href="/ai-shain" className="d-btn d-btn--sub">
-                AI社員くんを見る
-              </Link>
-            </>
+            <Link href={CONTACT_HREF} className="d-btn">
+              お問い合わせ
+            </Link>
           }
           scene={<Scene slips={SLIPS} />}
         />
@@ -134,7 +129,7 @@ export default function Home() {
                 </p>
                 <p style={{ marginTop: "1rem" }}>
                   <Link href={CONTACT_HREF} className="d-link">
-                    ご相談窓口へ
+                    お問い合わせへ
                   </Link>
                 </p>
               </div>
@@ -142,17 +137,21 @@ export default function Home() {
           </div>
         </section>
 
-        <Figures id="process" title="進め方" en="Process" lead="範囲と受入条件を合意してから構築に進みます。" items={PROCESS} />
+        <Figures
+          id="process"
+          title="進め方"
+          en="Process"
+          lead={[
+            "範囲と受入条件を合意してから構築に進みます。",
+            "品質を保つため、同時にお引き受けする構築案件の数を限っています。既製ツールの方が合う場合は、その旨を正直にお伝えします。",
+          ]}
+          items={PROCESS}
+        />
 
         <Facts
           id="company"
           title="会社概要"
           en="Company"
-          side={
-            <p>
-              品質を保つため、同時にお引き受けする構築案件の数を限っています。既製ツールの方が合う場合は、その旨を正直にお伝えします。
-            </p>
-          }
           rows={[
             ["会社名", COMPANY.name],
             ["代表者", COMPANY.representative],
@@ -162,19 +161,12 @@ export default function Home() {
               "ご相談からご契約まで、当社が直接お引き受けします。秘密保持契約（NDA）にも対応しています。",
             ],
             [
-              "AI社員くんについて",
-              "当社代表の中山と協業パートナーが共同で運営しています。構築と運用は中山が担当します。",
-            ],
-            ["対応範囲外", "常駐、24時間対応、成果や削減率の保証、無制限の修正"],
-            [
               "代表の公開制作物",
-              <div key="n8n">
+              <div key="works">
+                <p>代表の中山が手がけた制作例を、個人サイトで公開しています。</p>
                 <p>
-                  ワークフロー自動化ツールn8nの公式テンプレート集に、代表の中山が作成したワークフローを公開しています。
-                </p>
-                <p>
-                  <SmartLink href={EXTERNAL_LINKS.n8nCreator} className="d-link">
-                    n8n.io で見る
+                  <SmartLink href={`${EXTERNAL_LINKS.representative}#works`} className="d-link">
+                    中山 舜の個人サイトで見る
                   </SmartLink>
                 </p>
               </div>,
@@ -183,7 +175,7 @@ export default function Home() {
         />
 
         <CtaBand
-          title="自社の自動化も、クライアント案件の開発も。"
+          title="手作業を減らしたい業務を、お聞かせください。"
           body="対象業務や連携したいツールを伺い、対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもお気軽にお問い合わせください。"
         />
       </main>

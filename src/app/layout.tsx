@@ -19,7 +19,7 @@ const enFont = Host_Grotesk({ subsets: ["latin"], display: "swap", variable: "--
 
 const TITLE = "株式会社Human Beings | AI導入・業務自動化・システム開発";
 const DESCRIPTION =
-  "企業の業務自動化と、制作会社・広告代理店の顧客案件の開発を支援します。企業専用AIエージェント「AI社員くん」、n8n等による業務自動化、Webアプリ開発を設計から運用まで一貫対応。";
+  "日々の集計や分析の自動化から、広告運用、業務システム開発まで支援します。企業専用AIエージェント「AI社員くん」、n8n等による業務自動化、Webアプリ開発を設計から運用まで一貫対応。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

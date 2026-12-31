@@ -6,14 +6,14 @@ import { SectionHead } from "@/design/blocks";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ご相談窓口",
+  title: "お問い合わせ",
   description:
-    "企業の業務自動化・AI社員くんの導入、および制作会社・広告代理店様との協業開発についてのご相談窓口です。通常1〜2営業日以内にご返信します。",
+    "業務自動化やAI社員くんの導入、業務システム開発、広告運用についてのお問い合わせページです。通常1〜2営業日以内にご返信します。",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "ご相談窓口 | 株式会社Human Beings",
+    title: "お問い合わせ | 株式会社Human Beings",
     description:
-      "業務自動化、AI社員くんの導入、制作会社・広告代理店様との協業開発についてのご相談窓口です。",
+      "業務自動化やAI社員くんの導入、業務システム開発、広告運用についてのお問い合わせページです。",
     url: `${SITE_URL}/contact`,
   },
 };
@@ -45,7 +45,7 @@ export default async function ContactPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "ご相談窓口", item: `${SITE_URL}/contact` },
+      { "@type": "ListItem", position: 2, name: "お問い合わせ", item: `${SITE_URL}/contact` },
     ],
   };
 
@@ -59,9 +59,9 @@ export default async function ContactPage({
       <main id="main">
         <section className="d-pagehead d-mesh">
           <div className="d-wrap">
-            <SectionHead id="contact-title" title="ご相談窓口" as="h1">
+            <SectionHead id="contact-title" title="お問い合わせ" as="h1">
               <p className="d-lead">
-                自社の業務自動化やAI社員くんの導入から、制作会社・広告代理店様のクライアント案件の開発・協業まで、こちらから受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
+                業務自動化やAI社員くんの導入、業務システム開発、広告運用のご相談を受け付けています。要件が固まる前の段階でもお気軽にご連絡ください。
               </p>
             </SectionHead>
           </div>

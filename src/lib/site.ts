@@ -7,13 +7,13 @@ export const COMPANY = {
   name: "株式会社Human Beings",
   nameEn: "Human Beings Inc.",
   representative: "中山 舜",
-  business: "AI導入支援（AI社員くん）、業務自動化、Webアプリ開発、制作会社・広告代理店向けの開発支援",
+  business: "AI導入支援（AI社員くん）、業務自動化、Webアプリ開発、業務システム開発、広告運用代行",
 } as const;
 
 export const NAV_ITEMS = [
   { label: "事業内容", href: "/#services" },
   { label: "AI社員くん", href: "/ai-shain" },
-  { label: "会社情報", href: "/#company" },
+  { label: "会社概要", href: "/#company" },
 ] as const;
 
 export const CONTACT_HREF = "/contact";
@@ -21,5 +21,6 @@ export const CONTACT_HREF = "/contact";
 export const EXTERNAL_LINKS = {
   n8nCreator: "https://n8n.io/creators/nakayama/",
   note: "https://note.com/humanbeings_inc",
+  representative: "https://shunnakayama.jp/",
   x: "https://x.com/humanbeings_inc",
 } as const;

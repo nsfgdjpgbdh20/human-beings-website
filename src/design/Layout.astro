@@ -1,0 +1,52 @@
+---
+import "../app/globals.css";
+import { site } from "../content/site";
+import { SiteHeader, SiteFooter } from "./site";
+
+interface Props {
+  metadata: {
+    alternates?: { canonical: string };
+    title?: string | { absolute: string };
+    description?: string;
+    robots?: { index: boolean };
+  };
+}
+const { metadata } = Astro.props;
+const title = typeof metadata.title === "string"
+  ? `${metadata.title} | ${site.name}`
+  : metadata.title?.absolute ?? site.title;
+const description = metadata.description ?? site.description;
+const canonical = new URL(metadata.alternates?.canonical ?? Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, ""), site.url);
+const image = new URL(site.shareImage, site.url);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    {site.appleIcon && <link rel="apple-touch-icon" href={site.appleIcon} />}
+    {site.verification && <meta name="google-site-verification" content={site.verification} />}
+    {metadata.robots?.index === false && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+  </head>
+  <body>
+    <a href="#main" class="d-skip">本文へ移動</a>
+    <SiteHeader site={{ name: site.name, logo: "logo" in site ? site.logo : undefined, nav: site.nav, contactLink: site.contactLink }} client:load />
+    <slot />
+    <SiteFooter site={site} />
+  </body>
+</html>

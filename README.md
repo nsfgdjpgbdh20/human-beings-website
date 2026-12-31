@@ -53,7 +53,7 @@
 
 ## 🛠 技術スタック
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Astro 7 + React
 - **Styling**: Tailwind CSS v4
 - **UI Components**: shadcn/ui
 - **Animation**: Framer Motion
@@ -64,7 +64,7 @@
 ## 🚀 開発環境のセットアップ
 
 ### 必要な環境
-- Node.js 18.17以上
+- Node.js 24（.node-version を参照）
 - pnpm（版は `package.json` の `packageManager` で指定）
 
 ### インストール
@@ -81,7 +81,7 @@ pnpm install
 pnpm dev
 ```
 
-ブラウザで [http://localhost:3000](http://localhost:3000) を開いて確認してください。
+ブラウザで [http://localhost:4321](http://localhost:4321) を開いて確認してください。
 
 ### 利用可能なコマンド
 
@@ -92,7 +92,7 @@ pnpm dev
 # プロダクションビルド
 pnpm build
 
-# プロダクションサーバー起動  
+# ローカル確認
 pnpm start
 
 # リンターチェック

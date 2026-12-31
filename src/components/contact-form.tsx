@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { site } from "@/content/site";
 import { ContactFields } from "@/design/contact";
 
@@ -59,9 +58,9 @@ export function ContactForm() {
             {site.contact.replyTime}にメールでご返信します。
             <br />
             お預かりした情報の取り扱いは
-            <Link href="/privacy-policy" className="d-link">
+            <a href="/privacy-policy" className="d-link">
               プライバシーポリシー
-            </Link>
+            </a>
             をご確認ください。
           </>
         }

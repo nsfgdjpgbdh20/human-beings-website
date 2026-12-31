@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 export type NavLink = { label: string; href: string };
 
 export function Header({ brand, homeLabel, nav, contact }: { brand: ReactNode; homeLabel: string; nav: readonly NavLink[]; contact: NavLink }) {
-  const pathname = usePathname();
+  const [pathname, setPathname] = useState("");
   const [open, setOpen] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setPathname(window.location.pathname), []);
 
   useEffect(() => {
     if (!open) return;
@@ -24,22 +22,22 @@ export function Header({ brand, homeLabel, nav, contact }: { brand: ReactNode; h
   const links = (onClick?: () => void) => (
     <>
       {nav.map((item) => (
-        <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={onClick}>
+        <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={onClick}>
           {item.label}
-        </Link>
+        </a>
       ))}
-      <Link href={contact.href} className="d-btn" onClick={onClick}>
+      <a href={contact.href} className="d-btn" onClick={onClick}>
         {contact.label}
-      </Link>
+      </a>
     </>
   );
 
   return (
     <header className="d-header">
       <div className="d-wrap d-header__bar">
-        <Link href="/" className="d-brand" aria-label={homeLabel}>
+        <a href="/" className="d-brand" aria-label={homeLabel}>
           {brand}
-        </Link>
+        </a>
         <nav className="d-nav" aria-label="メインメニュー">
           {links()}
         </nav>

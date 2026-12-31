@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { site } from "@/content/site";
 import { HomePage } from "@/design/site";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/" } };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -35,9 +33,9 @@ function Partners() {
           クライアント案件のLP・フォーム連携、レポート集計の自動化、予約・業務Webアプリの実装などを案件単位のスポットでお引き受けします。顧客窓口の分担や保守の有無は着手前にすり合わせます（常駐・24時間対応は対象外です）。
         </p>
         <p style={{ marginTop: "1rem" }}>
-          <Link href={site.contactLink.href} className="d-link">
+          <a href={site.contactLink.href} className="d-link">
             お問い合わせへ
-          </Link>
+          </a>
         </p>
       </div>
     </div>

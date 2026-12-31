@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # 開発
-pnpm dev          # 開発サーバー起動（Turbopack使用、http://localhost:3000）
+pnpm dev          # 開発サーバー起動（Astro、http://localhost:4321）
 pnpm build        # 本番ビルド
 pnpm start            # 本番サーバー起動
 pnpm lint         # ESLintチェック
@@ -28,7 +28,7 @@ pnpm test:coverage # カバレッジレポート付きテスト
 ## アーキテクチャ
 
 ### 技術スタック
-- **フレームワーク**: Next.js 15（App Router）+ TypeScript
+- **フレームワーク**: Astro 7 + React+ TypeScript
 - **スタイリング**: Tailwind CSS v4
 - **見た目と動き**: 個人サイトと共通の部品（`src/design/`）。サイト固有の色・書体・丸みは `src/theme.css`
 - **メール送信**: Resend API（未設定時はコンソール出力にフォールバック）
@@ -37,7 +37,8 @@ pnpm test:coverage # カバレッジレポート付きテスト
 ### プロジェクト構成
 ```
 src/
-├── app/                    # Next.js App Routerページ
+├── pages/                  # AstroのページとAPIの入口
+├── app/                    # Reactの本文とAPI処理
 │   ├── api/
 │   │   ├── contact/       # お問い合わせAPI（POST /api/contact）
 │   │   └── note-feed/     # note.com用RSSフィードプロキシ
@@ -80,7 +81,7 @@ ClaudeのChrome拡張（claude-in-chrome MCP）を使ってUIテストを行う�
 
 ### テスト手順
 1. `pnpm dev`で開発サーバーを起動
-2. Chrome拡張でブラウザを開き、`http://localhost:3000`にアクセス
+2. Chrome拡張でブラウザを開き、`http://localhost:4321`にアクセス
 3. 以下の観点でUIを検証：
    - レイアウトが崩れていないか
    - アニメーションが正常に動作するか

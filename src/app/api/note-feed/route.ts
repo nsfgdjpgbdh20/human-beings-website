@@ -1,4 +1,3 @@
-import { NextRequest, NextResponse } from 'next/server';
 import Parser from 'rss-parser';
 
 export type NoteArticle = {
@@ -21,13 +20,13 @@ const parser = new Parser({
   }
 });
 
-export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
+export async function GET(request: Request) {
+  const searchParams = new URL(request.url).searchParams;
   const feedUrl = searchParams.get('url');
   const limit = parseInt(searchParams.get('limit') || '3', 10);
 
   if (!feedUrl) {
-    return NextResponse.json(
+    return Response.json(
       { error: 'Feed URL is required' },
       { status: 400 }
     );
@@ -37,13 +36,13 @@ export async function GET(request: NextRequest) {
   try {
     const url = new URL(feedUrl);
     if (!url.hostname.endsWith('note.com')) {
-      return NextResponse.json(
+      return Response.json(
         { error: 'Only note.com feeds are allowed' },
         { status: 400 }
       );
     }
   } catch {
-    return NextResponse.json(
+    return Response.json(
       { error: 'Invalid URL' },
       { status: 400 }
     );
@@ -69,12 +68,12 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({
+    return Response.json({
       articles: articles.slice(0, limit)
     });
   } catch (error) {
     console.error('Failed to fetch Note RSS feed:', error);
-    return NextResponse.json(
+    return Response.json(
       { error: 'Failed to fetch RSS feed', articles: [] },
       { status: 500 }
     );

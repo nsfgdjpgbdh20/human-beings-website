@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { NoteFeed } from "@/components/note-feed";
@@ -8,7 +6,7 @@ import { Picture } from "@/design/pictures";
 import { contactHref, n8nCreatorUrl, noteUrl, site } from "@/content/site";
 import { SiteFrame } from "@/design/site";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: { absolute: "n8nコンサル・導入/構築支援 | 株式会社Human Beings" },
   alternates: { canonical: "/n8n" },
   description: "n8nで業務自動化を最短で。要件定義〜設計・構築・運用まで支援。セルフホスト/Docker/各種SaaS連携にも対応。法人向け。",
@@ -145,9 +143,9 @@ export default function N8nPage() {
               ワークフロー自動化ツール「n8n」を使い、部門をまたぐ業務フローを自動化します。n8n公式認定クリエイターが、要件定義から実装、内製化支援まで伴走します。
             </p>
             <div className="d-actions">
-              <Link href={CONTACT_N8N} className="d-btn">
+              <a href={CONTACT_N8N} className="d-btn">
                 n8nについて相談する
-              </Link>
+              </a>
               <a href="#works" className="d-btn d-btn--sub">
                 公開テンプレートを見る
               </a>
@@ -219,9 +217,9 @@ export default function N8nPage() {
                   ))}
                 </ul>
                 <p>
-                  <Link href={CONTACT_N8N} className="d-link">
+                  <a href={CONTACT_N8N} className="d-link">
                     {plan.label}
-                  </Link>
+                  </a>
                 </p>
               </div>
             ))}

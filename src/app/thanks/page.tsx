@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { Closing } from "@/design/blocks";
 import { site } from "@/content/site";
 import { SiteFrame } from "@/design/site";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "送信完了",
   description: "ご相談ありがとうございます。",
   robots: {
@@ -22,12 +20,12 @@ export default function ThanksPage() {
         as="h1"
       >
         <div className="d-actions">
-          <Link href="/" className="d-btn">
+          <a href="/" className="d-btn">
             トップページへ戻る
-          </Link>
-          <Link href="/ai-shain" className="d-btn d-btn--sub">
+          </a>
+          <a href="/ai-shain" className="d-btn d-btn--sub">
             AI社員くんについて見る
-          </Link>
+          </a>
         </div>
       </Closing>
     </SiteFrame>

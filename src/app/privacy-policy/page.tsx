@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import { policy } from "@/content/policy";
 import { site } from "@/content/site";
 import { PolicyPage } from "@/design/policy";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "プライバシーポリシー",
   alternates: { canonical: "/privacy-policy" },
 };

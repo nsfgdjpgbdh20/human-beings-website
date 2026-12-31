@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { NextRequest } from 'next/server';
 
 // Resendへの実送信は行わず、送信内容と分岐だけを確かめる
 const { mockSend } = vi.hoisted(() => ({ mockSend: vi.fn() }));
@@ -22,7 +21,7 @@ const VALID = {
 };
 
 const post = (body: unknown) =>
-  new NextRequest('http://localhost/api/contact', {
+  new Request('http://localhost/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

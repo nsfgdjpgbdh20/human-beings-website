@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import { InView } from "./in-view";
 import { Mini, Picture, type MiniName, type PictureName } from "./pictures";
 
@@ -11,9 +10,9 @@ const index = (i: number) => ({ "--i": i }) as CSSProperties;
 export function SmartLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   if (!href.startsWith("http")) {
     return (
-      <Link href={href} className={className}>
+      <a href={href} className={className}>
         {children}
-      </Link>
+      </a>
     );
   }
   return (

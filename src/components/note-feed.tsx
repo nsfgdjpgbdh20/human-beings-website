@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { SmartLink } from "@/design/blocks";
 import { noteUrl } from "@/content/site";
 
@@ -66,7 +65,7 @@ export function NoteFeed({ feedUrl }: NoteFeedProps) {
           <SmartLink href={article.link} className="d-article">
             {article.thumbnail ? (
               <span className="d-pic d-article__image">
-                <Image src={article.thumbnail} alt="" fill sizes="(max-width: 960px) 100vw, 33vw" />
+                <img src={article.thumbnail} alt="" loading="lazy" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} />
               </span>
             ) : null}
             <span className="d-mini__title">{article.title}</span>

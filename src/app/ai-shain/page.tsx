@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { ChatSample } from "@/components/chat-sample";
 import { FaqList } from "@/components/faq-list";
 import { CtaBand } from "@/components/cta-band";
@@ -10,7 +8,7 @@ import { SiteFrame } from "@/design/site";
 const DESCRIPTION =
   "AI社員くんは、会社ごとに設計・構築し、いつものチャットに配属するAIエージェントです。集計・調査・レポートの下書きなどを任せ、判断と確認は人が行います。株式会社Human Beingsが設計から運用まで支援します。";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "AI社員くん｜会社専用のAIエージェント",
   description: DESCRIPTION,
   alternates: { canonical: "/ai-shain" },
@@ -154,9 +152,9 @@ export default function AiShainPage() {
               AI社員くんは、会社ごとに設計・構築するAIエージェントです。名前と担当業務、確認する人を決めてチャットに配属し、集計・調査・レポートの下書きなどの定型業務を任せます。判断と確認は、人が行います。
             </p>
             <div className="d-actions">
-              <Link href={CONTACT_AI} className="d-btn">
+              <a href={CONTACT_AI} className="d-btn">
                 AI社員くんについて相談する
-              </Link>
+              </a>
               <a href="#pricing" className="d-btn d-btn--sub">
                 料金の考え方を見る
               </a>

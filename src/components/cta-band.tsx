@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Closing } from "@/design/blocks";
 import { site } from "@/content/site";
 
@@ -15,9 +14,9 @@ export function CtaBand({
 }) {
   return (
     <Closing title={title} body={body}>
-      <Link href={href} className="d-btn">
+      <a href={href} className="d-btn">
         {label}
-      </Link>
+      </a>
       <p className="d-small">{site.contact.replyTime}にメールでご返信します。</p>
     </Closing>
   );

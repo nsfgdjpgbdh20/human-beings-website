@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { NextRequest } from 'next/server';
 
 // RSS取得部分だけを差し替え、APIルートの変換・検証ロジックを確かめる。
 // 旧 src/lib/note.ts（e5a43f5で削除）のテストを、現在使っている実装へ移したもの
@@ -20,7 +19,7 @@ const FEED_URL = 'https://note.com/example/rss';
 const request = (params: Record<string, string>) => {
   const url = new URL('http://localhost/api/note-feed');
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-  return new NextRequest(url);
+  return new Request(url);
 };
 
 describe('GET /api/note-feed', () => {

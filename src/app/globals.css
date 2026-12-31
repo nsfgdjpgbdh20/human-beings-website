@@ -20,3 +20,9 @@
   --color-card: #fff;
   --color-card-foreground: var(--d-ink);
 }
+
+@font-face { font-family: Site; src: url("../fonts/site-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Site; src: url("../fonts/site-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Host; src: url("../fonts/host-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+:root { --font-site: Site; --font-en: Host; }
+astro-island, astro-slot { display: contents; }

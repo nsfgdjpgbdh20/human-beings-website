@@ -1,4 +1,3 @@
-import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? 'onboarding@resend.dev';
 
@@ -24,7 +23,7 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
   try {
     const body = await request.json();
     const nameInput = toSafeString(body?.name);
@@ -39,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     // Validate required fields
     if (!trimmedName || !trimmedEmail || !trimmedSubject || !normalizedMessage) {
-      return NextResponse.json(
+      return Response.json(
         { error: 'All fields are required' },
         { status: 400 }
       );
@@ -49,7 +48,7 @@ export async function POST(request: NextRequest) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const sanitizedEmail = sanitizeForHeader(trimmedEmail);
     if (!emailRegex.test(sanitizedEmail)) {
-      return NextResponse.json(
+      return Response.json(
         { error: 'Invalid email format' },
         { status: 400 }
       );
@@ -93,7 +92,7 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         console.error('Resend email error:', error);
-        return NextResponse.json(
+        return Response.json(
           { error: 'Failed to send email. Please try again later.' },
           { status: 500 }
         );
@@ -105,13 +104,13 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    return NextResponse.json(
+    return Response.json(
       { message: 'Contact form submitted successfully' },
       { status: 200 }
     );
   } catch (error) {
     console.error('Contact form error:', error);
-    return NextResponse.json(
+    return Response.json(
       { error: 'Internal server error' },
       { status: 500 }
     );

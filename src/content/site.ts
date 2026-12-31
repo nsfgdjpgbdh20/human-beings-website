@@ -3,7 +3,7 @@ import type { SiteContent } from "@/design/site";
 // 会社サイトの文章と会社情報。項目の名前と並びは個人サイトの src/content/site.ts と同じ（型は src/design/site.tsx）。
 // 未確認の情報（所在地・実績・効果の数値など）は推測で埋めない。
 
-// 問い合わせはトップの最後にある1か所だけ。/contact へのアクセスは next.config.ts でここへ送る
+// 問い合わせはトップの最後にある1か所だけ。/contact へのアクセスは src/pages/contact.ts でここへ送る
 const contactLink = { label: "お問い合わせ", href: "/#contact" };
 /** どのページから来た相談かを件名で分かるようにする */
 export const contactHref = (topic: "ai-shain" | "n8n") => `/?topic=${topic}#contact`;
@@ -39,6 +39,9 @@ export const site = {
     { label: "note", href: noteUrl, icon: "note" },
     { label: "個人サイト", href: "https://shunnakayama.jp/", icon: "person" },
   ],
+  shareImage: "/og-image.png",
+  appleIcon: "/apple-icon.png",
+  verification: "latX6bY3OPEjCCmdl4OjuwrVW4qRqpB9ybla3Q3nEKM",
   hero: {
     headline: ["AIとシステム開発で、", "企業の業務を自動化する。"],
     summary:

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import path from 'path';
 
 export default defineConfig({
-  // Next.jsと同じく、Reactをimportせずに.tsxをテストできるようにする
+  // Astroと同じく、Reactをimportせずに.tsxをテストできるようにする
   esbuild: { jsx: 'automatic' },
   test: {
     globals: true,

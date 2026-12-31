@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
-import Image from "next/image";
 import {
   ContactSection,
   Facts,
@@ -37,6 +35,9 @@ export type SiteContent = {
   contactLink: NavLink;
   footerNav: readonly NavLink[];
   socialLinks: readonly Social[];
+  shareImage: string;
+  appleIcon: string;
+  verification: string;
   hero: { headline: readonly string[]; summary: string; actions: readonly NavLink[]; slips: readonly Slip[] };
   gallery: Section & { lead: string; items: readonly GalleryItem[] };
   figures: Section & { lead?: readonly string[]; items: readonly RowItem[] };
@@ -45,14 +46,12 @@ export type SiteContent = {
   contact: { lead: string; example: string; replyTime: string };
 };
 
-/** 全ページ共通の枠。ヘッダー、本文、フッター */
-export function SiteFrame({ site, children }: { site: SiteContent; children: ReactNode }) {
+export function SiteHeader({ site }: { site: Pick<SiteContent, "name" | "logo" | "nav" | "contactLink"> }) {
   return (
-    <>
       <Header
         brand={
           <>
-            {site.logo ? <Image {...site.logo} alt="" aria-hidden="true" priority className="h-8 w-auto shrink-0 object-contain" /> : null}
+            {site.logo ? <img {...site.logo} alt="" aria-hidden="true" className="h-8 w-auto shrink-0 object-contain" /> : null}
             {site.name}
           </>
         }
@@ -60,10 +59,17 @@ export function SiteFrame({ site, children }: { site: SiteContent; children: Rea
         nav={site.nav}
         contact={site.contactLink}
       />
-      <main id="main">{children}</main>
-      <Footer name={site.wordmark} nav={site.footerNav} socials={site.socialLinks} copyright={`© ${new Date().getFullYear()} ${site.copyright}`} />
-    </>
   );
+}
+
+export function SiteFooter({ site }: { site: SiteContent }) {
+  return (
+      <Footer name={site.wordmark} nav={site.footerNav} socials={site.socialLinks} copyright={`© ${new Date().getFullYear()} ${site.copyright}`} />
+  );
+}
+
+export function SiteFrame({ children }: { site: SiteContent; children: ReactNode }) {
+  return <main id="main">{children}</main>;
 }
 
 /**
@@ -139,17 +145,4 @@ export function HomePage({
       <ContactSection lead={site.contact.lead}>{form}</ContactSection>
     </SiteFrame>
   );
-}
-
-/** 検索結果やSNSで共有されたときの表示。サイトごとの追加は extra で重ねる */
-export function siteMetadata(site: SiteContent, extra: Metadata = {}): Metadata {
-  const { title, description } = site;
-  return {
-    metadataBase: new URL(site.url),
-    title: { default: title, template: `%s | ${site.name}` },
-    description,
-    ...extra,
-    openGraph: { title, description, type: "website", locale: "ja_JP", siteName: site.name, ...extra.openGraph },
-    twitter: { card: "summary_large_image", title, description, ...extra.twitter },
-  };
 }

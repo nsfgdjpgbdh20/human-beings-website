@@ -213,6 +213,20 @@ export function Facts({ id, title, en, side, rows }: { id: string; title: string
   );
 }
 
+/** トップの最後に置く問い合わせ。フォームは白い紙に載せる */
+export function ContactSection({ lead, children }: { lead: string; children: ReactNode }) {
+  return (
+    <section id="contact" className="d-closing d-mesh" aria-labelledby="contact-title">
+      <div className="d-wrap d-section">
+        <SectionHead id="contact-title" title="お問い合わせ" en="Contact">
+          <p>{lead}</p>
+        </SectionHead>
+        <div className="d-panel">{children}</div>
+      </div>
+    </section>
+  );
+}
+
 /** 最後の案内。冒頭と同じ色の面で締める */
 export function Closing({ title, body, children, as: Tag = "h2" }: { title: string; body: string; children?: ReactNode; as?: "h1" | "h2" }) {
   return (

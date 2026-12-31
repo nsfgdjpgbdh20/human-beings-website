@@ -12,11 +12,12 @@ export const COMPANY = {
 
 export const NAV_ITEMS = [
   { label: "事業内容", href: "/#services" },
-  { label: "AI社員くん", href: "/ai-shain" },
   { label: "会社概要", href: "/#company" },
 ] as const;
 
-export const CONTACT_HREF = "/contact";
+// 問い合わせはトップの最後にある1か所だけ。/contact へのアクセスは next.config.ts でここへ送る
+export const CONTACT_HREF = "/#contact";
+export const contactHref = (topic: "ai-shain" | "n8n") => `/?topic=${topic}#contact`;
 
 export const EXTERNAL_LINKS = {
   n8nCreator: "https://n8n.io/creators/nakayama/",

@@ -7,7 +7,7 @@ import { NoteFeed } from "@/components/note-feed";
 import { SiteFooter } from "@/components/site-footer";
 import { Figures, MiniList, SectionHead, SmartLink, type MiniItem, type RowItem } from "@/design/blocks";
 import { Picture } from "@/design/pictures";
-import { EXTERNAL_LINKS } from "@/lib/site";
+import { contactHref, EXTERNAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "n8nコンサル・導入/構築支援 | 株式会社Human Beings" },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-const CONTACT_N8N = "/contact?topic=n8n";
+const CONTACT_N8N = contactHref("n8n");
 
 const AREAS = [
   ["マーケティング・営業", ["リード獲得後の自動メール配信", "CRM(Salesforce/HubSpot)連携", "SNS投稿・分析の自動化", "フォーム回答のSlack通知"]],

@@ -6,7 +6,7 @@ import { ChatSample } from "@/components/chat-sample";
 import { FaqList } from "@/components/faq-list";
 import { CtaBand } from "@/components/cta-band";
 import { DayRow, Facts, SectionHead } from "@/design/blocks";
-import { CONTACT_HREF, SITE_URL } from "@/lib/site";
+import { contactHref, SITE_URL } from "@/lib/site";
 
 const DESCRIPTION =
   "AI社員くんは、会社ごとに設計・構築し、いつものチャットに配属するAIエージェントです。集計・調査・レポートの下書きなどを任せ、判断と確認は人が行います。株式会社Human Beingsが設計から運用まで支援します。";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-const CONTACT_AI = `${CONTACT_HREF}?topic=ai-shain`;
+const CONTACT_AI = contactHref("ai-shain");
 
 // 任せられる仕事の例。ai：AI社員がやること / human：人に残すこと
 const TASKS = [

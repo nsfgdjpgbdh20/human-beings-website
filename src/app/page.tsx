@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/cta-band";
+import { ContactForm } from "@/components/contact-form";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
-import { Facts, Figures, Gallery, Hero, SectionHead, SmartLink, type GalleryItem, type RowItem } from "@/design/blocks";
+import { ContactSection, Facts, Figures, Gallery, Hero, SectionHead, type GalleryItem, type RowItem } from "@/design/blocks";
 import { Scene, type Slip } from "@/design/scene";
-import { COMPANY, CONTACT_HREF, EXTERNAL_LINKS, SITE_URL } from "@/lib/site";
+import { COMPANY, CONTACT_HREF, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -160,24 +160,12 @@ export default function Home() {
               "ご相談・ご契約",
               "ご相談からご契約まで、当社が直接お引き受けします。秘密保持契約（NDA）にも対応しています。",
             ],
-            [
-              "代表の公開制作物",
-              <div key="works">
-                <p>代表の中山が手がけた制作例を、個人サイトで公開しています。</p>
-                <p>
-                  <SmartLink href={`${EXTERNAL_LINKS.representative}#works`} className="d-link">
-                    中山 舜の個人サイトで見る
-                  </SmartLink>
-                </p>
-              </div>,
-            ],
           ]}
         />
 
-        <CtaBand
-          title="手作業を減らしたい業務を、お聞かせください。"
-          body="対象業務や連携したいツールを伺い、対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもお気軽にお問い合わせください。"
-        />
+        <ContactSection lead="手作業を減らしたい業務を、お聞かせください。対応できる範囲と費用の目安をご案内します。要件が固まる前の段階でもお気軽にお問い合わせください。">
+          <ContactForm />
+        </ContactSection>
       </main>
       <SiteFooter />
     </>

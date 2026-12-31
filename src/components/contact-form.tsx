@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { site } from "@/content/site";
 import { ContactFields } from "@/design/contact";
 
 // どのページから来たかで件名を変える（/?topic=n8n#contact のように渡す）。入力項目は増やさない
@@ -50,12 +51,12 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="d-form">
       <ContactFields
-        example="毎週のレポート集計を自動化したい／予約や顧客の管理をシステムにしたい"
+        example={site.contact.example}
         sending={sending}
         error={failed ? "送信できませんでした。入力内容をご確認のうえ、時間をおいて再度お試しください。" : undefined}
         note={
           <>
-            通常1〜2営業日以内にメールでご返信します。
+            {site.contact.replyTime}にメールでご返信します。
             <br />
             お預かりした情報の取り扱いは
             <Link href="/privacy-policy" className="d-link">

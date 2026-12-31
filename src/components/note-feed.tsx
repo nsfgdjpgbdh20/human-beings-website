@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { SmartLink } from "@/design/blocks";
-import { EXTERNAL_LINKS } from "@/lib/site";
+import { noteUrl } from "@/content/site";
 
 type NoteArticle = {
   title: string;
@@ -52,7 +52,7 @@ export function NoteFeed({ feedUrl }: NoteFeedProps) {
     return (
       <p>
         記事を読み込めませんでした。
-        <SmartLink href={EXTERNAL_LINKS.note} className="d-link">
+        <SmartLink href={noteUrl} className="d-link">
           noteで直接見る
         </SmartLink>
       </p>

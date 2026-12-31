@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navigation } from "@/components/navigation";
-import { SiteFooter } from "@/components/site-footer";
-import { COMPANY, CONTACT_HREF } from "@/lib/site";
+import { company, site } from "@/content/site";
+import { SiteFrame } from "@/design/site";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -79,56 +78,52 @@ const SECTIONS: Section[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <Navigation />
-      <main id="main">
-        <section className="d-pagehead">
-          <div className="d-wrap d-pagehead__text">
-            <h1 className="d-title">プライバシーポリシー</h1>
-            <p style={{ maxWidth: "44rem" }}>
-              {COMPANY.name}（以下「当社」）は、本ウェブサイトでお預かりする個人情報を、個人情報の保護に関する法律その他の法令を守り、以下のとおり取り扱います。
-            </p>
-          </div>
-        </section>
-        <article className="d-wrap d-policy">
-          <ol>
-            {SECTIONS.map((section, i) => (
-              <li key={section.title}>
-                <h2 className="d-heading">
-                  {i + 1}. {section.title}
-                </h2>
-                {section.body?.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                {section.items && (
-                  <ul className="d-list">
-                    {section.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-            <li>
-              <h2 className="d-heading">{SECTIONS.length + 1}. お問い合わせ窓口</h2>
-              <p>
-                個人情報の取扱いに関するご質問・ご請求は、
-                <Link href={CONTACT_HREF} className="d-link">
-                  お問い合わせ
-                </Link>
-                のフォームからご連絡ください。
-              </p>
-              <ul className="d-list">
-                <li>事業者名：{COMPANY.name}</li>
-                <li>代表者：{COMPANY.representative}</li>
-                <li>所在地：ご請求に応じて遅滞なくお知らせします</li>
-              </ul>
+    <SiteFrame site={site}>
+      <section className="d-pagehead">
+        <div className="d-wrap d-pagehead__text">
+          <h1 className="d-title">プライバシーポリシー</h1>
+          <p style={{ maxWidth: "44rem" }}>
+            {site.name}（以下「当社」）は、本ウェブサイトでお預かりする個人情報を、個人情報の保護に関する法律その他の法令を守り、以下のとおり取り扱います。
+          </p>
+        </div>
+      </section>
+      <article className="d-wrap d-policy">
+        <ol>
+          {SECTIONS.map((section, i) => (
+            <li key={section.title}>
+              <h2 className="d-heading">
+                {i + 1}. {section.title}
+              </h2>
+              {section.body?.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              {section.items && (
+                <ul className="d-list">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </li>
-          </ol>
-          <p className="d-small">制定：{ENACTED}</p>
-        </article>
-      </main>
-      <SiteFooter />
-    </>
+          ))}
+          <li>
+            <h2 className="d-heading">{SECTIONS.length + 1}. お問い合わせ窓口</h2>
+            <p>
+              個人情報の取扱いに関するご質問・ご請求は、
+              <Link href={site.contactLink.href} className="d-link">
+                お問い合わせ
+              </Link>
+              のフォームからご連絡ください。
+            </p>
+            <ul className="d-list">
+              <li>事業者名：{site.name}</li>
+              <li>代表者：{company.representative}</li>
+              <li>所在地：ご請求に応じて遅滞なくお知らせします</li>
+            </ul>
+          </li>
+        </ol>
+        <p className="d-small">制定：{ENACTED}</p>
+      </article>
+    </SiteFrame>
   );
 }

@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-株式会社Human Beingsのコーポレートサイト。AIコンサルティング・エンジニアリング（FDE型のAI導入支援）の会社として、主力サービス「AI社員くん」と相談窓口を案内する。会社情報・ナビゲーションの定義は `src/lib/site.ts` に集約している。未確認の実績・効果の数値・所在地は掲載しない。
+株式会社Human Beingsのコーポレートサイト。AIコンサルティング・エンジニアリング（FDE型のAI導入支援）の会社として、主力サービス「AI社員くん」と相談窓口を案内する。トップの文章・会社情報・ナビゲーションは `src/content/site.ts` に集約している（項目の形は個人サイトと同じ）。未確認の実績・効果の数値・所在地は掲載しない。
 
 ## コマンド
 
@@ -41,23 +41,21 @@ src/
 │   ├── api/
 │   │   ├── contact/       # お問い合わせAPI（POST /api/contact）
 │   │   └── note-feed/     # note.com用RSSフィードプロキシ
-│   ├── page.tsx           # トップ（事業内容・協業案内・進め方・会社概要）
+│   ├── page.tsx           # トップ（共通の HomePage に文章と協業案内を渡す）
 │   ├── ai-shain/          # AI社員くん詳細
-│   ├── contact/           # ご相談窓口（?topic=ai-shain|n8n で件名の初期値を設定）
 │   ├── n8n/               # n8nサービスページ
 │   ├── privacy-policy/    # プライバシーポリシー
 │   └── thanks/            # サンクスページ（問い合わせ後）
 ├── design/                # 共通デザインの配布先（直接編集しない。原本は agency/site-design/src/）
+├── content/site.ts        # トップの文章・会社情報・ナビゲーション・外部リンク
 ├── theme.css              # 会社サイトだけの色・書体・角の丸み
 ├── components/
-│   ├── navigation.tsx / site-footer.tsx / cta-band.tsx  # 共通部品に会社の情報を渡す
-│   ├── brand-mark.tsx     # 正式ロゴ
+│   ├── cta-band.tsx       # 下層ページの最後の案内
 │   ├── chat-sample.tsx    # チャットの表示例（架空と明記）
 │   ├── faq-list.tsx / note-feed.tsx
-│   ├── contact-form.tsx   # お問い合わせフォーム（取得項目は名前・メール・件名・本文のみ）
+│   ├── contact-form.tsx   # お問い合わせフォーム（トップの最後に置く。入力は名前・メール・本文のみ、件名は ?topic=ai-shain|n8n から自動で付ける）
 │   └── ui/                # shadcn/ui（現在はどのページからも未使用）
 └── lib/
-    ├── site.ts            # 会社情報・ナビゲーション・外部リンク
     └── utils.ts           # ユーティリティ関数（cn: クラス名結合）
 ```
 
@@ -95,7 +93,7 @@ ClaudeのChrome拡張（claude-in-chrome MCP）を使ってUIテストを行う�
 ### 検証ページ
 - `/` - ホームページ（メインランディング）
 - `/n8n` - n8nサービスページ
-- `/contact` - お問い合わせページ
+- `/#contact` - お問い合わせフォーム（`/contact` はここへ転送）
 - `/privacy-policy` - プライバシーポリシー
 
 ## 長時間タスクの検証ルール

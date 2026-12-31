@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Closing } from "@/design/blocks";
-import { CONTACT_HREF } from "@/lib/site";
+import { site } from "@/content/site";
 
 export function CtaBand({
   title,
   body,
-  label = "お問い合わせ",
-  href = CONTACT_HREF,
+  label = site.contactLink.label,
+  href = site.contactLink.href,
 }: {
   title: string;
   body: string;
@@ -18,7 +18,7 @@ export function CtaBand({
       <Link href={href} className="d-btn">
         {label}
       </Link>
-      <p className="d-small">通常1〜2営業日以内にメールでご返信します。</p>
+      <p className="d-small">{site.contact.replyTime}にメールでご返信します。</p>
     </Closing>
   );
 }

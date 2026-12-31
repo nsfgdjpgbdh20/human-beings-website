@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
-import { Navigation } from "@/components/navigation";
 import { NoteFeed } from "@/components/note-feed";
-import { SiteFooter } from "@/components/site-footer";
 import { Figures, MiniList, SectionHead, SmartLink, type MiniItem, type RowItem } from "@/design/blocks";
 import { Picture } from "@/design/pictures";
-import { contactHref, EXTERNAL_LINKS } from "@/lib/site";
+import { contactHref, n8nCreatorUrl, noteUrl, site } from "@/content/site";
+import { SiteFrame } from "@/design/site";
 
 export const metadata: Metadata = {
   title: { absolute: "n8nコンサル・導入/構築支援 | 株式会社Human Beings" },
@@ -137,130 +136,126 @@ export default function N8nPage() {
   };
 
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Navigation />
-      <main id="main">
-        <section className="d-pagehead d-mesh">
-          <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
-            <div className="d-pagehead__text">
-              <h1 className="d-title"><span className="inline-block">n8n導入・構築</span><span className="inline-block">コンサルティング</span></h1>
-              <p className="d-lead">
-                ワークフロー自動化ツール「n8n」を使い、部門をまたぐ業務フローを自動化します。n8n公式認定クリエイターが、要件定義から実装、内製化支援まで伴走します。
-              </p>
-              <div className="d-actions">
-                <Link href={CONTACT_N8N} className="d-btn">
-                  n8nについて相談する
-                </Link>
-                <a href="#works" className="d-btn d-btn--sub">
-                  公開テンプレートを見る
-                </a>
+    <SiteFrame site={site}>
+      <section className="d-pagehead d-mesh">
+        <div className="d-wrap d-pagehead__inner d-pagehead__inner--split">
+          <div className="d-pagehead__text">
+            <h1 className="d-title"><span className="inline-block">n8n導入・構築</span><span className="inline-block">コンサルティング</span></h1>
+            <p className="d-lead">
+              ワークフロー自動化ツール「n8n」を使い、部門をまたぐ業務フローを自動化します。n8n公式認定クリエイターが、要件定義から実装、内製化支援まで伴走します。
+            </p>
+            <div className="d-actions">
+              <Link href={CONTACT_N8N} className="d-btn">
+                n8nについて相談する
+              </Link>
+              <a href="#works" className="d-btn d-btn--sub">
+                公開テンプレートを見る
+              </a>
+            </div>
+          </div>
+          <div className="d-pic d-pic--sub" style={{ aspectRatio: "3 / 2" }}>
+            <Picture name="flow" />
+          </div>
+        </div>
+      </section>
+
+      <section className="d-section" aria-labelledby="areas-title">
+        <div className="d-wrap">
+          <SectionHead id="areas-title" title="こんな作業を自動化します" />
+          <ul className="d-points">
+            {AREAS.map(([title, items]) => (
+              <li key={title}>
+                <h3 className="d-heading">{title}</h3>
+                <ul className="d-list">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Figures
+        id="scope"
+        title="支援範囲"
+        en="Scope"
+        lead="ツールの導入だけでなく、業務プロセスの見直しから運用の定着までサポートします。"
+        items={STEPS}
+      />
+
+      <section id="works" className="d-section" aria-labelledby="works-title">
+        <div className="d-wrap">
+          <SectionHead id="works-title" title="公開テンプレート" en="Templates">
+            <p className="d-lead">
+              n8nの公式テンプレート集で、代表の中山が公開している7件のワークフローです。
+              <SmartLink href={n8nCreatorUrl} className="d-link">
+                n8n.io で一覧を見る
+              </SmartLink>
+            </p>
+          </SectionHead>
+          <MiniList items={TEMPLATES} />
+        </div>
+      </section>
+
+      <section className="d-section d-section--tint" aria-labelledby="price-title">
+        <div className="d-wrap">
+          <SectionHead id="price-title" title="料金プラン" en="Pricing">
+            <p className="d-lead">課題の規模やフェーズに合わせてご提案します。</p>
+          </SectionHead>
+          <div className="d-prices">
+            {PLANS.map((plan) => (
+              <div key={plan.name} className="d-price">
+                <h3 className="d-heading">{plan.name}</h3>
+                <p className="d-price__amount">
+                  {plan.amount}
+                  <small>{plan.unit}</small>
+                </p>
+                <p>{plan.text}</p>
+                <ul className="d-list">
+                  {plan.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p>
+                  <Link href={CONTACT_N8N} className="d-link">
+                    {plan.label}
+                  </Link>
+                </p>
               </div>
-            </div>
-            <div className="d-pic d-pic--sub" style={{ aspectRatio: "3 / 2" }}>
-              <Picture name="flow" />
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="d-section" aria-labelledby="areas-title">
-          <div className="d-wrap">
-            <SectionHead id="areas-title" title="こんな作業を自動化します" />
-            <ul className="d-points">
-              {AREAS.map(([title, items]) => (
-                <li key={title}>
-                  <h3 className="d-heading">{title}</h3>
-                  <ul className="d-list">
-                    {items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+      <section className="d-section" aria-labelledby="faq-title">
+        <div className="d-wrap">
+          <SectionHead id="faq-title" title="よくある質問" en="FAQ" />
+          <FaqList items={FAQ} />
+        </div>
+      </section>
 
-        <Figures
-          id="scope"
-          title="支援範囲"
-          en="Scope"
-          lead="ツールの導入だけでなく、業務プロセスの見直しから運用の定着までサポートします。"
-          items={STEPS}
-        />
+      <section className="d-section d-section--tint" aria-labelledby="note-title">
+        <div className="d-wrap">
+          <SectionHead id="note-title" title="noteの記事" en="Articles">
+            <p>
+              <SmartLink href={noteUrl} className="d-link">
+                すべてのコラムを見る
+              </SmartLink>
+            </p>
+          </SectionHead>
+          <NoteFeed feedUrl="https://note.com/shunnakayamajp/m/md605f12236e4/rss" />
+        </div>
+      </section>
 
-        <section id="works" className="d-section" aria-labelledby="works-title">
-          <div className="d-wrap">
-            <SectionHead id="works-title" title="公開テンプレート" en="Templates">
-              <p className="d-lead">
-                n8nの公式テンプレート集で、代表の中山が公開している7件のワークフローです。
-                <SmartLink href={EXTERNAL_LINKS.n8nCreator} className="d-link">
-                  n8n.io で一覧を見る
-                </SmartLink>
-              </p>
-            </SectionHead>
-            <MiniList items={TEMPLATES} />
-          </div>
-        </section>
-
-        <section className="d-section d-section--tint" aria-labelledby="price-title">
-          <div className="d-wrap">
-            <SectionHead id="price-title" title="料金プラン" en="Pricing">
-              <p className="d-lead">課題の規模やフェーズに合わせてご提案します。</p>
-            </SectionHead>
-            <div className="d-prices">
-              {PLANS.map((plan) => (
-                <div key={plan.name} className="d-price">
-                  <h3 className="d-heading">{plan.name}</h3>
-                  <p className="d-price__amount">
-                    {plan.amount}
-                    <small>{plan.unit}</small>
-                  </p>
-                  <p>{plan.text}</p>
-                  <ul className="d-list">
-                    {plan.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <Link href={CONTACT_N8N} className="d-link">
-                      {plan.label}
-                    </Link>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="d-section" aria-labelledby="faq-title">
-          <div className="d-wrap">
-            <SectionHead id="faq-title" title="よくある質問" en="FAQ" />
-            <FaqList items={FAQ} />
-          </div>
-        </section>
-
-        <section className="d-section d-section--tint" aria-labelledby="note-title">
-          <div className="d-wrap">
-            <SectionHead id="note-title" title="noteの記事" en="Articles">
-              <p>
-                <SmartLink href={EXTERNAL_LINKS.note} className="d-link">
-                  すべてのコラムを見る
-                </SmartLink>
-              </p>
-            </SectionHead>
-            <NoteFeed feedUrl="https://note.com/shunnakayamajp/m/md605f12236e4/rss" />
-          </div>
-        </section>
-
-        <CtaBand
-          title="自動化で、人間らしい仕事に時間を使いましょう。"
-          body="まずは現状の課題をお聞かせください。対象の業務に合わせて、自動化の進め方をご提案します。"
-          label="n8nについて相談する"
-          href={CONTACT_N8N}
-        />
-      </main>
-      <SiteFooter />
-    </>
+      <CtaBand
+        title="自動化で、人間らしい仕事に時間を使いましょう。"
+        body="まずは現状の課題をお聞かせください。対象の業務に合わせて、自動化の進め方をご提案します。"
+        label="n8nについて相談する"
+        href={CONTACT_N8N}
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </SiteFrame>
   );
 }

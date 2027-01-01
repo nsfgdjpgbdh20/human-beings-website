@@ -3,16 +3,15 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FlowLight } from "./flow-light";
 
-/** raw：整える前の作業、done：整ったあとの書類。中身はすべて架空の表示例 */
+/** 業務画面に順に出す書類。中身はすべて架空の表示例 */
 export type Slip = {
-  raw: string;
   done: string;
   view: "report" | "text" | "table" | "list";
   text?: string;
   rows?: readonly (readonly string[])[];
 };
 
-// send は、作業名から出た光が業務画面へ届くまで。届くと同時に書類が切り替わる
+// send は、左から走り出した光が業務画面へ届くまで。届くと同時に書類が切り替わる
 const PHASES = ["draft", "check", "done", "send"] as const;
 const PHASE_MS = [2100, 1500, 1500, 800];
 const STATUS = { draft: "AIが下書き中", check: "人が確認", done: "完了", send: "完了" };
@@ -22,17 +21,18 @@ const index = (i: number) => ({ "--i": i }) as CSSProperties;
 // 左でばらばらに始まり、業務画面の手前で束にそろい、右へまっすぐ抜ける線。順番を入れ替えて交差させる
 const STARTS = [7, 2, 10, 5, 0, 8, 3, 11, 6, 1, 9, 4];
 const WIDE = STARTS.map((from, i) => {
-  const y = 560 + from * 27;
+  // 始まりの高さは業務画面の下端までに収め、色の面の下の角にかからないようにする
+  const y = 562 + from * 19.5;
   const end = 566 + i * 11;
-  return `M-20 ${y} C 150 ${y - 70 + (i % 3) * 60}, 290 ${y + 50 - (i % 4) * 40}, 450 ${670 + (from - 5.5) * 20} S 610 ${end}, 740 ${end} H 1420`;
+  return `M-20 ${y} C 150 ${y - 48 + (i % 3) * 42}, 290 ${y + 36 - (i % 4) * 28}, 450 ${657 + (from - 5.5) * 15} S 610 ${end}, 740 ${end} H 1420`;
 });
-// 中くらいの幅用。広い画面と同じ流れを、横に並べた作業名と業務画面の高さに合わせる
+// 中くらいの幅用。広い画面と同じ流れを、業務画面の左の狭い余白で束にする
 const MID = STARTS.map((from, i) => {
   const y = 34 + from * 21;
   const end = 112 + i * 6;
-  return `M-6 ${y} C 40 ${y - 24 + (i % 3) * 20}, 78 ${y + 18 - (i % 4) * 14}, 122 ${146 + (from - 5.5) * 10} S 168 ${end}, 208 ${end} H 406`;
+  return `M-6 ${y} C 20 ${y - 12 + (i % 3) * 10}, 30 ${y + 8 - (i % 4) * 6}, 46 ${146 + (from - 5.5) * 12} S 66 ${end}, 84 ${end} H 406`;
 });
-// 狭い画面用。作業名から真下へ出て、交差しながら平行な束になる。短い距離なので曲がりは1回だけにする
+// 狭い画面用。ボタンの下から真下へ出て、交差しながら平行な束になる。短い距離なので曲がりは1回だけにする
 const TALL = STARTS.map((from, i) => {
   const x = 26 + from * 31.6;
   const end = 145 + i * 10;
@@ -143,14 +143,6 @@ export function Scene({ slips }: { slips: readonly Slip[] }) {
       <Lines className="d-flow__mid" box="0 0 400 300" paths={MID} />
       <Lines className="d-flow__tall" box="0 0 400 300" paths={TALL} />
       <FlowLight running={running} current={current} sendMs={PHASE_MS[3]} />
-
-      <ul className="d-flow__raws">
-        {slips.map((s, i) => (
-          <li key={s.raw} data-on={i === current} style={index(i)}>
-            {s.raw}
-          </li>
-        ))}
-      </ul>
 
       <div className="d-window">
         <div className="d-window__card">

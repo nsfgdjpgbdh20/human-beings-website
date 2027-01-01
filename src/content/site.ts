@@ -25,6 +25,7 @@ export const site = {
   name,
   nameEn: "Human Beings Inc.",
   wordmark: "Human Beings",
+  tagline: "AI導入・業務自動化・システム開発",
   copyright: name,
   url: "https://www.humanbeings.co.jp",
   title: "株式会社Human Beings | AI導入・業務自動化・システム開発",
@@ -33,7 +34,13 @@ export const site = {
   logo: { src: "/hb-logo-mark.png", width: 256, height: 185 },
   nav,
   contactLink,
-  footerNav: [...nav, { label: "プライバシーポリシー", href: "/privacy-policy" }, contactLink],
+  footerNav: [
+    { en: "Services", label: "事業内容", href: "/#services" },
+    { en: "Process", label: "進め方", href: "/#process" },
+    { en: "Company", label: "会社概要", href: "/#company" },
+    { en: "Contact", ...contactLink },
+  ],
+  footerLinks: [{ label: "プライバシーポリシー", href: "/privacy-policy" }],
   socialLinks: [
     { label: "X", href: "https://x.com/humanbeings_inc", icon: "x" },
     { label: "note", href: noteUrl, icon: "note" },
@@ -46,30 +53,26 @@ export const site = {
     headline: ["AIとシステム開発で、", "企業の業務を自動化する。"],
     summary:
       "日々の集計や分析の自動化から、広告運用、業務システム開発まで。業務整理・実装・運用を、必要な範囲に絞ってお引き受けします。",
-    actions: [contactLink],
-    // 冒頭で流れる作業。raw が整える前、done が整ったあと。中身は架空の表示例
+    actions: [{ label: "事業内容を見る", href: "/#services" }, contactLink],
+    // 冒頭の業務画面に順に出す書類。中身は架空の表示例
     slips: [
-      { raw: "広告の数字", done: "週次レポート", view: "report" },
+      { done: "週次レポート", view: "report" },
       {
-        raw: "問い合わせメール",
         done: "返信の下書き",
         view: "text",
         text: "お問い合わせありがとうございます。\nご希望の日時を確認いたしました。\n14日（水）13時30分からご案内できます。\nご都合はいかがでしょうか。",
       },
       {
-        raw: "予約の連絡",
         done: "予約台帳",
         view: "table",
         rows: [["10:00", "初回相談", "確定"], ["11:30", "打ち合わせ", "確定"], ["13:30", "初回相談", "調整中"], ["16:00", "見学", "確定"]],
       },
       {
-        raw: "申請のメモ",
         done: "社内の申請書",
         view: "table",
         rows: [["備品の購入", "モニター 2台", "記入済み"], ["出張", "大阪 1泊2日", "記入済み"], ["研修の参加", "オンライン", "記入済み"]],
       },
       {
-        raw: "顧客リスト",
         done: "顧客台帳",
         view: "table",
         rows: [["A社", "見積もりを送付", "返信待ち"], ["B社", "初回の打ち合わせ", "日程確定"], ["C社", "契約の更新", "来月"], ["D社", "資料の送付", "完了"]],

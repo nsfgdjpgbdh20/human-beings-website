@@ -12,7 +12,8 @@ import {
   type RowItem,
   type Social,
 } from "./blocks";
-import { Header, type NavLink } from "./header";
+import { SweepFace } from "./arrow";
+import { Header, type MenuLink, type NavLink } from "./header";
 import { Scene, type Slip } from "./scene";
 
 type Section = { id: string; title: string; en: string };
@@ -24,8 +25,10 @@ export type FactRow = { label: string; body: readonly string[]; link?: NavLink }
 export type SiteContent = {
   name: string;
   nameEn: string;
-  /** フッターに大きく出す名前 */
+  /** フッターのロゴの横（ロゴがなければロゴの代わり）に出す英字の名前 */
   wordmark: string;
+  /** フッターで名前の下に置く、仕事の内容の短い説明 */
+  tagline: string;
   copyright: string;
   url: string;
   title: string;
@@ -33,7 +36,10 @@ export type SiteContent = {
   logo?: { src: string; width: number; height: number };
   nav: readonly NavLink[];
   contactLink: NavLink;
-  footerNav: readonly NavLink[];
+  /** フッターとスマホのメニューに大きく並べる項目 */
+  footerNav: readonly MenuLink[];
+  /** フッターの最下段に小さく並べるリンク */
+  footerLinks: readonly NavLink[];
   socialLinks: readonly Social[];
   shareImage: string;
   appleIcon: string;
@@ -46,25 +52,37 @@ export type SiteContent = {
   contact: { lead: string; example: string; replyTime: string };
 };
 
-export function SiteHeader({ site }: { site: Pick<SiteContent, "name" | "logo" | "nav" | "contactLink"> }) {
+export function SiteHeader({ site }: { site: Pick<SiteContent, "name" | "logo" | "nav" | "contactLink" | "footerNav" | "footerLinks"> }) {
   return (
       <Header
         brand={
           <>
-            {site.logo ? <img {...site.logo} alt="" aria-hidden="true" className="h-8 w-auto shrink-0 object-contain" /> : null}
+            {site.logo ? <img {...site.logo} alt="" aria-hidden="true" /> : null}
             {site.name}
           </>
         }
         homeLabel={`${site.name} トップページ`}
         nav={site.nav}
         contact={site.contactLink}
+        menu={site.footerNav}
+        links={site.footerLinks}
       />
   );
 }
 
 export function SiteFooter({ site }: { site: SiteContent }) {
   return (
-      <Footer name={site.wordmark} nav={site.footerNav} socials={site.socialLinks} copyright={`© ${new Date().getFullYear()} ${site.copyright}`} />
+      <Footer
+        name={site.name}
+        wordmark={site.wordmark}
+        tagline={site.tagline}
+        logo={site.logo}
+        homeLabel={`${site.name} トップページ`}
+        nav={site.footerNav}
+        links={site.footerLinks}
+        socials={site.socialLinks}
+        copyright={`© ${new Date().getFullYear()} ${site.copyright}`}
+      />
   );
 }
 
@@ -96,8 +114,9 @@ export function HomePage({
         lines={hero.headline}
         lead={hero.summary}
         actions={hero.actions.map((action, i) => (
-          <SmartLink key={action.href} href={action.href} className={i ? "d-btn d-btn--sub" : "d-btn"}>
+          <SmartLink key={action.href} href={action.href} className={i ? "d-btn d-btn--sub d-sweep" : "d-btn d-sweep"}>
             {action.label}
+            <SweepFace />
           </SmartLink>
         ))}
         scene={<Scene slips={hero.slips} />}

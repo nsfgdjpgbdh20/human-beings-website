@@ -5,6 +5,9 @@ import { useEffect, useRef } from "react";
 const SAMPLES = 90;
 const FRAME_MS = 15; // 120Hzの画面でも毎秒60コマまでにする
 
+// 書類ごとに太い光が通る線（scene.tsx の STARTS の番号）。下に偏らないよう、高さが上下に散る順に選んである
+const ROUTES = [6, 0, 9, 10, 3];
+
 type Point = readonly [number, number];
 
 /** 線の上の位置を等間隔の点にしておき、毎コマの計算を軽くする */
@@ -14,12 +17,6 @@ function sample(path: SVGPathElement, sx: number, sy: number): Point[] {
     const p = path.getPointAtLength((total * i) / SAMPLES);
     return [p.x * sx, p.y * sy] as const;
   });
-}
-
-function curve(d: string) {
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", d);
-  return sample(path, 1, 1);
 }
 
 /** 尾を引く光を1つ描く。head・tail は線の上の位置（0〜1） */
@@ -66,7 +63,7 @@ function drawLight(ctx: CanvasRenderingContext2D, points: Point[], tail: number,
 
 /**
  * 線の上を流れる光。SVGの線を毎コマ塗り直すと冒頭全体が重くなるので、光だけを1枚のcanvasに描く。
- * current が変わると、その作業名から業務画面まで太い光が走る。
+ * current が変わると、左（スマホは上）から業務画面まで太い光が走る。
  */
 export function FlowLight({ running, current, sendMs }: { running: boolean; current: number; sendMs: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -85,7 +82,7 @@ export function FlowLight({ running, current, sendMs }: { running: boolean; curr
     const glow = style.getPropertyValue("--d-on-glow").trim();
     const root = canvas.parentElement!;
     let lines: Point[][] = [];
-    let links: Point[][] = [];
+    let ends: number[] = []; // 線ごとの、業務画面に届く位置（0〜1）
     let thin = 1; // 狭い画面では線を細くして、密集して見えないようにする
     let width = 0;
     let height = 0;
@@ -105,18 +102,11 @@ export function FlowLight({ running, current, sendMs }: { running: boolean; curr
       const svg = [...root.querySelectorAll<SVGSVGElement>(".d-flow__lines")].find((el) => getComputedStyle(el).display !== "none");
       const view = svg?.viewBox.baseVal;
       lines = svg && view ? [...svg.querySelectorAll("path")].map((path) => sample(path, width / view.width, height / view.height)) : [];
-      // 作業名の端から業務画面の端までを結ぶ線
-      const win = root.querySelector(".d-window__card")!.getBoundingClientRect();
-      links = [...root.querySelectorAll(".d-flow__raws li")].map((li) => {
-        const r = li.getBoundingClientRect();
-        if (win.left > r.right) {
-          const [x, y] = [r.right - box.left, r.top + r.height / 2 - box.top];
-          const [ex, ey] = [win.left - box.left, win.top + win.height * 0.42 - box.top];
-          return curve(`M${x} ${y} C ${x + (ex - x) * 0.55} ${y}, ${x + (ex - x) * 0.45} ${ey}, ${ex} ${ey}`);
-        }
-        const [x, y] = [r.left + r.width / 2 - box.left, r.bottom - box.top];
-        const [ex, ey] = [win.left + win.width / 2 - box.left, win.top - box.top];
-        return curve(`M${x} ${y} C ${x} ${y + (ey - y) * 0.6}, ${ex} ${y + (ey - y) * 0.4}, ${ex} ${ey}`);
+      // 横に流す幅では、線が業務画面の後ろへ入ったところを終点にする。スマホの線は業務画面の上端で終わる
+      const edge = root.querySelector(".d-window__card")!.getBoundingClientRect().left - box.left + 16;
+      ends = lines.map((points) => {
+        const n = points.findIndex(([x]) => x > edge);
+        return n > 0 && points[SAMPLES][0] > width ? n / SAMPLES : 1;
       });
     };
     measure();
@@ -135,10 +125,11 @@ export function FlowLight({ running, current, sendMs }: { running: boolean; curr
         const p = ((now / (4200 + ((i * 7) % 5) * 520) + i * 0.381) % 1) * 1.2;
         drawLight(ctx, points, p - 0.17, p, (i % 3 ? 2 : 2.8) * thin, core, glow, Math.min(1, p * 5));
       });
-      const link = links[sent.current.current];
+      const pick = ROUTES[sent.current.current % ROUTES.length];
+      const link = lines[pick];
       if (link) {
         const p = Math.min(1, (now - sent.current.at) / sendMs);
-        const head = 1 - (1 - p) ** 2;
+        const head = (1 - (1 - p) ** 2) * ends[pick];
         drawLight(ctx, link, 0, head, 3.5 * thin, core, glow, 1);
       }
     };

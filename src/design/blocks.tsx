@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+import { SlideArrow } from "./arrow";
+import type { MenuLink, NavLink } from "./header";
 import { InView } from "./in-view";
 import { Mini, Picture, type MiniName, type PictureName } from "./pictures";
 
@@ -77,12 +79,12 @@ export type GalleryItem = {
   linkLabel?: string;
 };
 
-/** 事業内容・制作例。広い画面では、次のカードが前のカードの上に重なっていく */
+/** 事業内容・制作例。広い画面では、次のカードが前のカードの上に重なっていく。指すとカード全体の色が変わり、どこを押しても開く */
 export function Gallery({ items }: { items: readonly GalleryItem[] }) {
   return (
     <ul className="d-gallery">
       {items.map((item, i) => (
-        <li key={item.title} className="d-item" style={index(i)}>
+        <li key={item.title} className={`d-item d-tone--${item.tone}`} style={index(i)}>
           <div className="d-item__text">
             {item.kind ? <p className="d-tag">{item.kind}</p> : null}
             <h3 className="d-heading">{item.title}</h3>
@@ -101,6 +103,15 @@ export function Gallery({ items }: { items: readonly GalleryItem[] }) {
           <InView className={`d-pic d-pic--${item.tone}`}>
             <Picture name={item.picture} />
           </InView>
+          {item.href ? (
+            <>
+              {/* カード全体を押せるようにする面。読み上げとキー操作は上のボタンに任せる */}
+              <a href={item.href} className="d-item__cover" tabIndex={-1} aria-hidden="true" {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} />
+              <span className="d-item__arrow">
+                <SlideArrow />
+              </span>
+            </>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -114,7 +125,7 @@ export function MiniList({ items }: { items: readonly MiniItem[] }) {
     <ul className="d-minis">
       {items.map((item) => (
         <li key={item.title}>
-          <SmartLink href={item.href} className="d-mini">
+          <SmartLink href={item.href} className={`d-mini d-tone--${item.tone}`}>
             <InView className={`d-pic d-pic--${item.tone}`}>
               <Mini name={item.picture} />
             </InView>
@@ -273,37 +284,77 @@ const SOCIAL_ICONS: Record<Social["icon"], ReactNode> = {
   ),
 };
 
-export function Footer({ name, nav, socials, copyright }: { name: string; nav: readonly { label: string; href: string }[]; socials: readonly Social[]; copyright: string }) {
+type FooterProps = {
+  name: string;
+  wordmark: string;
+  tagline: string;
+  logo?: { src: string; width: number; height: number };
+  homeLabel: string;
+  nav: readonly MenuLink[];
+  links: readonly NavLink[];
+  socials: readonly Social[];
+  copyright: string;
+};
+
+/** 左に名前、右に大きな英字のメニュー、最下段に細かいリンクと著作権表示 */
+export function Footer({ name, wordmark, tagline, logo, homeLabel, nav, links, socials, copyright }: FooterProps) {
   return (
     <footer className="d-footer">
       <div className="d-wrap d-footer__inner">
-        <div className="d-footer__grid">
-          <nav aria-label="フッターメニュー">
-            <ul className="d-footer__links">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <SmartLink href={item.href}>{item.label}</SmartLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ul className="d-socials" aria-label="公式アカウント">
-            {socials.map((s) => (
-              <li key={s.href}>
-                <SmartLink href={s.href}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {SOCIAL_ICONS[s.icon]}
-                  </svg>
-                  {s.label}
-                </SmartLink>
+        <div className="d-footer__brand">
+          <a href="/" className="d-footer__logo" aria-label={homeLabel}>
+            {logo ? <img {...logo} alt="" /> : null}
+            <span lang="en">{wordmark}</span>
+          </a>
+          <p className="d-footer__name">{name}</p>
+          <p>{tagline}</p>
+        </div>
+
+        <nav className="d-footer__nav" aria-label="フッターメニュー">
+          <ul>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>
+                  <span className="d-footer__dot">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </span>
+                  <span className="d-footer__label">
+                    <span className="d-en-light" lang="en">
+                      {item.en}
+                    </span>
+                    <span>{item.label}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
+        </nav>
+
+        <ul className="d-socials" aria-label="公式アカウント">
+          {socials.map((s) => (
+            <li key={s.href}>
+              <SmartLink href={s.href}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {SOCIAL_ICONS[s.icon]}
+                </svg>
+                {s.label}
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="d-footer__end">
+          <ul>
+            {links.map((item) => (
+              <li key={item.href}>
+                <SmartLink href={item.href}>{item.label}</SmartLink>
+              </li>
+            ))}
+          </ul>
+          <p>{copyright}</p>
         </div>
-        <p className="d-footer__name" lang="en" aria-hidden="true">
-          {name}
-        </p>
-        <p className="d-small">{copyright}</p>
       </div>
     </footer>
   );

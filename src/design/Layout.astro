@@ -45,7 +45,7 @@ const image = new URL(site.shareImage, site.url);
   </head>
   <body>
     <a href="#main" class="d-skip">本文へ移動</a>
-    <SiteHeader site={{ name: site.name, logo: "logo" in site ? site.logo : undefined, nav: site.nav, contactLink: site.contactLink }} client:load />
+    <SiteHeader site={{ name: site.name, logo: "logo" in site ? site.logo : undefined, nav: site.nav, contactLink: site.contactLink, footerNav: site.footerNav, footerLinks: site.footerLinks }} client:load />
     <slot />
     <SiteFooter site={site} />
   </body>

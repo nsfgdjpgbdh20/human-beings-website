@@ -21,17 +21,27 @@
   --d-on: #ffffff;
   --d-on-btn: #ffffff;
   --d-on-btn-text: #0c1a33;
+  --d-on-btn-over: #0c1a33; /* 冒頭の1つ目のボタンを指したとき */
+  --d-on-btn-over-text: #ffffff;
   --d-on-arrow: none;
   --d-on-line: rgb(255 255 255 / 42%);
   --d-on-glow: #6ff0d8;
   --d-on-pulse: #ffffff;
   --d-on-chip: rgb(12 66 214 / 92%);
+  /* 制作例・事業内容のカードを指したときの色。上の文字は --d-on */
+  --d-tone-sub: #0f62fe;
+  --d-tone-ground: #0a37c8;
+  --d-tone-tint: #007a70;
   --d-shadow: rgb(8 24 80 / 22%);
+
+  /* ロゴ。h はヘッダーでの高さ、filter と blend はフッターの色の面に置くときの見せ方 */
+  --d-logo-h: 2rem;
+  --d-logo-filter: grayscale(1) invert(1); /* 黒い線を白に替える */
+  --d-logo-blend: screen; /* 中の白い塗りを面の色に溶かす */
 
   --d-font: var(--font-site), "Hiragino Sans", "Noto Sans JP", sans-serif;
   --d-font-en: var(--font-en), "Helvetica Neue", Arial, sans-serif;
-  --d-display: clamp(min(1.95rem, 8.1vw), 5vw, 5rem);
-  --d-wordmark: clamp(2.6rem, 14.6vw, 13.2rem); /* フッターの社名を端から端まで見せる大きさ */
+  --d-display: clamp(min(1.95rem, 8.1vw), 4.25vw, 4.3rem); /* PCは個人サイトと同じ大きさ。大きくすると業務画面に重なる */
   --d-radius-l: 1.75rem;
   --d-radius: 1.1rem;
   --d-radius-s: 0.65rem;
